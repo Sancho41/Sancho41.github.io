@@ -1,64 +1,58 @@
-[Print this resume](https://Sancho41.github.io/curriculum.html#print)
+[🖨️ Print this résumé](https://Sancho41.github.io/curriculum.html#print)
 # Gabriel Sancho Cavalcanti dos Santos
 
-<img src="https://avatars3.githubusercontent.com/u/26601912?v=4" align="right" width="150"></img>
-**Age:** 22<br>
-**Address:** Riacho Fundo 1 - Federal Disctrict - Brazil<br>
-**Email:** gabriel.sancho13@gmail.com<br>
-**LinkedIn:** [Gabriel Sancho](https://www.linkedin.com/in/gabriel-sancho-99888a180/)<br>
-**GitHub:** [Sancho41](https://github.com/Sancho41)<br>
-**Portifolio:** [gabrielsancho.dev](https://gabrielsancho.dev)
+**Android Developer | Kotlin & Java | Clean Architecture Enthusiast**
+
+📧 gabriel.sancho13@gmail.com | 🔗 [LinkedIn](https://www.linkedin.com/in/gabriel-sancho-99888a180/) | 💻 [GitHub](https://github.com/Sancho41) | 🌐 [Portfolio](https://gabrielsancho.dev)
 
 ---
 
-## Skills:
-  - Backend development using **Java** (JAX-RS and Jersey), **Python** (Django, Django Rest), **PHP** (Laravel), **Javascript/Typescript** (Express).
-  - Frontend development web (**HTML**, **CSS3**, **Javascript**), creation of fully responsive layouts without frameworks and using frameworks such as **Vue.js**, **Nuxt.js**, **ReactJS**, **Bootstrap**, **JQuery**.
-  - Database skills **MongoDB**, **MySql**, **Sql Server**.
-  - Knowledge in **C** and **C++**.
+## Profile
+Experienced Android Developer with over 4 years of hands-on experience building mobile applications for large-scale projects with 300K+ users. Specialized in native development using Kotlin and Java, with strong knowledge of Jetpack Compose, modular architecture, and clean code principles. Skilled in backend development with Spring Boot, CI/CD implementation, and cloud services. Known for being a collaborative team player, proactive problem-solver, and clear communicator. Passionate about building maintainable and scalable solutions that improve user experience and engineering efficiency.
+
+---
+
+## Technical Skills
+
+### Mobile  
+- Kotlin, Java, Jetpack Compose, XML  
+- MVVM, Modular Architecture, Design Patterns
+
+### Backend  
+- Spring Boot, Python, Ruby, Laravel, PHP
+
+### Frontend  
+- Angular, Vue.js
+
+### DevOps & Tools  
+- CI/CD (GitLab, Jenkins)  
+- Docker, Firebase, Git, Bash  
+- REST APIs, Firebase Cloud Messaging, App Distribution
 
 ---
 
 ## Experience
-- **2020/11 - Current | Stefanini It Solutions**
-    - Júnior Developer:
-        - Worked on WEB aplications using JAVA and Angular;
-        - Worked on a components Framework for Angular.
+- **2021/03 - Present | Sicoob**
+    - Designed and implemented modular architecture for the bank's mobile app using Kotlin and Jetpack Compose.  
+    - Participated in all stages of a large-scale Android project with over 300,000 users.  
+    - Developed crash-handling and tracking tools, reducing critical failure resolution time by ~40%.  
+    - Created internal libraries for reuse across multiple company apps.  
+    - Automated app delivery and publication through CI/CD pipelines.  
+    - Previously worked on microservices in Java using Spring Boot and contributed to architectural decisions in mobile development.
+
+- **2020/11 - 2021/02 | Stefanini IT Solutions**
+    - Maintained and developed web applications using Java and Angular.  
+    - Built an internal Angular component library to standardize UI across projects.
 
 - **2019/09 – 2020/03 | Banco do Brasil Foundation**
-    - Intern at Technology Management:
-      - Providing technical support to an internal system;
-      - Preventive and evolutive maintenance of the internal system of social projects manager (Laravel, Vue.js).
-      - Woked on a script that fixed inconsistencies between two databases.
+    - Provided support for internal social project management systems built with Laravel and Vue.js.  
+    - Created a database synchronization script that resolved inconsistencies between two data sources.
 
 - **2019/07 – 2019/09 | Instituto de Ensino Superior de Brasília (IESB)**
-    - Technical support intern:
-      - Woked on a script that automated the software installation process on all computers in a lab.
-
----
-
-## Education
-- **2019/02 – Current | Computer Science - Instituição de Ensino Superior de Brasília (IESB)**
-
-- **2015/07 – 2017/07 | Computer Technician - Escola Técnica de Brasília (ETB)**
-
----
-
-## Others Activities
-- Participation in programming marathons:
-    - 2019/1° Semester – Internal marathon at university IESB;
-    - 2019/1° Semester – Regional marathon (1° place at unversity, classification for the national stage).
-
+    - Automated lab software installations with a custom shell script, saving hours of repetitive manual work.
+  
 ---
 
 ## Languages
-  - Portuguese (Native)
-  - English (Fluent)
-
-___
-
-<img src="assets/img/qrcode.png" width="150" align="right" style="margin-left: 20px"></img>
-## About Me 
-
-Hi, my name is Gabriel Sancho, I'm a Computer Science student, currently working as a Freelancer. I have been working as Intern for the past year helping companies to automate processes. That time, I have been working for Banco do Brasil (Government Banking) and the unversity that I'm currently studying (IESB), automating processes and providing thecnical support to applications and systems.
-I already built, as personal projects and freelances, web and backend projects using many technologies such as **Java**, **Typescript** and **Javascript**, **Docker**, **MongoDB**, **PHP**, **Flutter**, **ReactJs** and **C**.
+  - **Portuguese:** Native  
+  - **English:** Fluent (B2/C1)
