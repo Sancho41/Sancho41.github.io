@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gabriel Sancho — HTMAS, arquitetura</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#141415}
+a{color:#ededed}a:hover{color:#ffffff}
+a{transition:color 160ms cubic-bezier(0.22,1,0.36,1)}
+a:focus-visible{outline:2px solid #f0b46a;outline-offset:2px}
+</style>
+</helmet>
+<div style="background: #141415; color: #ededed; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.5; min-height: 100vh">
+
+  <header style="max-width: 1240px; margin: 0 auto; padding: 0 32px; height: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+    <a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; color: #a1a1a6; text-decoration: none; font-size: 14px">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+      Gabriel Sancho
+    </a>
+    <nav aria-label="Projetos de pesquisa" style="display: flex; gap: 4px; font-size: 14px">
+      <a href="Jornada.dc.html" style="padding: 8px 14px; border-radius: 8px; color: #a1a1a6; text-decoration: none">Jornada Justa</a>
+      <a href="Htmas.dc.html" aria-current="page" style="padding: 8px 14px; border-radius: 8px; background: #232325; text-decoration: none">HTMAS</a>
+    </nav>
+  </header>
+
+  <main style="max-width: 1240px; margin: 0 auto; padding: 0 32px">
+
+    <div style="padding: 8px 0 0"><nav aria-label="HTMAS" style="display: flex; gap: 24px; border-bottom: 1px solid rgba(237,237,237,0.08)"><a href="Htmas.dc.html" style="display: inline-flex; align-items: center; height: 44px; white-space: nowrap; text-decoration: none; font-weight: 500; color: #a1a1a6; border-bottom: 2px solid transparent">Experimento</a><a href="HtmasApp.dc.html" style="display: inline-flex; align-items: center; height: 44px; white-space: nowrap; text-decoration: none; font-weight: 500; color: #a1a1a6; border-bottom: 2px solid transparent">O app</a><a href="HtmasArq.dc.html" aria-current="page" style="display: inline-flex; align-items: center; height: 44px; white-space: nowrap; text-decoration: none; font-weight: 500; border-bottom: 2px solid #f0b46a">Arquitetura</a></nav></div>
+
+    <section aria-labelledby="t" style="padding: 56px 0; display: flex; flex-direction: column; gap: 16px">
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">14 repositórios · 59,6 mil linhas de Kotlin</p>
+      <h1 id="t" style="margin: 0; font-weight: 500; font-size: clamp(40px, 5vw, 64px); line-height: 1.06; letter-spacing: -0.03em">Arquitetura</h1>
+      <p style="margin: 0; max-width: 46rem; font-size: 20px; line-height: 1.5">Cada feature tem repositório, contrato e app próprios. O shell monta tudo sem que uma feature conheça a implementação da outra.</p>
+    </section>
+    <section aria-labelledby="mod" style="padding: 80px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 32px">
+      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">build.gradle.kts</p>
+        <h2 id="mod" style="margin: 0; font-weight: 500; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em">Como os módulos se ligam</h2>
+        <p style="margin: 0; font-size: 17px; color: #a1a1a6">Desenhado a partir do código da main, em 29/11.</p>
+      </div>
+      <div tabindex="0" role="region" aria-label="Diagrama da arquitetura do HTMAS" style="overflow-x: auto; padding: 16px; border-radius: 16px; background: #0f0f10; border: 1px solid rgba(237,237,237,0.08)">
+        <div style="position: relative; width: 1144px; height: 584px; margin: 0 auto">
+          <div style="position: absolute; left: 24px; top: 24px; width: 1096px; height: 152px; box-sizing: border-box; background: #19191b; border: 1px solid rgba(237,237,237,0.12); border-radius: 16px"></div>
+          <div style="position: absolute; left: 24px; top: 240px; width: 1096px; height: 152px; box-sizing: border-box; background: #19191b; border: 1px solid rgba(240,180,106,0.4); border-radius: 16px"></div>
+          <svg role="img" aria-label="android-app e web-app usam app e composition" width="43" height="8" viewBox="0 0 43 8" preserveAspectRatio="none" style="position: absolute; left: 368px; top: 112px; width: 43px; height: 8px; overflow: visible; fill: none; stroke: #85858b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#85858b" stroke="none" style="stroke: none; fill: #85858b; fill: context-stroke"/></marker></defs><path d="M 0 4 L 39 4" marker-end="url(#dc-arrow-head-filled-1)"></path></svg>
+          <svg role="img" aria-label="composition usa app" width="43" height="8" viewBox="0 0 43 8" preserveAspectRatio="none" style="position: absolute; left: 733px; top: 112px; width: 43px; height: 8px; overflow: visible; fill: none; stroke: #85858b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#85858b" stroke="none" style="stroke: none; fill: #85858b; fill: context-stroke"/></marker></defs><path d="M 43 4 L 4 4" marker-end="url(#dc-arrow-head-filled-2)"></path></svg>
+          <svg role="img" aria-label="app usa só os contratos de Home e Segurança" width="8" height="127" viewBox="0 0 8 127" preserveAspectRatio="none" style="position: absolute; left: 568px; top: 160px; width: 8px; height: 127px; overflow: visible; fill: none; stroke: #85858b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-3" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#85858b" stroke="none" style="stroke: none; fill: #85858b; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 123" marker-end="url(#dc-arrow-head-filled-3)"></path></svg>
+          <svg role="img" aria-label="composition monta as implementações" width="8" height="127" viewBox="0 0 8 127" preserveAspectRatio="none" style="position: absolute; left: 932px; top: 160px; width: 8px; height: 127px; overflow: visible; fill: none; stroke: #85858b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-4" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#85858b" stroke="none" style="stroke: none; fill: #85858b; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 123" marker-end="url(#dc-arrow-head-filled-4)"></path></svg>
+          <svg role="img" aria-label="Implementações usam contratos" width="43" height="8" viewBox="0 0 43 8" preserveAspectRatio="none" style="position: absolute; left: 733px; top: 328px; width: 43px; height: 8px; overflow: visible; fill: none; stroke: #85858b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-5" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#85858b" stroke="none" style="stroke: none; fill: #85858b; fill: context-stroke"/></marker></defs><path d="M 43 4 L 4 4" marker-end="url(#dc-arrow-head-filled-5)"></path></svg>
+          <svg aria-hidden="true" width="8" height="56" viewBox="0 0 8 56" preserveAspectRatio="none" style="position: absolute; left: 852px; top: 376px; width: 8px; height: 56px; overflow: visible; fill: none; stroke: #85858b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 56"></path></svg>
+          <svg aria-hidden="true" width="648" height="8" viewBox="0 0 648 8" preserveAspectRatio="none" style="position: absolute; left: 208px; top: 428px; width: 648px; height: 8px; overflow: visible; fill: none; stroke: #85858b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 648 4"></path></svg>
+          <svg role="img" aria-label="Implementações usam design-system" width="8" height="31" viewBox="0 0 8 31" preserveAspectRatio="none" style="position: absolute; left: 204px; top: 432px; width: 8px; height: 31px; overflow: visible; fill: none; stroke: #85858b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-6" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#85858b" stroke="none" style="stroke: none; fill: #85858b; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 27" marker-end="url(#dc-arrow-head-filled-6)"></path></svg>
+          <svg role="img" aria-label="Implementações usam core" width="8" height="31" viewBox="0 0 8 31" preserveAspectRatio="none" style="position: absolute; left: 568px; top: 432px; width: 8px; height: 31px; overflow: visible; fill: none; stroke: #85858b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-7" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#85858b" stroke="none" style="stroke: none; fill: #85858b; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 27" marker-end="url(#dc-arrow-head-filled-7)"></path></svg>
+          <svg role="img" aria-label="Só a feature Segurança chama a mock-api" width="8" height="87" viewBox="0 0 8 87" preserveAspectRatio="none" style="position: absolute; left: 996px; top: 376px; width: 8px; height: 87px; overflow: visible; fill: none; stroke: #85858b; stroke-width: 2; stroke-dasharray: 6 6; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-8" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#85858b" stroke="none" style="stroke: none; fill: #85858b; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 83" marker-end="url(#dc-arrow-head-filled-8)"></path></svg>
+          <div style="position: absolute; left: 48px; top: 72px; width: 320px; height: 88px; box-sizing: border-box; padding: 10px 14px; display: flex; align-items: center; background: #232325; border: 1px solid rgba(237,237,237,0.16); border-radius: 12px; font-size: 14px; line-height: 1.4; color: #a1a1a6"><span><b style="font-family: 'JetBrains Mono', monospace; font-weight: 500; color: #ededed">android-app · web-app</b><br>As entradas. Usam app e composition</span></div>
+          <div style="position: absolute; left: 412px; top: 72px; width: 320px; height: 88px; box-sizing: border-box; padding: 10px 14px; display: flex; align-items: center; background: #232325; border: 1px solid rgba(237,237,237,0.16); border-radius: 12px; font-size: 14px; line-height: 1.4; color: #a1a1a6"><span><b style="font-family: 'JetBrains Mono', monospace; font-weight: 500; color: #ededed">app</b><br>Navegação e abas. Vê só contratos</span></div>
+          <div style="position: absolute; left: 776px; top: 72px; width: 320px; height: 88px; box-sizing: border-box; padding: 10px 14px; display: flex; align-items: center; background: #232325; border: 1px solid rgba(237,237,237,0.16); border-radius: 12px; font-size: 14px; line-height: 1.4; color: #a1a1a6"><span><b style="font-family: 'JetBrains Mono', monospace; font-weight: 500; color: #ededed">composition</b><br>O único que cita implementações</span></div>
+          <div style="position: absolute; left: 48px; top: 288px; width: 320px; height: 88px; box-sizing: border-box; padding: 10px 14px; display: flex; align-items: center; background: #232325; border: 1px solid rgba(237,237,237,0.16); border-radius: 12px; font-size: 14px; line-height: 1.4; color: #a1a1a6"><span><b style="font-family: 'JetBrains Mono', monospace; font-weight: 500; color: #ededed">sandbox</b><br>Cada feature roda sozinha, no Android e na web</span></div>
+          <div style="position: absolute; left: 412px; top: 288px; width: 320px; height: 88px; box-sizing: border-box; padding: 10px 14px; display: flex; align-items: center; background: #232325; border: 1px solid rgba(237,237,237,0.16); border-radius: 12px; font-size: 14px; line-height: 1.4; color: #a1a1a6"><span><b style="font-family: 'JetBrains Mono', monospace; font-weight: 500; color: #ededed">:api</b><br>Rotas e contratos que as outras features podem usar</span></div>
+          <div style="position: absolute; left: 776px; top: 288px; width: 320px; height: 88px; box-sizing: border-box; padding: 10px 14px; display: flex; align-items: center; background: #232325; border: 1px solid rgba(237,237,237,0.16); border-radius: 12px; font-size: 14px; line-height: 1.4; color: #a1a1a6"><span><b style="font-family: 'JetBrains Mono', monospace; font-weight: 500; color: #ededed">:impl</b><br>Telas, estado e dados da feature</span></div>
+          <div style="position: absolute; left: 48px; top: 464px; width: 320px; height: 96px; box-sizing: border-box; padding: 10px 14px; display: flex; align-items: center; background: #141415; border: 1px solid rgba(237,237,237,0.16); border-radius: 12px; font-size: 14px; line-height: 1.4; color: #a1a1a6"><span><b style="font-family: 'JetBrains Mono', monospace; font-weight: 500; color: #ededed">design-system</b><br>Tokens e componentes, com 157 imagens de referência</span></div>
+          <div style="position: absolute; left: 412px; top: 464px; width: 320px; height: 96px; box-sizing: border-box; padding: 10px 14px; display: flex; align-items: center; background: #141415; border: 1px solid rgba(237,237,237,0.16); border-radius: 12px; font-size: 14px; line-height: 1.4; color: #a1a1a6"><span><b style="font-family: 'JetBrains Mono', monospace; font-weight: 500; color: #ededed">core</b><br>Navegação, rede, sessão, dinheiro e registro de features</span></div>
+          <div style="position: absolute; left: 776px; top: 464px; width: 320px; height: 96px; box-sizing: border-box; padding: 10px 14px; display: flex; align-items: center; background: #141415; border: 1px solid rgba(237,237,237,0.16); border-radius: 12px; font-size: 14px; line-height: 1.4; color: #a1a1a6"><span><b style="font-family: 'JetBrains Mono', monospace; font-weight: 500; color: #ededed">mock-api</b><br>Servidor Ktor. Só Segurança usa; as outras têm dados simulados</span></div>
+          <div style="position: absolute; left: 48px; top: 42px; width: 500px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 16px; color: #85858b">shell</div>
+          <div style="position: absolute; left: 48px; top: 258px; width: 700px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 16px; color: #f0b46a">9 features, um repositório para cada</div>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="prv" style="padding: 80px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 32px">
+      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">README.md · o que a demo precisa provar</p>
+        <h2 id="prv" style="margin: 0; font-weight: 500; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em">As oito provas</h2>
+        <p style="margin: 0; font-size: 17px; color: #a1a1a6">Três estão no código, duas em parte e três não foram feitas.</p>
+      </div>
+      <ul style="margin: 0; padding: 0; list-style: none; border-radius: 16px; background: #19191b; border: 1px solid rgba(237,237,237,0.08)">
+        <sc-for list="{{claims}}" as="x" hint-placeholder-count="8">
+          <li style="padding: 16px 24px; border-bottom: 1px solid rgba(237,237,237,0.06); display: flex; gap: 24px; align-items: baseline"><span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{x.c}}">{{x.s}}</span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 500">{{x.a}}</span><span style="font-size: 15px; color: #a1a1a6">{{x.b}}</span></span></li>
+        </sc-for>
+      </ul>
+    </section>
+    <section aria-labelledby="reg" style="padding: 80px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 32px">
+      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">.github/workflows</p>
+        <h2 id="reg" style="margin: 0; font-weight: 500; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em">O que protege a arquitetura</h2>
+        <p style="margin: 0; font-size: 17px; color: #a1a1a6">As regras rodam no CI, não dependem de alguém lembrar.</p>
+      </div>
+      <dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 0 48px">
+        <sc-for list="{{rules}}" as="x" hint-placeholder-count="4">
+          <div style="padding: 16px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 2px"><dt style="font-weight: 500">{{x.a}}</dt><dd style="margin: 0; font-size: 15px; color: #a1a1a6">{{x.b}}</dd></div>
+        </sc-for>
+      </dl>
+    </section>
+    <section aria-label="Navegação" style="padding: 64px 0 80px; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+      <a href="Jornada.dc.html" style="display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 10px; background: #232325; border: 1px solid rgba(237,237,237,0.08); text-decoration: none; font-weight: 500">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+        Anterior: Jornada Justa
+      </a>
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">KMP · Compose Multiplatform · Wasm · Koin · Ktor · Roborazzi · Penpot · OpenBot</span>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      claims: [
+        { c: '#8fd3b6', s: 'em código', a: 'Um design system único', b: 'Vale para Android e web, com um teste que compara os tokens ao código' },
+        { c: '#8fd3b6', s: 'em código', a: 'Um app sandbox por feature', b: 'As nove features têm sandbox no Android e na web' },
+        { c: '#8fd3b6', s: 'em código', a: 'Navegação só pelo contrato', b: 'A Home abre seis features pelas :api. O exemplo original, do extrato ao comprovante do Pix, ainda era pendência' },
+        { c: '#f0b46a', s: 'em parte', a: 'O shell descobre as features pelos contratos', b: 'A descoberta existe e é testada, mas o módulo composition lista as implementações à mão' },
+        { c: '#f0b46a', s: 'em parte', a: 'Versão própria por módulo', b: 'Cada repositório publica a sua. O shell ainda compila os vizinhos direto do código' },
+        { c: '#a1a1a6', s: 'não feito', a: 'Ligar e desligar por flag', b: 'Planejado para uma fatia futura' },
+        { c: '#a1a1a6', s: 'não feito', a: 'Framework único no iOS', b: 'O iOS saiu do escopo em 25/11' },
+        { c: '#a1a1a6', s: 'não feito', a: 'Mini app de parceiro', b: 'Era opcional' }
+      ],
+      rules: [
+        { a: 'Features isoladas', b: 'Nenhuma implementação depende de outra. O CI procura citações proibidas no código' },
+        { a: 'Código comum puro', b: 'O CI recusa imports de Java e Android no código compartilhado' },
+        { a: 'Avisos são erros', b: 'ktlint, detekt e compilação sem avisos' },
+        { a: 'Telas comparadas a imagens', b: 'O CI compara cada preview com a sua referência' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

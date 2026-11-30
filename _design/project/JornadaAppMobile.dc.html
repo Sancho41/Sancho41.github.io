@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gabriel Sancho — Jornada Justa, o app (mobile)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#141415}
+a{color:#ededed}a:hover{color:#ffffff}
+a:focus-visible{outline:2px solid #f0b46a;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; background: #141415; color: #ededed; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.5">
+
+  <header style="position: sticky; top: 0; z-index: 2; background: #141415; border-bottom: 1px solid rgba(237,237,237,0.08)">
+    <div style="height: 56px; padding: 0 12px 0 8px; display: flex; align-items: center; justify-content: space-between">
+      <a href="HomeMobile.dc.html" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 8px; color: #a1a1a6; text-decoration: none; font-size: 14px">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+        Gabriel Sancho
+      </a>
+      <nav aria-label="Projetos de pesquisa" style="display: flex; gap: 4px; font-size: 13px">
+        <a href="JornadaMobile.dc.html" aria-current="page" style="padding: 8px 10px; border-radius: 8px; background: #232325; text-decoration: none">Jornada</a>
+        <a href="HtmasMobile.dc.html" style="padding: 8px 10px; border-radius: 8px; color: #a1a1a6; text-decoration: none">HTMAS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="padding: 0 20px">
+
+    <div style="padding: 16px 0 0"><nav aria-label="Jornada Justa" style="display: flex; gap: 20px; border-bottom: 1px solid rgba(237,237,237,0.08)"><a href="JornadaMobile.dc.html" style="display: inline-flex; align-items: center; height: 44px; white-space: nowrap; text-decoration: none; font-weight: 500; font-size: 15px; color: #a1a1a6; border-bottom: 2px solid transparent">Experimento</a><a href="JornadaAppMobile.dc.html" aria-current="page" style="display: inline-flex; align-items: center; height: 44px; white-space: nowrap; text-decoration: none; font-weight: 500; font-size: 15px; border-bottom: 2px solid #f0b46a">O app</a><a href="JornadaProdutoMobile.dc.html" style="display: inline-flex; align-items: center; height: 44px; white-space: nowrap; text-decoration: none; font-weight: 500; font-size: 15px; color: #a1a1a6; border-bottom: 2px solid transparent">Produto e design</a></nav></div>
+
+    <section aria-labelledby="t" style="padding: 40px 0; display: flex; flex-direction: column; gap: 12px"><h1 id="t" style="margin: 0; font-weight: 500; font-size: 40px; line-height: 1.04; letter-spacing: -0.03em">Jornada Justa</h1><p style="margin: 0; font-size: 18px; line-height: 1.5">App Android e web para acompanhar a escala de trabalho na transição da jornada 6x1 para a 5x2.</p></section>
+    <section aria-labelledby="app" style="padding: 48px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 20px">
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">feature/ · capturas reais do app</p>
+      <h2 id="app" style="margin: 0; font-weight: 500; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em">As telas</h2>
+      <p style="margin: 0; font-size: 15px; color: #a1a1a6">O trabalhador monta a escala, vê os dias no calendário e confere se as horas da semana cabem no limite da lei naquela data.</p>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px">
+          <figure style="margin: 0;  display: flex; flex-direction: column; gap: 12px">
+            <div style="border-radius: 24px; padding: 6px; box-sizing: border-box; background: #2a2a2d"><div style="border-radius: 18px; overflow: hidden; background: #f1f5f6; padding-top: 10px"><img src="/_blob/84cfde8f5d2549884302337990962388" alt="Tela Qual é a sua escala, com 6x1, 5x2, 6x2, 4x2, 12x36, 24x48 e Personalizada" style="display: block; width: 100%; aspect-ratio: 540 / 1089; object-fit: contain; object-position: top"></div></div>
+            <figcaption style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">01 · Escolher</span><span style="font-size: 14px">Seis escalas prontas ou um ciclo próprio</span></figcaption>
+          </figure>
+          <figure style="margin: 0;  display: flex; flex-direction: column; gap: 12px">
+            <div style="border-radius: 24px; padding: 6px; box-sizing: border-box; background: #2a2a2d"><div style="border-radius: 18px; overflow: hidden; background: #f1f5f6; padding-top: 10px"><img src="/_blob/d27940d65c126b574f50de7e0067522f" alt="Tela Minha escala, com 5x2, entrada 08:00, saída 17:00 e 40 horas por semana" style="display: block; width: 100%; aspect-ratio: 540 / 1089; object-fit: contain; object-position: top"></div></div>
+            <figcaption style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">02 · Ajustar</span><span style="font-size: 14px">Horário e intervalo recalculam tudo</span></figcaption>
+          </figure>
+          <figure style="margin: 0;  display: flex; flex-direction: column; gap: 12px">
+            <div style="border-radius: 24px; padding: 6px; box-sizing: border-box; background: #2a2a2d"><div style="border-radius: 18px; overflow: hidden; background: #f1f5f6; padding-top: 10px"><img src="/_blob/878ff6b3320f7e5b913127a6d534cc82" alt="Calendário no modo de troca de dias, com a semana em 40 de 44 horas" style="display: block; width: 100%; aspect-ratio: 540 / 1089; object-fit: contain; object-position: top"></div></div>
+            <figcaption style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">03 · Trocar dia</span><span style="font-size: 14px">Um toque troca trabalho por folga</span></figcaption>
+          </figure>
+          <figure style="margin: 0;  display: flex; flex-direction: column; gap: 12px">
+            <div style="border-radius: 24px; padding: 6px; box-sizing: border-box; background: #2a2a2d"><div style="border-radius: 18px; overflow: hidden; background: #f1f5f6; padding-top: 10px"><img src="/_blob/595616202c2286516b7de32e34d2d19e" alt="Tela Horas da semana na transição de 14 a 20 de dezembro, com limites de 44 e 42 horas" style="display: block; width: 100%; aspect-ratio: 540 / 1089; object-fit: contain; object-position: top"></div></div>
+            <figcaption style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">04 · Conferir</span><span style="font-size: 14px">Na transição, mostra os dois limites</span></figcaption>
+          </figure>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+          <figure style="margin: 0;  display: flex; flex-direction: column; gap: 12px">
+            <div style="border-radius: 24px; padding: 6px; box-sizing: border-box; background: #2a2a2d"><div style="border-radius: 18px; overflow: hidden; background: #f1f5f6; padding-top: 10px"><img src="/_blob/840b863d7eaf3ae29dd2d53fd5dbc51e" alt="Tela O que muda, com contagem de 22 e 387 dias para os novos limites" style="display: block; width: 100%; aspect-ratio: 540 / 1089; object-fit: contain; object-position: top"></div></div>
+            <figcaption style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">05 · Entender</span><span style="font-size: 14px">A mudança da lei, com contagem</span></figcaption>
+          </figure>
+          <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><div style="border-radius: 18px; overflow: hidden"><img src="/_blob/2f08a5a85923819f32f3d1368b2d5976" alt="Widgets na tela inicial: um com o dia de hoje, outro com cinco dias e o total de 40 horas" style="display: block; width: 100%; height: auto"></div><figcaption style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">Widgets</span><span style="font-size: 14px">Hoje e a semana na tela inicial</span></figcaption></figure>
+      </div>
+      <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><div style="border-radius: 12px; overflow: hidden"><img src="/_blob/e92611fce2095e6e613ede25113f174d" alt="Versão web em tela larga, com o calendário e Minha escala lado a lado" style="display: block; width: 100%; height: auto"></div><figcaption style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">Web · Wasm</span><span style="font-size: 14px">Em tela larga, dois painéis lado a lado</span></figcaption></figure>
+      <h3 style="margin: 8px 0 0; font-weight: 500; font-size: 18px">O que o app faz</h3>
+      <dl style="margin: 0">
+        <sc-for list="{{features}}" as="f" hint-placeholder-count="10">
+          <div style="padding: 12px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 2px"><dt style="font-weight: 500">{{f.title}}</dt><dd style="margin: 0; font-size: 14px; color: #a1a1a6">{{f.text}}</dd></div>
+        </sc-for>
+      </dl>
+    </section>
+
+    <section aria-labelledby="arq" style="padding: 48px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 16px">
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">settings.gradle.kts · 5 módulos</p>
+      <h2 id="arq" style="margin: 0; font-weight: 500; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em">Como ficou a arquitetura</h2>
+      <p style="margin: 0; font-size: 15px; color: #a1a1a6">Regras e estado ficam em Kotlin puro, compartilhados entre Android e web. As telas dependem das regras, nunca o contrário, e 29 testes de arquitetura barram no CI o código que quebra essas fronteiras.</p>
+      <div style="position: relative; width: 350px; height: 1072px">
+        <div style="position: absolute; left: 0px; top: 312px; width: 350px; height: 452px; box-sizing: border-box; background: #19191b; border: 1px solid rgba(240,180,106,0.4); border-radius: 16px"></div>
+        <svg role="img" aria-label="androidApp usa composeApp" width="8" height="31" viewBox="0 0 8 31" preserveAspectRatio="none" style="position: absolute; left: 76px; top: 120px; width: 8px; height: 31px; overflow: visible; fill: none; stroke: #85858b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#85858b" stroke="none" style="stroke: none; fill: #85858b; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 27" marker-end="url(#dc-arrow-head-filled-1)"></path></svg>
+        <svg role="img" aria-label="webApp usa composeApp" width="8" height="31" viewBox="0 0 8 31" preserveAspectRatio="none" style="position: absolute; left: 266px; top: 120px; width: 8px; height: 31px; overflow: visible; fill: none; stroke: #85858b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#85858b" stroke="none" style="stroke: none; fill: #85858b; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 27" marker-end="url(#dc-arrow-head-filled-2)"></path></svg>
+        <svg role="img" aria-label="composeApp usa shared" width="8" height="47" viewBox="0 0 8 47" preserveAspectRatio="none" style="position: absolute; left: 171px; top: 264px; width: 8px; height: 47px; overflow: visible; fill: none; stroke: #85858b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-3" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#85858b" stroke="none" style="stroke: none; fill: #85858b; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 43" marker-end="url(#dc-arrow-head-filled-3)"></path></svg>
+        <svg role="img" aria-label="ViewModels chamam casos de uso" width="8" height="47" viewBox="0 0 8 47" preserveAspectRatio="none" style="position: absolute; left: 171px; top: 464px; width: 8px; height: 47px; overflow: visible; fill: none; stroke: #85858b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-4" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#85858b" stroke="none" style="stroke: none; fill: #85858b; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 43" marker-end="url(#dc-arrow-head-filled-4)"></path></svg>
+        <svg role="img" aria-label="Casos de uso aplicam regras e modelos" width="8" height="47" viewBox="0 0 8 47" preserveAspectRatio="none" style="position: absolute; left: 84px; top: 600px; width: 8px; height: 47px; overflow: visible; fill: none; stroke: #85858b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-5" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#85858b" stroke="none" style="stroke: none; fill: #85858b; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 43" marker-end="url(#dc-arrow-head-filled-5)"></path></svg>
+        <svg role="img" aria-label="Casos de uso dependem das interfaces" width="8" height="47" viewBox="0 0 8 47" preserveAspectRatio="none" style="position: absolute; left: 258px; top: 600px; width: 8px; height: 47px; overflow: visible; fill: none; stroke: #85858b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-6" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#85858b" stroke="none" style="stroke: none; fill: #85858b; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 43" marker-end="url(#dc-arrow-head-filled-6)"></path></svg>
+        <svg role="img" aria-label="O armazenamento no aparelho implementa as interfaces do shared" width="8" height="63" viewBox="0 0 8 63" preserveAspectRatio="none" style="position: absolute; left: 258px; top: 749px; width: 8px; height: 63px; overflow: visible; fill: none; stroke: #85858b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-7" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#85858b" stroke="none" style="stroke: none; fill: #85858b; fill: context-stroke"/></marker></defs><path d="M 4 63 L 4 4" marker-end="url(#dc-arrow-head-filled-7)"></path></svg>
+        <svg role="img" aria-label="O aparelho espelha a escala no Firestore" width="8" height="47" viewBox="0 0 8 47" preserveAspectRatio="none" style="position: absolute; left: 258px; top: 932px; width: 8px; height: 47px; overflow: visible; fill: none; stroke: #85858b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-8" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#85858b" stroke="none" style="stroke: none; fill: #85858b; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 43" marker-end="url(#dc-arrow-head-filled-8)"></path></svg>
+        <div style="position: absolute; left: 0px; top: 0px; width: 160px; height: 120px; box-sizing: border-box; padding: 12px 16px; display: flex; align-items: center; background: #232325; border: 1px solid rgba(237,237,237,0.16); border-radius: 12px; font-size: 13px; line-height: 1.4; color: #a1a1a6"><span><b style="font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 14px; color: #ededed">androidApp</b><br>Widgets, AdMob, login, Firebase</span></div>
+        <div style="position: absolute; left: 190px; top: 0px; width: 160px; height: 120px; box-sizing: border-box; padding: 12px 16px; display: flex; align-items: center; background: #232325; border: 1px solid rgba(237,237,237,0.16); border-radius: 12px; font-size: 13px; line-height: 1.4; color: #a1a1a6"><span><b style="font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 14px; color: #ededed">webApp</b><br>Entrada Wasm, dados no navegador</span></div>
+        <div style="position: absolute; left: 0px; top: 152px; width: 350px; height: 112px; box-sizing: border-box; padding: 12px 16px; display: flex; align-items: center; background: #232325; border: 1px solid rgba(237,237,237,0.16); border-radius: 12px; font-size: 13px; line-height: 1.4; color: #a1a1a6"><span><b style="font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 14px; color: #ededed">composeApp</b><br>Telas Compose, design system, navegação, injeção com Metro, acesso ao Firestore</span></div>
+        <div style="position: absolute; left: 16px; top: 368px; width: 318px; height: 96px; box-sizing: border-box; padding: 12px 16px; display: flex; align-items: center; background: #232325; border: 1px solid rgba(237,237,237,0.16); border-radius: 12px; font-size: 13px; line-height: 1.4; color: #a1a1a6"><span><b style="font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 14px; color: #ededed">ViewModels</b><br>Um por tela, com UiState imutável. Não conhecem repositórios nem dados</span></div>
+        <div style="position: absolute; left: 16px; top: 512px; width: 318px; height: 88px; box-sizing: border-box; padding: 12px 16px; display: flex; align-items: center; background: #232325; border: 1px solid rgba(237,237,237,0.16); border-radius: 12px; font-size: 13px; line-height: 1.4; color: #a1a1a6"><span><b style="font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 14px; color: #ededed">Casos de uso</b><br>Conferir a semana, simular 5x2, trocar dia, salvar escala</span></div>
+        <div style="position: absolute; left: 16px; top: 648px; width: 151px; height: 100px; box-sizing: border-box; padding: 12px 16px; display: flex; align-items: center; background: #232325; border: 1px solid rgba(237,237,237,0.16); border-radius: 12px; font-size: 13px; line-height: 1.4; color: #a1a1a6"><span><b style="font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 12px; color: #ededed">Regras e modelos</b><br>Escalas e limites por data</span></div>
+        <div style="position: absolute; left: 183px; top: 648px; width: 151px; height: 100px; box-sizing: border-box; padding: 12px 16px; display: flex; align-items: center; background: #232325; border: 1px solid rgba(237,237,237,0.16); border-radius: 12px; font-size: 13px; line-height: 1.4; color: #a1a1a6"><span><b style="font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 13px; color: #ededed">Interfaces</b><br>ScheduleStore, RuleConfig…</span></div>
+        <div style="position: absolute; left: 0px; top: 812px; width: 167px; height: 120px; box-sizing: border-box; padding: 12px 16px; display: flex; align-items: center; background: #141415; border: 1px solid rgba(237,237,237,0.16); border-radius: 12px; font-size: 13px; line-height: 1.4; color: #a1a1a6"><span><b style="font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 14px; color: #ededed">Remote Config</b><br>Datas da lei, com valores de reserva</span></div>
+        <div style="position: absolute; left: 183px; top: 812px; width: 167px; height: 120px; box-sizing: border-box; padding: 12px 16px; display: flex; align-items: center; background: #141415; border: 1px solid rgba(237,237,237,0.16); border-radius: 12px; font-size: 13px; line-height: 1.4; color: #a1a1a6"><span><b style="font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 14px; color: #ededed">No aparelho</b><br>SharedPreferences ou localStorage</span></div>
+        <div style="position: absolute; left: 0px; top: 980px; width: 350px; height: 92px; box-sizing: border-box; padding: 12px 16px; display: flex; align-items: center; background: #141415; border: 1px solid rgba(237,237,237,0.16); border-radius: 12px; font-size: 13px; line-height: 1.4; color: #a1a1a6"><span><b style="font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 14px; color: #ededed">Firestore</b><br>Cópia na nuvem, só no Android. Reenvia sozinho ao voltar a rede</span></div>
+        <svg aria-hidden="true" width="8" height="24" viewBox="0 0 8 24" preserveAspectRatio="none" style="position: absolute; left: 84px; top: 788px; width: 8px; height: 24px; overflow: visible; fill: none; stroke: #85858b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 24 L 4 0"></path></svg>
+        <svg aria-hidden="true" width="140" height="8" viewBox="0 0 140 8" preserveAspectRatio="none" style="position: absolute; left: 88px; top: 784px; width: 140px; height: 8px; overflow: visible; fill: none; stroke: #85858b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 140 4"></path></svg>
+        <svg role="img" aria-label="Remote Config implementa a interface RuleConfigSource" width="8" height="39" viewBox="0 0 8 39" preserveAspectRatio="none" style="position: absolute; left: 224px; top: 749px; width: 8px; height: 39px; overflow: visible; fill: none; stroke: #85858b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-9" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#85858b" stroke="none" style="stroke: none; fill: #85858b; fill: context-stroke"/></marker></defs><path d="M 4 39 L 4 4" marker-end="url(#dc-arrow-head-filled-9)"></path></svg>
+        <div style="position: absolute; left: 16px; top: 328px; width: 318px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 16px; color: #f0b46a">shared · Kotlin puro</div>
+      </div>
+    </section>
+
+    <section aria-label="Próximo projeto" style="padding: 40px 0 48px; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 16px">
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">Claude Code · KMP · Compose Multiplatform · Wasm · Firebase · Gitea Actions</span>
+      <a href="HtmasMobile.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 10px; background: #ededed; color: #141415; text-decoration: none; font-weight: 500">Próximo: HTMAS
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":5200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { features: [
+        { title: 'Calendário da escala', text: 'Dias de trabalho, folga e turno noturno, mês a mês' },
+        { title: 'Horas contra a lei', text: 'Compara a semana com 44, 42 ou 40 horas, conforme a data' },
+        { title: 'Troca de dias', text: 'Troca trabalho por folga e recalcula a semana, com desfazer' },
+        { title: 'Escalas prontas e próprias', text: '6x1, 5x2, 6x2, 4x2, 12x36, 24x48 ou um ciclo de 1 a 28 dias' },
+        { title: 'Simulador 6x1 → 5x2', text: 'Mostra a diferença de horas e folgas entre a escala atual e a 5x2' },
+        { title: 'O que muda', text: 'Resumo da emenda com contagem regressiva para cada limite' },
+        { title: 'Widgets', text: 'Dois tamanhos: hoje, ou cinco dias com o total da semana' },
+        { title: 'Offline e sem cadastro', text: 'Tudo funciona no aparelho; a conta Google é opcional' },
+        { title: 'Cópia na nuvem', text: 'No Android. Se a conta já tem escala, o usuário escolhe qual fica' },
+        { title: 'Anúncios e compra', text: 'AdMob com anúncios de teste e compra simulada; a cobrança real não foi feita' }
+      ] };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Currículo — Gabriel Sancho</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#171717}a:hover{color:#7a4a12}
+</style>
+</helmet>
+<div style="width: 794px; height: 1123px; box-sizing: border-box; padding: 52px 52px 44px; background: #ffffff; color: #171717; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 12.5px; line-height: 1.45; display: flex; flex-direction: column; gap: 18px; overflow: hidden">
+
+  <header style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 14px; border-bottom: 1.5px solid #171717">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h1 style="margin: 0; font-weight: 500; font-size: 28px; line-height: 1.1; letter-spacing: -0.02em">Gabriel Sancho Cavalcanti dos Santos</h1>
+      <p style="margin: 0; font-size: 14.5px; color: #4a4a4a">Desenvolvedor mobile · Kotlin, Jetpack Compose e Flutter</p>
+    </div>
+    <ul style="margin: 0; padding: 0; list-style: none; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.6; color: #4a4a4a">
+      <li>gabriel.sancho13@gmail.com</li>
+      <li>linkedin.com/in/sancho41</li>
+      <li>github.com/Sancho41</li>
+      <li>gabrielsancho.dev · Brasília, DF</li>
+    </ul>
+  </header>
+
+  <p style="margin: 0; font-size: 13px; line-height: 1.5">Desenvolvedor mobile com mais de 5 anos no Sicoob, atuando no Coopcerto, app de benefícios com mais de 300 mil usuários. Experiência em arquitetura multimódulo com Kotlin e Jetpack Compose, design system e observabilidade em produção; atualmente, desenvolve o app em Flutter como módulo de um super app. Conduz pesquisa independente sobre o uso eficiente de IA no desenvolvimento.</p>
+
+  <div style="flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 204px; gap: 28px; min-height: 0">
+
+    <section aria-labelledby="exp" style="display: flex; flex-direction: column; gap: 11px">
+      <h2 id="exp" style="margin: 0; font-size: 12px; font-weight: 600; color: #7a4a12">Experiência</h2>
+      <sc-for list="{{jobs}}" as="j" hint-placeholder-count="6">
+        <article style="display: flex; flex-direction: column; gap: 3px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+            <h3 style="margin: 0; font-size: 13px; font-weight: 600">{{j.role}} <span style="font-weight: 400; color: #4a4a4a">· {{j.company}}</span></h3>
+            <span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #4a4a4a">{{j.period}}</span>
+          </div>
+          <sc-if value="{{j.hasBullets}}" hint-placeholder-val="{{ true }}">
+            <ul style="margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 2px">
+              <sc-for list="{{j.bullets}}" as="b" hint-placeholder-count="2"><li>{{b}}</li></sc-for>
+            </ul>
+          </sc-if>
+        </article>
+      </sc-for>
+    </section>
+
+    <aside style="display: flex; flex-direction: column; gap: 18px">
+      <section aria-labelledby="hab" style="display: flex; flex-direction: column; gap: 8px">
+        <h2 id="hab" style="margin: 0; font-size: 12px; font-weight: 600; color: #7a4a12">Habilidades</h2>
+        <sc-for list="{{skills}}" as="g" hint-placeholder-count="6">
+          <div style="display: flex; flex-direction: column; gap: 1px">
+            <span style="font-weight: 600; font-size: 12px">{{g.title}}</span>
+            <span style="font-size: 12px; color: #4a4a4a">{{g.items}}</span>
+          </div>
+        </sc-for>
+      </section>
+      <section aria-labelledby="ia" style="display: flex; flex-direction: column; gap: 8px">
+        <h2 id="ia" style="margin: 0; font-size: 12px; font-weight: 600; color: #7a4a12">Pesquisa em IA</h2>
+        <div style="display: flex; flex-direction: column; gap: 1px">
+          <span style="font-weight: 600; font-size: 12px">Jornada Justa · 2026</span>
+          <span style="font-size: 12px; color: #4a4a4a">App Android e web construído por 9 agentes especializados: 213 issues e 168 PRs em 6 dias</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 1px">
+          <span style="font-weight: 600; font-size: 12px">HTMAS · 2026</span>
+          <span style="font-size: 12px; color: #4a4a4a">Arquitetura multimódulo de super app para Android e web em KMP</span>
+        </div>
+      </section>
+      <section aria-labelledby="edu" style="display: flex; flex-direction: column; gap: 8px">
+        <h2 id="edu" style="margin: 0; font-size: 12px; font-weight: 600; color: #7a4a12">Formação</h2>
+        <div style="display: flex; flex-direction: column; gap: 1px">
+          <span style="font-weight: 600; font-size: 12px">Ciência da Computação</span>
+          <span style="font-size: 12px; color: #4a4a4a">IESB · 2019–2023</span>
+        </div>
+      </section>
+      <section aria-labelledby="idi" style="display: flex; flex-direction: column; gap: 8px">
+        <h2 id="idi" style="margin: 0; font-size: 12px; font-weight: 600; color: #7a4a12">Idiomas</h2>
+        <span style="font-size: 12px">Português nativo · Inglês fluente (B2/C1)</span>
+      </section>
+    </aside>
+  </div>
+
+  <footer style="display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid #d4d4d4; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #4a4a4a">
+    <span>Estudos de caso completos em gabrielsancho.dev</span>
+    <span>nov/2026</span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":794,"height":1123}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const jobs = [
+      { role: 'Analista de Programação Pleno', company: 'Sicoob', period: 'jun 2022 – hoje', bullets: [
+        'Desenvolvimento do zero, em Flutter, do módulo do Coopcerto no super app do Sicoob',
+        'Arquitetura multimódulo do Coopcerto em Kotlin e Jetpack Compose, com ganhos de organização e tempo de build',
+        'Camada de observabilidade sobre o Firebase Crashlytics: redução estimada de ~40% no tempo de resolução de falhas críticas',
+        'Biblioteca de design system do Coopcerto',
+        'Diagnóstico e correção de falhas específicas de dispositivo, como invalidação de biometria em aparelhos Xiaomi'
+      ] },
+      { role: 'Desenvolvedor Android Júnior', company: 'Sicoob', period: 'mar 2021 – jul 2022', bullets: [
+        'Transição do backend Java e Spring Boot para o Android; manutenção do app e participação nas decisões de arquitetura mobile'
+      ] },
+      { role: 'Desenvolvedor Java Júnior', company: 'Stefanini', period: 'nov 2020 – fev 2021', bullets: [
+        'Aplicações web em Java e Angular; biblioteca interna de componentes Angular'
+      ] },
+      { role: 'Desenvolvedor Full Stack', company: 'ReVirtua', period: 'jul – nov 2020', bullets: [] },
+      { role: 'Estágio em PHP e JavaScript', company: 'Fundação Banco do Brasil', period: 'out 2019 – mar 2020', bullets: [
+        'Sistemas de projetos sociais em Laravel e Vue.js; script de sincronização entre duas bases'
+      ] },
+      { role: 'Estágios em suporte técnico', company: 'IESB e Gs.Data', period: '2018 – 2019', bullets: [
+        'Script shell que automatizou a instalação de softwares nos laboratórios'
+      ] }
+    ];
+    return {
+      jobs: jobs.map((j) => ({ ...j, hasBullets: j.bullets.length > 0 })),
+      skills: [
+        { title: 'Mobile', items: 'Kotlin, Jetpack Compose, Flutter, Dart, Kotlin Multiplatform, Java, XML' },
+        { title: 'Arquitetura', items: 'Multimódulo, MVVM, Clean Architecture, design system' },
+        { title: 'Qualidade', items: 'Firebase Crashlytics, observabilidade, testes de captura' },
+        { title: 'Backend e web', items: 'Spring Boot, Python, PHP e Laravel, Angular, Vue.js' },
+        { title: 'DevOps', items: 'GitLab CI, Jenkins, GitHub Actions, Docker, Firebase' },
+        { title: 'IA', items: 'Claude Code, agentes, MCP, skills, hooks, GitHub Copilot' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

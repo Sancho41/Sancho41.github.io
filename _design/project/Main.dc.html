@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gabriel Sancho — Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#141415}
+a{color:#ededed}a:hover{color:#ffffff}
+a{transition:color 160ms cubic-bezier(0.22,1,0.36,1)}
+a:focus-visible{outline:2px solid #f0b46a;outline-offset:2px}
+</style>
+</helmet>
+<div style="background: #141415; color: #ededed; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.5; min-height: 100vh">
+
+  <header style="max-width: 1240px; margin: 0 auto; padding: 0 32px; height: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+    <a href="#topo" style="font-weight: 500; font-size: 17px; text-decoration: none">Gabriel Sancho</a>
+    <nav aria-label="Principal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; font-size: 14px">
+      <a href="#historia" style="color: #a1a1a6; text-decoration: none">História</a>
+      <a href="#entregas" style="color: #a1a1a6; text-decoration: none">Entregas</a>
+      <a href="#ia" style="color: #a1a1a6; text-decoration: none">IA no dia a dia</a>
+      <a href="#en" style="color: #a1a1a6; text-decoration: none">EN</a>
+      <a href="#contato" style="display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 8px; background: #ededed; color: #141415; text-decoration: none; font-weight: 500">Contato</a>
+    </nav>
+  </header>
+
+  <main id="topo" style="max-width: 1240px; margin: 0 auto; padding: 0 32px">
+
+    <section aria-labelledby="h" style="padding: 80px 0 64px; display: flex; flex-direction: column; gap: 48px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px">
+        <div style="flex: 1 1 600px; display: flex; flex-direction: column; gap: 16px"><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #85858b">Oi, me chamo Gabriel</p><h1 id="h" style="margin: 0; font-weight: 500; font-size: clamp(40px, 5vw, 64px); line-height: 1.04; letter-spacing: -0.03em">Arquitetura e desenvolvimento mobile em Kotlin e Flutter</h1></div>
+        <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 20px">
+          <p style="margin: 0; font-size: 18px; line-height: 1.55; color: #a1a1a6">Há mais de 5 anos no setor financeiro, atuo em um app de benefícios com mais de 300 mil usuários. Atuo da arquitetura à produção: modularização, design system, observabilidade e, agora, a reconstrução do app em Flutter como módulo de um super app.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px">
+            <a href="#entregas" style="display: inline-flex; align-items: center; height: 48px; padding: 0 20px; border-radius: 10px; background: #ededed; color: #141415; text-decoration: none; font-weight: 500">Ver entregas</a>
+            <a href="Curriculo.dc.html" style="display: inline-flex; align-items: center; height: 48px; padding: 0 20px; border-radius: 10px; background: #232325; border: 1px solid rgba(237,237,237,0.08); text-decoration: none; font-weight: 500">Currículo PDF</a>
+          </div>
+        </div>
+      </div>
+
+      <figure aria-label="Editor com o arquivo Gabriel.kt e o preview da tela de perfil gerada por ele" style="margin: 0; border-radius: 16px; background: #0f0f10; border: 1px solid rgba(237,237,237,0.08); overflow: hidden; box-shadow: 0 24px 48px rgba(0,0,0,0.35)">
+        <div style="height: 40px; padding: 0 16px; display: flex; align-items: center; gap: 4px; border-bottom: 1px solid rgba(237,237,237,0.08); font-family: 'JetBrains Mono', monospace; font-size: 13px">
+          <span style="padding: 6px 12px; border-radius: 6px; background: #232325">Gabriel.kt</span>
+          <span style="padding: 6px 12px; color: #85858b">Historia.kt</span>
+          <span style="margin-left: auto; color: #85858b">Split · Preview</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap">
+          <pre style="flex: 1 1 520px; min-width: 0; margin: 0; padding: 24px 0; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.75"><code><sc-for list="{{code}}" as="l" hint-placeholder-count="15"><span style="display: block; padding-right: 24px"><span style="display: inline-block; width: 48px; padding-right: 16px; text-align: right; color: #5c5c62">{{l.n}}</span><span style="color: {{l.c1}}">{{l.a}}</span><span style="color: {{l.c2}}">{{l.b}}</span><span style="color: {{l.c3}}">{{l.c}}</span></span></sc-for></code></pre>
+          <div style="flex: 1 1 380px; min-height: 540px; border-left: 1px solid rgba(237,237,237,0.08); background: #19191b; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">@Preview · PerfilScreen</span>
+            <div role="img" aria-label="Preview de uma tela de perfil que mostra os campos do objeto Gabriel: ofício, hoje, foco, setor e pesquisa" style="width: 260px; height: 480px; border-radius: 36px; padding: 8px; box-sizing: border-box; background: #2e2e32; box-shadow: inset 0 1px 0 rgba(255,255,255,0.12)">
+              <div style="width: 100%; height: 100%; border-radius: 28px; background: #121214; color: #ededed; overflow: hidden; display: flex; flex-direction: column; padding: 28px 20px 20px; box-sizing: border-box; gap: 14px">
+                <div style="display: flex; align-items: center; gap: 12px">
+                  <span style="width: 48px; height: 48px; border-radius: 50%; background: #26262a; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 500; color: #f0b46a">G</span>
+                  <span style="display: flex; flex-direction: column"><span style="font-size: 19px; font-weight: 500">Gabriel</span><span style="font-size: 13px; color: #a1a1a6">Desenvolvedor mobile</span></span>
+                </div>
+                <div style="padding: 12px; border-radius: 12px; background: #f0b46a; color: #1a1206; display: flex; flex-direction: column; gap: 2px">
+                  <span style="font-size: 11px; opacity: 0.8">Hoje</span>
+                  <span style="font-size: 14px; font-weight: 500">Flutter em um super app bancário</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 6px">
+                  <span style="font-size: 11px; color: #a1a1a6">Foco</span>
+                  <div style="display: flex; flex-wrap: wrap; gap: 6px">
+                    <span style="padding: 4px 10px; border-radius: 8px; background: #26262a; font-size: 12px">Arquitetura</span>
+                    <span style="padding: 4px 10px; border-radius: 8px; background: #26262a; font-size: 12px">Bibliotecas</span>
+                    <span style="padding: 4px 10px; border-radius: 8px; background: #26262a; font-size: 12px">Observabilidade</span>
+                  </div>
+                </div>
+                <div style="border-radius: 12px; background: #1c1c1f; border: 1px solid rgba(237,237,237,0.08)">
+                  <div style="padding: 12px; display: flex; justify-content: space-between; gap: 8px; font-size: 13px"><span style="color: #a1a1a6">Setor</span><span style="font-weight: 500">Financeiro</span></div>
+                  <div style="padding: 12px; border-top: 1px solid rgba(237,237,237,0.08); display: flex; justify-content: space-between; gap: 8px; font-size: 13px"><span style="color: #a1a1a6">Pesquisa</span><span style="font-weight: 500">Eficiência com IA</span></div>
+                </div>
+                <span style="margin-top: auto; height: 40px; border-radius: 10px; background: #26262a; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500">Entrar em contato</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <!-- Story -->
+    <section id="historia" aria-labelledby="hs" style="padding: 96px 0; border-top: 1px solid rgba(237,237,237,0.08); display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 48px">
+      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 420px">
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">git log</p>
+        <h2 id="hs" style="margin: 0; font-weight: 500; font-size: 36px; line-height: 1.12; letter-spacing: -0.02em">Trajetória</h2>
+        <p style="margin: 0; font-size: 17px; color: #a1a1a6">Comecei em uma instituição financeira como desenvolvedor backend Java e assumi a manutenção de um projeto Android. O mobile se tornou minha especialidade.</p>
+      </div>
+      <ol style="margin: 0; padding: 0; list-style: none">
+        <sc-for list="{{story}}" as="s" hint-placeholder-count="6">
+          <li style="display: flex; gap: 24px; padding: 20px 0; border-top: 1px solid rgba(237,237,237,0.06)">
+            <span style="flex: 0 0 72px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: {{s.hashColor}}; padding-top: 3px">{{s.hash}}</span>
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">{{s.when}}</span>
+              <span style="font-weight: 500; font-size: 18px">{{s.title}}</span>
+              <span style="font-size: 15px; color: #a1a1a6">{{s.text}}</span>
+            </div>
+          </li>
+        </sc-for>
+      </ol>
+    </section>
+
+    <!-- How I work -->
+    <section aria-labelledby="cw" style="padding: 96px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 32px">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">cat COMO_TRABALHO.md</p>
+        <h2 id="cw" style="margin: 0; font-weight: 500; font-size: 36px; line-height: 1.12; letter-spacing: -0.02em">Como atuo</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+        <sc-for list="{{ways}}" as="w" hint-placeholder-count="3">
+          <div style="padding: 24px; border-radius: 16px; background: #19191b; border: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 8px">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{accent}}">{{w.tag}}</span>
+            <span style="font-weight: 500; font-size: 20px">{{w.title}}</span>
+            <span style="font-size: 15px; color: #a1a1a6">{{w.text}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- Deliveries -->
+    <section id="entregas" aria-labelledby="et" style="padding: 96px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 32px">
+      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">git log --merges · 2021 – hoje</p>
+        <h2 id="et" style="margin: 0; font-weight: 500; font-size: 36px; line-height: 1.12; letter-spacing: -0.02em">Principais entregas</h2>
+        <p style="margin: 0; font-size: 17px; color: #a1a1a6">Projetos em um app de benefícios com mais de 300 mil usuários, apresentados com contexto, solução e impacto.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <sc-for list="{{cases}}" as="c" hint-placeholder-count="4">
+          <article style="border-radius: 16px; background: #19191b; border: 1px solid rgba(237,237,237,0.08); overflow: hidden">
+            <div style="padding: 16px 24px; border-bottom: 1px solid rgba(237,237,237,0.08); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: baseline">
+              <h3 style="margin: 0; font-weight: 500; font-size: 22px; letter-spacing: -0.01em">{{c.title}}</h3>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">{{c.tag}}</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))">
+              <div style="padding: 20px 24px; display: flex; flex-direction: column; gap: 6px">
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">contexto</span>
+                <span style="font-size: 15px; color: #a1a1a6">{{c.context}}</span>
+              </div>
+              <div style="padding: 20px 24px; border-left: 1px solid rgba(237,237,237,0.06); display: flex; flex-direction: column; gap: 6px">
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">solução</span>
+                <span style="font-size: 15px">{{c.did}}</span>
+              </div>
+              <div style="padding: 20px 24px; border-left: 1px solid rgba(237,237,237,0.06); display: flex; flex-direction: column; gap: 6px">
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{accent}}">impacto</span>
+                <span style="font-size: 15px">{{c.result}}</span>
+              </div>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+
+      <!-- Now: Flutter -->
+      <article style="border-radius: 16px; border: 1px solid rgba(237,237,237,0.12); display: flex; flex-wrap: wrap; overflow: hidden">
+        <div style="flex: 1 1 460px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{accent}}">em andamento · Flutter</span>
+          <h3 style="margin: 0; font-weight: 500; font-size: 26px; line-height: 1.2; letter-spacing: -0.01em">Módulo de benefícios em um super app bancário</h3>
+          <p style="margin: 0; font-size: 16px; color: #a1a1a6">Desenvolvimento do zero, em Flutter, do módulo que vai concentrar todas as funcionalidades do app de benefícios dentro do super app. Concluída a migração, o módulo passa a receber novas funcionalidades de benefícios.</p>
+        </div>
+        <div style="flex: 1 1 400px; padding: 32px; background: #0f0f10; border-left: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 12px">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">Da stack nativa ao Flutter</span>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+            <sc-for list="{{flutter}}" as="f" hint-placeholder-count="4">
+              <li style="display: flex; gap: 12px; font-size: 15px"><span style="font-family: 'JetBrains Mono', monospace; color: {{f.color}}">{{f.mark}}</span><span>{{f.text}}</span></li>
+            </sc-for>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- AI -->
+    <section id="ia" aria-labelledby="ia-h" style="padding: 96px 0; border-top: 1px solid rgba(237,237,237,0.08); display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 48px">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">pesquisa independente</p>
+        <h2 id="ia-h" style="margin: 0; font-weight: 500; font-size: 36px; line-height: 1.12; letter-spacing: -0.02em">IA aplicada ao desenvolvimento</h2>
+        <p style="margin: 0; font-size: 17px; color: #a1a1a6">Pesquiso como integrar IA ao fluxo de desenvolvimento com eficiência, equilibrando qualidade de código e custo de tokens.</p>
+        <ul style="margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+          <sc-for list="{{learned}}" as="x" hint-placeholder-count="2">
+            <li style="padding: 16px 20px; border-radius: 12px; background: #19191b; border: 1px solid rgba(237,237,237,0.08); font-size: 16px">{{x}}</li>
+          </sc-for>
+        </ul>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 24px">
+        <div style="border-radius: 16px; background: #0f0f10; border: 1px solid rgba(237,237,237,0.08); overflow: hidden">
+          <div style="height: 40px; padding: 0 16px; display: flex; align-items: center; border-bottom: 1px solid rgba(237,237,237,0.08); font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">eficiencia-de-tokens.md</div>
+          <ol style="margin: 0; padding: 16px 20px; list-style: none; display: flex; flex-direction: column; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 14px">
+            <sc-for list="{{habits}}" as="hb" hint-placeholder-count="4">
+              <li style="display: flex; gap: 12px; padding: 8px 0"><span style="color: #5c5c62">{{hb.n}}</span><span style="color: #ededed">{{hb.title}}</span><span style="color: #85858b">{{hb.text}}</span></li>
+            </sc-for>
+          </ol>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">projetos de pesquisa</span>
+          <sc-for list="{{side}}" as="p" hint-placeholder-count="2">
+            <a href="{{p.href}}" style="padding: 16px 20px; border-radius: 12px; border: 1px solid rgba(237,237,237,0.08); text-decoration: none; display: flex; justify-content: space-between; align-items: center; gap: 16px">
+              <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 500">{{p.title}}</span><span style="font-size: 14px; color: #a1a1a6">{{p.text}}</span></span>
+              <span style="font-size: 14px; color: {{accent}}; flex: 0 0 auto">Relatório</span>
+            </a>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="hc" style="padding: 64px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 16px">
+      <h2 id="hc" style="margin: 0; font-weight: 500; font-size: 20px">Histórico</h2>
+      <ol style="margin: 0; padding: 0; list-style: none">
+        <sc-for list="{{jobs}}" as="j" hint-placeholder-count="6">
+          <li style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 12px 0; border-top: 1px solid rgba(237,237,237,0.06); font-size: 15px">
+            <span style="flex: 0 0 120px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b; padding-top: 2px">{{j.period}}</span>
+            <span style="flex: 1 1 320px">{{j.role}} <span style="color: #a1a1a6">· {{j.company}}</span></span>
+          </li>
+        </sc-for>
+      </ol>
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">Ciência da Computação, 2019–2023</p>
+    </section>
+
+    <section id="contato" aria-labelledby="ct" style="padding: 96px 0 64px; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 20px">
+      <h2 id="ct" style="margin: 0; font-weight: 500; font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; max-width: 720px">Entre em contato</h2>
+      <a href="mailto:gabriel.sancho13@gmail.com" style="font-size: 20px; color: {{accent}}">gabriel.sancho13@gmail.com</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 15px">
+        <a href="https://www.linkedin.com/in/sancho41" style="color: #a1a1a6; height: 44px; display: inline-flex; align-items: center">LinkedIn</a>
+        <a href="https://github.com/Sancho41" style="color: #a1a1a6; height: 44px; display: inline-flex; align-items: center">GitHub</a>
+        <a href="Curriculo.dc.html" style="color: #a1a1a6; height: 44px; display: inline-flex; align-items: center">Currículo PDF</a>
+      </div>
+      <p style="margin: 48px 0 0; font-size: 13px; color: #85858b">© 2026 Gabriel Sancho · Brasília, DF</p>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#f0b46a","options":["#f0b46a","#8fd3b6","#7ab8ff"]},"$preview":{"width":1440,"height":5600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#f0b46a';
+    const K = '#f0b46a', S = '#8fd3b6', T = '#ededed', M = '#85858b';
+    const L = (a, c1, b, c2, c, c3) => ({ a: a || '', b: b || '', c: c || '', c1: c1 || T, c2: c2 || T, c3: c3 || T });
+    const lines = [
+      L('// um pouco sobre mim', M),
+      L('object ', K, 'Gabriel {', T),
+      L('  val ', K, 'oficio = ', T, '"desenvolvedor mobile"', S),
+      L('  val ', K, 'hoje = ', T, '"Flutter em um super app bancário"', S),
+      L('  val ', K, 'foco = listOf(', T),
+      L('    ', T, '"arquitetura", "bibliotecas", "observabilidade"', S),
+      L('  )', T),
+      L('  val ', K, 'setor = ', T, '"financeiro"', S),
+      L('  val ', K, 'pesquisa = ', T, '"eficiência com IA"', S),
+      L('}', T),
+      L(''),
+      L('@Preview', K),
+      L('@Composable ', K, 'fun ', K, 'PerfilScreen() =', T),
+      L('  Perfil(Gabriel)', T),
+      L('')
+    ];
+    const muted = '#85858b';
+    return {
+      accent,
+      code: lines.map((l, i) => ({ ...l, n: i + 1 })),
+      mini: [
+        { when: 'em casa', what: 'O primeiro PC', dot: '#d8c7aa' },
+        { when: 'curso técnico', what: 'Portugol, HTML e PHP', dot: '#d8c7aa' },
+        { when: '2021', what: 'Backend Java', dot: '#d8c7aa' },
+        { when: 'logo depois', what: 'O primeiro projeto Android', dot: '#d8c7aa' },
+        { when: 'hoje', what: 'Flutter no super app', dot: '#7a4a12' }
+      ],
+      story: [
+        { hash: '0000001', hashColor: muted, when: 'em casa', title: 'Primeiro contato', text: 'O primeiro computador em casa despertou o interesse por tecnologia.' },
+        { hash: 'a17c3e0', hashColor: muted, when: 'curso técnico', title: 'Formação técnica', text: 'No curso técnico de informática, os primeiros passos com lógica de programação, HTML e PHP.' },
+        { hash: '5e2b9d4', hashColor: muted, when: '2018 – 2021', title: 'Início de carreira', text: 'Suporte técnico, desenvolvimento web com Laravel e Vue.js em uma fundação social e Java com Angular em uma consultoria de TI, em paralelo à graduação em Ciência da Computação.' },
+        { hash: '9c40f7a', hashColor: muted, when: '2021', title: 'Transição para o mobile', text: 'Contratado em uma instituição financeira como desenvolvedor backend Java, assumi a manutenção de um projeto Android e passei a me dedicar ao desenvolvimento mobile.' },
+        { hash: 'd31a8b2', hashColor: muted, when: '2022 – hoje', title: 'Analista de Programação Pleno', text: 'Atuação em arquitetura, design system e observabilidade em um app de benefícios.' },
+        { hash: 'f08e6c1', hashColor: accent, when: 'agora', title: 'Flutter no super app', text: 'Desenvolvimento do zero do módulo de benefícios em um super app bancário.' }
+      ].reverse(),
+      ways: [
+        { tag: 'ecossistema', title: 'Visão de ecossistema', text: 'Atuo além das telas: arquitetura, bibliotecas e a base técnica que sustenta o app.' },
+        { tag: 'entrega', title: 'Velocidade com qualidade', text: 'Diagnóstico rápido de problemas em produção e entregas ágeis, sem abrir mão da qualidade do código.' },
+        { tag: 'complexidade', title: 'Problemas difíceis de reproduzir', text: 'Experiência com falhas que só ocorrem em dispositivos específicos e não aparecem no ambiente de desenvolvimento.' }
+      ],
+      cases: [
+        { title: 'Arquitetura modular do app', tag: 'arquitetura · Kotlin · Compose', context: 'O app foi concebido para ser integrado a um super app bancário, à época nativo, sem necessidade de reescrita.', did: 'Arquitetura multimódulo em Kotlin e Jetpack Compose desde a concepção do projeto.', result: 'Código mais organizado e builds mais rápidos. A arquitetura seguiu trazendo ganhos mesmo após o super app mudar de tecnologia.' },
+        { title: 'Observabilidade de erros em produção', tag: 'observabilidade · Firebase Crashlytics', context: 'Falhas ocorriam nos dispositivos dos usuários sem visibilidade da causa, num projeto ainda sem cobertura ampla de testes automatizados.', did: 'Desenvolvi uma camada de abstração sobre o Firebase Crashlytics que permite rastrear qualquer erro do app.', result: 'Redução estimada de ~40% no tempo de resolução de falhas críticas: a stacktrace exata substituiu a reprodução manual do estado da conta do usuário.' },
+        { title: 'Falhas específicas de dispositivo', tag: 'Android · fragmentação', context: 'A fragmentação do Android gera erros que não se reproduzem no ambiente de desenvolvimento.', did: 'Investigação e correção de casos como falhas de navegação após atualizações de sistema e invalidação de biometria em aparelhos de um fabricante específico.', result: 'Estabilidade restabelecida para os usuários afetados, em problemas de diagnóstico difícil.' },
+        { title: 'Design system do app', tag: 'biblioteca · Compose', context: 'Padronizar a interface do app e acelerar a construção de telas.', did: 'Criei a biblioteca de design system, com os componentes de interface do app.', result: 'Consistência visual e reaproveitamento de componentes nas telas do app.' }
+      ],
+      flutter: [
+        { mark: '=', color: '#8fd3b6', text: 'Transposição direta de padrões e arquitetura do Kotlin para o Dart' },
+        { mark: '≠', color: accent, text: 'Adaptação à gestão de estado e à verbosidade do Flutter' },
+        { mark: '≠', color: accent, text: 'App host dedicado para desenvolver o módulo de forma isolada' },
+        { mark: '≠', color: accent, text: 'Escolha criteriosa de dependências, já que o módulo integra um app maior' }
+      ],
+      learned: [
+        'Com orçamento ilimitado de tokens, agentes já constroem praticamente qualquer coisa. O desafio real é eficiência',
+        'Em bases de código existentes, a IA rende mais como copiloto e ferramenta de pesquisa do que com delegação total'
+      ],
+      habits: [
+        { n: '01', title: 'Documentação como contexto', text: 'menos tentativa e erro do agente' },
+        { n: '02', title: 'Sessões curtas e focadas', text: 'menos contexto, menor custo' },
+        { n: '03', title: 'Skills', text: 'instruções reaproveitáveis para tarefas recorrentes' },
+        { n: '04', title: 'Scripts determinísticos', text: 'a IA não gera o que um script resolve' }
+      ],
+      side: [
+        { title: 'Jornada Justa', text: 'App Android e web construído por um time de 9 agentes especializados em 6 dias: 213 issues e 168 PRs', href: 'Jornada.dc.html' },
+        { title: 'HTMAS', text: 'Arquitetura multimódulo de super app para Android e web, construída por um time de agentes', href: 'Htmas.dc.html' }
+      ],
+      jobs: [
+        { period: '2022 – hoje', role: 'Analista de Programação Pleno', company: 'Instituição financeira' },
+        { period: '2021 – 2022', role: 'Desenvolvedor Android Júnior', company: 'Instituição financeira' },
+        { period: '2020 – 2021', role: 'Desenvolvedor Java Júnior', company: 'Consultoria de TI' },
+        { period: '2020', role: 'Desenvolvedor Full Stack', company: 'Contrato temporário' },
+        { period: '2019 – 2020', role: 'Estágio em PHP e JavaScript', company: 'Fundação social' },
+        { period: '2018 – 2019', role: 'Estágios em suporte técnico', company: 'Instituição de ensino e empresa privada' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

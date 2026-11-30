@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gabriel Sancho — Jornada Justa, produto e design</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#141415}
+a{color:#ededed}a:hover{color:#ffffff}
+a{transition:color 160ms cubic-bezier(0.22,1,0.36,1)}
+a:focus-visible{outline:2px solid #f0b46a;outline-offset:2px}
+</style>
+</helmet>
+<div style="background: #141415; color: #ededed; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.5; min-height: 100vh">
+
+  <header style="max-width: 1240px; margin: 0 auto; padding: 0 32px; height: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+    <a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; color: #a1a1a6; text-decoration: none; font-size: 14px">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+      Gabriel Sancho
+    </a>
+    <nav aria-label="Projetos de pesquisa" style="display: flex; gap: 4px; font-size: 14px">
+      <a href="Jornada.dc.html" aria-current="page" style="padding: 8px 14px; border-radius: 8px; background: #232325; text-decoration: none">Jornada Justa</a>
+      <a href="Htmas.dc.html" style="padding: 8px 14px; border-radius: 8px; color: #a1a1a6; text-decoration: none">HTMAS</a>
+    </nav>
+  </header>
+
+  <main style="max-width: 1240px; margin: 0 auto; padding: 0 32px">
+
+    <div style="padding: 8px 0 0"><nav aria-label="Jornada Justa" style="display: flex; gap: 24px; border-bottom: 1px solid rgba(237,237,237,0.08)"><a href="Jornada.dc.html" style="display: inline-flex; align-items: center; height: 44px; white-space: nowrap; text-decoration: none; font-weight: 500; color: #a1a1a6; border-bottom: 2px solid transparent">Experimento</a><a href="JornadaApp.dc.html" style="display: inline-flex; align-items: center; height: 44px; white-space: nowrap; text-decoration: none; font-weight: 500; color: #a1a1a6; border-bottom: 2px solid transparent">O app</a><a href="JornadaProduto.dc.html" aria-current="page" style="display: inline-flex; align-items: center; height: 44px; white-space: nowrap; text-decoration: none; font-weight: 500; border-bottom: 2px solid #f0b46a">Produto e design</a></nav></div>
+
+    <section aria-labelledby="t" style="padding: 56px 0; display: flex; flex-direction: column; gap: 16px">
+      <h1 id="t" style="margin: 0; max-width: 18ch; font-weight: 500; font-size: clamp(40px, 5vw, 64px); line-height: 1.06; letter-spacing: -0.03em">Onde a autonomia não bastou</h1>
+      <p style="margin: 0; max-width: 44rem; font-size: 20px; line-height: 1.5">Também deixei com a IA a pesquisa para encontrar o produto e a criação da interface. Foram as partes mais fracas: a pesquisa ficou rasa, e o app não deixa claro o que é cada coisa na tela.</p>
+    </section>
+    <section aria-labelledby="pes" style="padding: 80px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 32px">
+      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">01-ideacao.md · 02-tendencias.md</p>
+        <h2 id="pes" style="margin: 0; font-weight: 500; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em">Como a IA chegou ao produto</h2>
+        <p style="margin: 0; font-size: 17px; color: #a1a1a6">Os dois documentos que levaram à ideia são do mesmo dia, 19/11.</p>
+      </div>
+      <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+        <sc-for list="{{steps}}" as="x" hint-placeholder-count="4">
+          <li style="padding: 24px; border-radius: 14px; background: #19191b; border: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #f0b46a">{{x.n}}</span><span style="font-weight: 500; font-size: 19px">{{x.title}}</span><span style="font-size: 15px; color: #a1a1a6">{{x.text}}</span></li>
+        </sc-for>
+      </ol>
+    </section>
+    <section aria-labelledby="gap" style="padding: 80px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 32px">
+      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">avaliação da pesquisa</p>
+        <h2 id="gap" style="margin: 0; font-weight: 500; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em">Por que achei a pesquisa fraca</h2>
+        <p style="margin: 0; font-size: 17px; color: #a1a1a6">Ela encontrou uma brecha na loja, mas não mostrou que havia um problema a resolver para alguém.</p>
+      </div>
+      <dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 0 48px">
+        <sc-for list="{{gaps}}" as="x" hint-placeholder-count="4">
+          <div style="padding: 16px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 2px"><dt style="font-weight: 500">{{x.title}}</dt><dd style="margin: 0; font-size: 15px; color: #a1a1a6">{{x.text}}</dd></div>
+        </sc-for>
+      </dl>
+      <figure style="margin: 0; padding: 40px; border-radius: 16px; background: #0f0f10; border: 1px solid rgba(240,180,106,0.4); display: flex; flex-direction: column; gap: 12px"><blockquote style="margin: 0; font-weight: 500; font-size: 30px; line-height: 1.25; letter-spacing: -0.01em">“Isso funcionou e pode ser repetido igual.”</blockquote><figcaption style="font-size: 15px; color: #a1a1a6">A IA no papel de PO, na retrospectiva, sobre a etapa de descoberta. Minha avaliação foi a oposta.</figcaption></figure>
+    </section>
+    <section aria-labelledby="ui" style="padding: 80px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 32px">
+      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">design/redesign/diagnostico.md</p>
+        <h2 id="ui" style="margin: 0; font-weight: 500; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em">A interface melhorou, mas não ficou clara</h2>
+        <p style="margin: 0; font-size: 17px; color: #a1a1a6">Depois da primeira versão, pedi um redesign. Ele corrigiu os problemas mais visíveis. O entendimento de cada elemento continuou ruim.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+        <div style="flex: 0 1 500px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+          <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><div style="border-radius: 24px; padding: 6px; box-sizing: border-box; background: #2a2a2d"><div style="border-radius: 18px; overflow: hidden; padding-top: 10px; background: #0d0f0f"><img src="/_blob/41ba89481a6a311631e7564756d8589c" alt="Primeira versão do calendário, em modo escuro, sem as horas da semana" style="display: block; width: 100%; aspect-ratio: 540 / 1089; object-fit: contain; object-position: top"></div></div><figcaption style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">22/11 · antes</span><span style="font-size: 14px">Sem as horas da semana</span></figcaption></figure>
+          <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><div style="border-radius: 24px; padding: 6px; box-sizing: border-box; background: #2a2a2d"><div style="border-radius: 18px; overflow: hidden; padding-top: 10px; background: #f1f5f6"><img src="/_blob/a46067454d4b0da5d2dfeba690622793" alt="Calendário depois do redesign, com 40 de 44 horas no topo" style="display: block; width: 100%; aspect-ratio: 540 / 1089; object-fit: contain; object-position: top"></div></div><figcaption style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">24/11 · depois</span><span style="font-size: 14px">A resposta foi para o topo</span></figcaption></figure>
+        </div>
+        <div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 48px">
+        <div style="display: flex; flex-direction: column; gap: 16px"><h3 style="margin: 0; font-weight: 500; font-size: 20px">O que faltava na primeira versão</h3><p style="margin: 0; font-size: 15px; color: #a1a1a6">Da revisão de design feita por um agente em 22/11, que deu média 27 de 40 às telas e 24 ao calendário.</p>
+        <dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 0 48px">
+        <sc-for list="{{first}}" as="x" hint-placeholder-count="4">
+          <div style="padding: 16px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 2px"><dt style="font-weight: 500">{{x.title}}</dt><dd style="margin: 0; font-size: 15px; color: #a1a1a6">{{x.text}}</dd></div>
+        </sc-for>
+      </dl></div>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px"><h3 style="margin: 0; font-weight: 500; font-size: 20px">O que continuou pouco claro</h3>
+        <dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 0 48px">
+        <sc-for list="{{unclear}}" as="x" hint-placeholder-count="4">
+          <div style="padding: 16px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 2px"><dt style="font-weight: 500">{{x.title}}</dt><dd style="margin: 0; font-size: 15px; color: #a1a1a6">{{x.text}}</dd></div>
+        </sc-for>
+      </dl></div>
+    </section>
+    <section aria-labelledby="apr" style="padding: 80px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 32px">
+      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">o que isso mostrou</p>
+        <h2 id="apr" style="margin: 0; font-weight: 500; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em">O que levo dessa parte</h2>
+        <p style="margin: 0; font-size: 17px; color: #a1a1a6">A IA entregou um app que funciona. Decidir se ele era o app certo, e se dava para entendê-lo, continuou sendo trabalho humano.</p>
+      </div>
+      <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+        <sc-for list="{{learned}}" as="x" hint-placeholder-count="3">
+          <li style="padding: 24px; border-radius: 14px; background: #19191b; border: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 8px"><span style="font-weight: 500; font-size: 19px">{{x.title}}</span><span style="font-size: 15px; color: #a1a1a6">{{x.text}}</span></li>
+        </sc-for>
+      </ol>
+    </section>
+    <section aria-label="Próximo projeto" style="padding: 64px 0 80px; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">Claude Code · KMP · Compose Multiplatform · Wasm · Firebase · Gitea Actions</span>
+      <a href="Htmas.dc.html" style="display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 10px; background: #ededed; color: #141415; text-decoration: none; font-weight: 500">Próximo: HTMAS
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      steps: [
+        { n: '01', title: '15 ideias', text: 'Geradas em três perspectivas: produto, design e engenharia' },
+        { n: '02', title: '3 analisadas', text: 'Escalas, timer e controle de horas. As três estavam saturadas no mercado global' },
+        { n: '03', title: 'Cerca de 60 apps', text: 'Páginas da Play Store lidas no navegador: downloads, nota e última atualização' },
+        { n: '04', title: '8 temas', text: 'Tendências cruzadas com a loja. O fim da escala 6x1 foi o escolhido' }
+      ],
+      gaps: [
+        { title: 'Nenhum usuário ouvido', text: 'O documento de produto admite que não há dados de uso, testes com usuários nem depoimentos' },
+        { title: 'Uma única lente', text: 'A concorrência foi medida só pela Play Store, com downloads em faixas e sem volume de busca' },
+        { title: 'Demanda presumida', text: 'A falta de um líder local foi lida como oportunidade, sem testar se as pessoas queriam o app' },
+        { title: 'Contexto inferido', text: 'A situação de uso do trabalhador está marcada como inferência no próprio documento' }
+      ],
+      first: [
+        { title: 'Sem a resposta principal', text: 'O calendário não mostrava se as horas da semana cabiam na lei, que era a promessa do app' },
+        { title: 'Estados parecidos', text: 'No modo escuro, trabalho e folga tinham contraste de 1,19:1 entre si' },
+        { title: 'Rótulos difíceis', text: 'Textos de 10 sp e abreviados, como “Trab.”, na informação mais importante' },
+        { title: 'Sem tela larga', text: 'Uma coluna só, embora o produto prometesse também a web' }
+      ],
+      unclear: [
+        { title: '“Semana de transição” e “sem veredito”', text: 'Termos de regra no lugar de uma resposta direta para o trabalhador' },
+        { title: 'A barra com 40, 42 e 44', text: 'Três marcas quase sobrepostas, com números que se juntam e são difíceis de ler' },
+        { title: '“Primeiro dia de trabalho do ciclo”', text: 'Pede que a pessoa pense na escala como um ciclo, e não na rotina dela' },
+        { title: 'Símbolos do calendário', text: 'Sol, contorno tracejado e lua dependem de uma legenda que fica abaixo da dobra' }
+      ],
+      learned: [
+        { title: 'Construir não é descobrir', text: 'Com autonomia, a IA avançou rápido no código. Na descoberta do produto, ficou na superfície' },
+        { title: 'A IA não pesou os limites', text: 'Ela registrou as limitações da pesquisa e, mesmo assim, recomendou repeti-la igual' },
+        { title: 'Clareza precisa de gente', text: 'Checklists pegaram contraste e tamanho de fonte. Nenhum mostrou se a tela era compreendida' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
