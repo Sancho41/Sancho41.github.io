@@ -76,11 +76,11 @@ a:focus-visible{outline:2px solid #f0b46a;outline-offset:2px}
     <section aria-labelledby="prv" style="padding: 80px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 32px">
       <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
         <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">README.md · o que a demo precisa provar</p>
-        <h2 id="prv" style="margin: 0; font-weight: 500; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em">As oito provas</h2>
-        <p style="margin: 0; font-size: 17px; color: #a1a1a6">Três estão no código, duas em parte e três não foram feitas.</p>
+        <h2 id="prv" style="margin: 0; font-weight: 500; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em">As sete provas</h2>
+        <p style="margin: 0; font-size: 17px; color: #a1a1a6">Três estão no código, duas em parte e duas não foram feitas.</p>
       </div>
       <ul style="margin: 0; padding: 0; list-style: none; border-radius: 16px; background: #19191b; border: 1px solid rgba(237,237,237,0.08)">
-        <sc-for list="{{claims}}" as="x" hint-placeholder-count="8">
+        <sc-for list="{{claims}}" as="x" hint-placeholder-count="7">
           <li style="padding: 16px 24px; border-bottom: 1px solid rgba(237,237,237,0.06); display: flex; gap: 24px; align-items: baseline"><span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{x.c}}">{{x.s}}</span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 500">{{x.a}}</span><span style="font-size: 15px; color: #a1a1a6">{{x.b}}</span></span></li>
         </sc-for>
       </ul>
@@ -118,7 +118,6 @@ class Component extends DCLogic {
         { c: '#f0b46a', s: 'em parte', a: 'O shell descobre as features pelos contratos', b: 'A descoberta existe e é testada, mas o módulo composition lista as implementações à mão' },
         { c: '#f0b46a', s: 'em parte', a: 'Versão própria por módulo', b: 'Cada repositório publica a sua. O shell ainda compila os vizinhos direto do código' },
         { c: '#a1a1a6', s: 'não feito', a: 'Ligar e desligar por flag', b: 'Planejado para uma fatia futura' },
-        { c: '#a1a1a6', s: 'não feito', a: 'Framework único no iOS', b: 'O iOS saiu do escopo em 25/11' },
         { c: '#a1a1a6', s: 'não feito', a: 'Mini app de parceiro', b: 'Era opcional' }
       ],
       rules: [

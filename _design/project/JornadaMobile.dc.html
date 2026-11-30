@@ -25,7 +25,7 @@ a:focus-visible{outline:2px solid #f0b46a;outline-offset:2px}
         Gabriel Sancho
       </a>
       <nav aria-label="Projetos de pesquisa" style="display: flex; gap: 4px; font-size: 13px">
-        <a href="JornadaMobile.dc.html" aria-current="page" style="padding: 8px 10px; border-radius: 8px; background: #232325; text-decoration: none">Jornada</a>
+        <a href="JornadaMobile.dc.html" aria-current="page" style="padding: 8px 10px; border-radius: 8px; background: #232325; text-decoration: none">Jornada Justa</a>
         <a href="HtmasMobile.dc.html" style="padding: 8px 10px; border-radius: 8px; color: #a1a1a6; text-decoration: none">HTMAS</a>
       </nav>
     </div>
@@ -38,33 +38,37 @@ a:focus-visible{outline:2px solid #f0b46a;outline-offset:2px}
 
 
     <section aria-labelledby="h" style="padding: 40px 0; display: flex; flex-direction: column; gap: 16px">
-      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">Projeto de pesquisa · 19 a 24/11/2026</p>
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">Projeto de pesquisa · 19 a 24/11/2026 · Claude Code com subagentes</p>
       <h1 id="h" style="margin: 0; font-weight: 500; font-size: 40px; line-height: 1.04; letter-spacing: -0.03em">Jornada Justa</h1>
       <p style="margin: 0; font-size: 18px; line-height: 1.5">Experimento sobre como o Claude Code trabalha com subagentes: até onde um processo inteiro pode ser automatizado, e o que muda quando a IA ganha autonomia aos poucos.</p>
-      <p style="margin: 0; font-size: 15px; color: #a1a1a6">Comecei aprovando as decisões centrais, apertei o controle quando perdi visibilidade e, com o processo mais maduro, deleguei fatias inteiras. O resultado é um app Android e web funcional sobre o fim da escala 6x1.</p>
+      <p style="margin: 0; font-size: 15px; color: #a1a1a6">Comecei aprovando as decisões centrais, apertei o controle quando perdi visibilidade e, com o processo mais maduro, deleguei fatias inteiras. O resultado é um app Android e web funcional, que mostra ao trabalhador CLT o que muda com o fim da escala 6x1.</p>
       <dl style="margin: 8px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
         <sc-for list="{{facts}}" as="f" hint-placeholder-count="6">
-          <div style="padding: 14px 16px; border-radius: 12px; background: #19191b; border: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column-reverse; gap: 2px">
+          <div style="padding: 14px 16px; border-radius: 12px; background: #19191b; border: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 2px">
             <dt style="font-size: 13px; color: #a1a1a6">{{f.label}}</dt>
             <dd style="margin: 0; font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums">{{f.value}}</dd>
           </div>
         </sc-for>
       </dl>
 
-      <figure aria-label="Captura real do app Jornada Justa" style="margin: 12px 0 0; padding: 20px; border-radius: 16px; background: #19191b; border: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; align-items: center; gap: 10px">
+      <figure aria-label="Editor com a descrição do experimento em Kotlin e uma captura real do app Jornada Justa" style="margin: 12px 0 0; border-radius: 16px; background: #0f0f10; border: 1px solid rgba(237,237,237,0.08); overflow: hidden">
+        <div style="height: 36px; padding: 0 12px; display: flex; align-items: center; gap: 4px; border-bottom: 1px solid rgba(237,237,237,0.08); font-family: 'JetBrains Mono', monospace; font-size: 12px"><span style="padding: 4px 10px; border-radius: 6px; background: #232325">Experimento.kt</span><span style="margin-left: auto; color: #85858b">Split · Preview</span></div>
+        <pre tabindex="0" aria-label="Código de Experimento.kt" style="margin: 0; padding: 16px 0; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.75"><code><sc-for list="{{code}}" as="l" hint-placeholder-count="14"><span style="display: block; padding-right: 16px"><span aria-hidden="true" style="display: inline-block; width: 32px; padding-right: 12px; text-align: right; color: #5c5c62">{{l.n}}</span><span style="color: {{l.c1}}">{{l.a}}</span><span style="color: {{l.c2}}">{{l.b}}</span><span style="color: {{l.c3}}">{{l.c}}</span></span></sc-for></code></pre>
+        <div style="padding: 20px; border-top: 1px solid rgba(237,237,237,0.08); background: #19191b; display: flex; flex-direction: column; align-items: center; gap: 10px">
         <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">CalendarScreen · captura do app</span>
         <div style="width: 230px; border-radius: 32px; padding: 7px; box-sizing: border-box; background: #2a2a2d; box-shadow: inset 0 1px 0 rgba(255,255,255,0.12)">
               <div style="border-radius: 25px; overflow: hidden; background: #f1f5f6; padding-top: 14px">
                 <img src="/_blob/a46067454d4b0da5d2dfeba690622793" alt="Tela real do app Jornada Justa: semana de 40 horas de 44 permitidas, escala 5x2 e calendário de novembro de 2026 com as folgas em amarelo" style="display: block; width: 100%; height: auto">
               </div>
             </div>
+      </div>
       </figure>
     </section>
 
     <section aria-labelledby="met" style="padding: 48px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 16px">
       <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">METODO.md</p>
       <h2 id="met" style="margin: 0; font-weight: 500; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em">Autonomia gradual</h2>
-      <p style="margin: 0; font-size: 15px; color: #a1a1a6">O objetivo era observar como a IA se organiza com as próprias instruções. A autonomia foi concedida em etapas, e recuou quando o processo falhou.</p>
+      <p style="margin: 0; font-size: 15px; color: #a1a1a6">O objetivo era observar como a IA se organiza com as próprias instruções, sem partir de um processo de mercado. A autonomia foi concedida em etapas, e recuou quando o processo falhou.</p>
       <sc-for list="{{method}}" as="m" hint-placeholder-count="3">
         <div style="padding: 16px; border-radius: 12px; background: #19191b; border: 1px solid rgba(237,237,237,0.08); display: flex; gap: 14px">
           <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{accent}}; padding-top: 3px">{{m.n}}</span>
@@ -74,12 +78,13 @@ a:focus-visible{outline:2px solid #f0b46a;outline-offset:2px}
     </section>
 
     <section aria-labelledby="num" style="padding: 48px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 16px">
-      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">17 sessões principais · 298 de subagentes</p>
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">análise de 17 sessões principais e 298 sessões de subagentes</p>
       <h2 id="num" style="margin: 0; font-weight: 500; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em">Tokens e tempo, dia a dia</h2>
-      <p style="margin: 0; font-size: 15px; color: #a1a1a6">No primeiro dia de modo autônomo, 23/11, os tokens chegaram ao pico, com 13 prompts meus, contra 68 na véspera.</p>
+      <p style="margin: 0; font-size: 15px; color: #a1a1a6">No primeiro dia de modo autônomo, 23/11, o volume de tokens chegou ao pico, com 13 prompts meus, contra 68 na véspera.</p>
       <figure aria-label="Tokens por dia, sessão principal e subagentes, com o número de prompts do autor" style="margin: 0; padding: 20px; border-radius: 14px; background: #0f0f10; border: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">Tokens por dia, em milhões</span>
         <span style="display: flex; gap: 14px; font-size: 12px; color: #a1a1a6">
-          <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #6b6b72"></span>Principal</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #6b6b72"></span>Sessão principal</span>
           <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 2px; background: {{accent}}"></span>Subagentes</span>
         </span>
         <sc-for list="{{days}}" as="d" hint-placeholder-count="6">
@@ -91,11 +96,11 @@ a:focus-visible{outline:2px solid #f0b46a;outline-offset:2px}
             </div>
           </div>
         </sc-for>
-        <p style="margin: 0; font-size: 12px; color: #85858b">Em milhões de tokens; 97,7% do total é leitura de cache</p>
+        <p style="margin: 0; font-size: 12px; color: #85858b">Tokens deduplicados por mensagem; 97,7% do total é leitura de cache</p>
       </figure>
       <dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
         <sc-for list="{{stats}}" as="s" hint-placeholder-count="6">
-          <div style="padding: 14px 16px; border-radius: 12px; background: #19191b; border: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column-reverse; gap: 2px">
+          <div style="padding: 14px 16px; border-radius: 12px; background: #19191b; border: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 2px">
             <dt style="font-size: 13px; color: #a1a1a6">{{s.label}}</dt>
             <dd style="margin: 0; font-size: 20px; font-weight: 500; font-variant-numeric: tabular-nums">{{s.value}}</dd>
           </div>
@@ -106,20 +111,22 @@ a:focus-visible{outline:2px solid #f0b46a;outline-offset:2px}
     <section aria-labelledby="time" style="padding: 48px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 16px">
       <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">.claude/agents/</p>
       <h2 id="time" style="margin: 0; font-weight: 500; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em">O time de agentes</h2>
-      <p style="margin: 0; font-size: 15px; color: #a1a1a6">Nove agentes com conta própria no Gitea. A sessão principal atuou como Product Owner: 297 chamadas de subagentes, com até 8 ativos ao mesmo tempo.</p>
+      <p style="margin: 0; font-size: 15px; color: #a1a1a6">Nove agentes, cada um com conta própria no Gitea. A sessão principal atuou como Product Owner e orquestrou o trabalho: 297 chamadas de subagentes e 225 retomadas de agentes já em execução, com até 8 agentes ativos ao mesmo tempo.</p>
       <ul style="margin: 0; padding: 0; list-style: none; border-radius: 14px; border: 1px solid rgba(237,237,237,0.08)">
         <sc-for list="{{team}}" as="m" hint-placeholder-count="8">
           <li style="padding: 14px 16px; border-bottom: 1px solid rgba(237,237,237,0.06); display: flex; flex-direction: column; gap: 6px">
             <span style="display: flex; justify-content: space-between; gap: 12px"><span style="font-weight: 500">{{m.role}}</span><span style="font-size: 14px; font-variant-numeric: tabular-nums">{{m.tokens}}</span></span>
+            <span style="font-size: 14px; color: #a1a1a6">{{m.does}}</span>
             <span style="display: block; height: 6px; border-radius: 3px; background: #2a2a2d"><span style="display: block; height: 6px; border-radius: 3px; width: {{m.share}}; background: {{m.bar}}"></span></span>
             <span style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: #a1a1a6"><span>{{m.model}} · {{m.calls}} chamadas</span><span>{{m.time}} ativo</span></span>
           </li>
         </sc-for>
       </ul>
+      <p style="margin: 0; font-size: 13px; color: #85858b">Participação relativa ao total de tokens do projeto. Tempo ativo calculado pelas transcrições, com intervalos limitados a 10 minutos</p>
     </section>
 
     <section aria-labelledby="dec" style="padding: 48px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 16px">
-      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">35 decisões registradas</p>
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">docs/04-decisoes.md · 35 decisões registradas</p>
       <h2 id="dec" style="margin: 0; font-weight: 500; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em">O que a IA propôs, e onde precisei intervir</h2>
       <p style="margin: 0; font-size: 15px; color: #a1a1a6">15 das 35 decisões têm a origem registrada, e todas passaram por um pedido, revisão, escolha ou aprovação minha.</p>
       <div style="padding: 20px; border-radius: 14px; background: #19191b; border: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 4px">
@@ -145,7 +152,7 @@ a:focus-visible{outline:2px solid #f0b46a;outline-offset:2px}
     <section aria-labelledby="built" style="padding: 48px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 16px">
       <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">git log · ./gradlew build</p>
       <h2 id="built" style="margin: 0; font-weight: 500; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em">O que foi construído</h2>
-      <p style="margin: 0; font-size: 15px; color: #a1a1a6">Todo o código foi escrito pelos agentes: nenhum dos 174 commits do app é meu.</p>
+      <p style="margin: 0; font-size: 15px; color: #a1a1a6">Todo o código foi escrito pelos agentes: nenhum dos 174 commits do app é meu. Fatias 0 a 9 entregues na main; a fatia 10, de publicação na loja, não foi iniciada.</p>
       <sc-for list="{{built}}" as="b" hint-placeholder-count="6">
         <div style="padding: 16px; border-radius: 12px; background: #19191b; border: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 4px">
           <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">{{b.tag}}</span>
@@ -180,6 +187,24 @@ a:focus-visible{outline:2px solid #f0b46a;outline-offset:2px}
 class Component extends DCLogic {
   renderVals() {
     const accent = this.props.accent ?? '#f0b46a';
+    const K = '#f0b46a', S = '#8fd3b6', T = '#ededed', M = '#85858b';
+    const L = (a, c1, b, c2, c, c3) => ({ a: a || '', b: b || '', c: c || '', c1: c1 || T, c2: c2 || T, c3: c3 || T });
+    const lines = [
+      L('// a pergunta', M),
+      L('val ', K, 'pergunta = ', T, '"até onde delegar a um time de agentes?"', S),
+      L('val ', K, 'ferramenta = ', T, '"Claude Code + subagentes"', S),
+      L('val ', K, 'agentes = ', T, '9', S),
+      L('val ', K, 'escala = listOf(', T, '"tarefas pequenas", "entregas inteiras"', S, ')', T),
+      L(''),
+      L('// o produto que ela escolheu', M),
+      L('val ', K, 'produto = ', T, '"App Android e web"', S),
+      L('val ', K, 'tema = ', T, '"fim da escala 6x1"', S),
+      L(''),
+      L('@Preview', K),
+      L('@Composable ', K, 'fun ', K, 'CalendarPreview() =', T),
+      L('  CalendarScreen(state, actions)', T),
+      L('')
+    ];
     const daysRaw = [
       { day: '19/11', main: 4.3, sub: 0, prompts: 6 },
       { day: '20/11', main: 110.0, sub: 64.8, prompts: 60 },
@@ -190,16 +215,17 @@ class Component extends DCLogic {
     ];
     const max = 648.3;
     const pct = (v) => (Math.max(v / max * 100, v > 0 ? 0.6 : 0)).toFixed(1) + '%';
-    const total = 2036;
-    const share = (t) => (t / total * 100).toFixed(1) + '%';
+    const totalTokens = 2036;
+    const share = (t) => (t / totalTokens * 100).toFixed(1) + '%';
     return {
       accent,
+      code: lines.map((l, i) => ({ ...l, n: i + 1 })),
       facts: [
-        { value: '6 dias', label: 'da ideia ao app' },
+        { value: '6 dias', label: 'da ideia ao app funcional' },
         { value: '298', label: 'sessões de subagentes' },
         { value: '2 bi', label: 'tokens processados' },
-        { value: '27,5 h', label: 'de atividade' },
-        { value: '174', label: 'commits, nenhum meu' },
+        { value: '27,5 h', label: 'de atividade das sessões' },
+        { value: '174', label: 'commits no app, nenhum meu' },
         { value: '621', label: 'testes automatizados' }
       ],
       method: [
@@ -209,47 +235,49 @@ class Component extends DCLogic {
       ],
       days: daysRaw.map((d) => ({ day: d.day, mainW: pct(d.main), subW: pct(d.sub), total: Math.round(d.main + d.sub) + ' M', prompts: d.prompts, labelColor: d.day === '23/11' ? accent : '#85858b' })),
       stats: [
-        { value: '47%', label: 'dos tokens na principal' },
-        { value: '320 mil', label: 'contexto médio na principal' },
+        { value: '47%', label: 'dos tokens na sessão principal' },
+        { value: '320 mil', label: 'tokens de contexto médio na principal' },
         { value: '118 mil', label: 'contexto médio nos subagentes' },
-        { value: '12.935', label: 'chamadas de ferramentas' }
+        { value: '12.077', label: 'respostas do modelo' },
+        { value: '12.935', label: 'chamadas de ferramentas' },
+        { value: '212', label: 'prompts meus em 6 dias' }
       ],
       team: [
-        { role: 'Product Owner', model: 'Opus', calls: '—', tokens: '953 M', share: share(953), bar: '#6b6b72', time: '24,7 h' },
-        { role: 'Mobile dev', model: 'Sonnet', calls: '105', tokens: '529 M', share: share(529), bar: accent, time: '13,9 h' },
-        { role: 'Tech lead', model: 'Sonnet', calls: '109', tokens: '206 M', share: share(206), bar: accent, time: '10,9 h' },
-        { role: 'QA', model: 'Sonnet', calls: '24', tokens: '165 M', share: share(165), bar: accent, time: '4,1 h' },
-        { role: 'UX designer', model: 'Sonnet', calls: '21', tokens: '94 M', share: share(94), bar: accent, time: '2,4 h' },
-        { role: 'Backend dev', model: 'Sonnet', calls: '19', tokens: '44 M', share: share(44), bar: accent, time: '3,9 h' },
-        { role: 'Frontend dev', model: 'Sonnet', calls: '8', tokens: '38 M', share: share(38), bar: accent, time: '1,7 h' },
-        { role: 'Produto, compliance, growth', model: 'Sonnet · Haiku', calls: '10', tokens: '6,5 M', share: share(6.5), bar: accent, time: '< 0,2 h' }
+        { role: 'Product Owner', model: 'Opus · principal', does: 'Issues, priorização, delegação e conferência', calls: '—', tokens: '953 M', share: share(953), bar: '#6b6b72', time: '24,7 h' },
+        { role: 'Mobile dev', model: 'Sonnet', does: 'App em Kotlin Multiplatform e Compose', calls: '105', tokens: '529 M', share: share(529), bar: accent, time: '13,9 h' },
+        { role: 'Tech lead', model: 'Sonnet', does: 'Arquitetura, provas técnicas, revisão e merge', calls: '109', tokens: '206 M', share: share(206), bar: accent, time: '10,9 h' },
+        { role: 'QA', model: 'Sonnet', does: 'Verificação no emulador e na web', calls: '24', tokens: '165 M', share: share(165), bar: accent, time: '4,1 h' },
+        { role: 'UX designer', model: 'Sonnet', does: 'Fluxos, protótipos e textos de interface', calls: '21', tokens: '94 M', share: share(94), bar: accent, time: '2,4 h' },
+        { role: 'Backend dev', model: 'Sonnet', does: 'Firebase, build, CI e release', calls: '19', tokens: '44 M', share: share(44), bar: accent, time: '3,9 h' },
+        { role: 'Frontend dev', model: 'Sonnet', does: 'Alvo web em Wasm', calls: '8', tokens: '38 M', share: share(38), bar: accent, time: '1,7 h' },
+        { role: 'Produto, compliance, growth', model: 'Sonnet · Haiku', does: 'Pesquisa, LGPD e loja, sob demanda', calls: '10', tokens: '6,5 M', share: share(6.5), bar: accent, time: '< 0,2 h' }
       ],
       aiDecisions: [
-        { title: 'O produto', text: '15 ideias, cerca de 60 apps analisados e a proposta do nicho da transição 6x1 → 5x2.' },
-        { title: 'A arquitetura', text: 'Cinco recomendações que aprovei como vieram. A base única no Firestore mudou depois: o aparelho virou a fonte da verdade.' },
-        { title: 'As bibliotecas', text: 'SDK GitLive recomendado após um spike técnico.' },
-        { title: 'O processo', text: 'O PROCESSO.md mudou 31 vezes em 4 dias, na maioria das vezes de incidente para regra.' },
-        { title: 'Limites próprios', text: 'Dispensou um instalador que registrava hooks sem aprovação.' }
+        { title: 'O produto', text: 'Gerou 15 ideias, analisou cerca de 60 apps na loja, descartou a primeira hipótese e propôs o nicho da transição 6x1 → 5x2.' },
+        { title: 'A arquitetura', text: 'Cinco recomendações do tech lead que aprovei como vieram, como CI em dois níveis. A base única no Firestore mudou depois: o aparelho virou a fonte da verdade.' },
+        { title: 'As bibliotecas', text: 'SDK GitLive recomendado após um spike técnico e estrutura de pastas inspirada no Now in Android.' },
+        { title: 'O processo', text: 'Conta própria por agente e hooks de quadro e de tempo. O PROCESSO.md mudou 31 vezes em 4 dias, na maioria das vezes de incidente para regra.' },
+        { title: 'Limites próprios', text: 'Dispensou um instalador que registrava hooks sem aprovação e, no modo autônomo, isolou anúncios e cobrança atrás de interfaces simuladas.' }
       ],
       interventions: [
-        { title: 'Reinício do zero', text: 'Um despachante automático escondia o que acontecia; o processo foi reescrito três vezes.' },
-        { title: 'Revisão de código', text: 'Gerou cinco decisões de arquitetura e um PR de 68 arquivos.' },
-        { title: 'Código em inglês', text: 'Veio de um comentário meu em um PR e virou regra.' },
-        { title: 'Lacunas de verificação', text: 'Sem emulador no CI, bugs de navegação passaram pela revisão e pelo QA.' },
-        { title: 'Dispositivo físico', text: 'O uso do celular de teste exigiu sete ajustes nas regras.' }
+        { title: 'Reinício do zero', text: 'Um despachante automático escondia o que acontecia. Arquivei a primeira versão e o processo foi reescrito três vezes até o modo autônomo.' },
+        { title: 'Revisão de código', text: 'Minha revisão gerou cinco decisões de arquitetura e um PR de 68 arquivos; outra regra de estilo gerou uma reformatação de 248 arquivos.' },
+        { title: 'Código em inglês', text: 'Veio de um comentário meu em um PR e virou regra do projeto.' },
+        { title: 'Lacunas de verificação', text: 'Sem emulador no runner de CI, bugs de navegação e de insets passaram pela revisão e pelo QA.' },
+        { title: 'Dispositivo físico', text: 'Agentes no celular de teste exigiram sete ajustes nas regras de uso do aparelho.' }
       ],
       built: [
-        { tag: 'código', value: '36,6 mil linhas', text: 'Kotlin em 289 arquivos, 12,5 mil de teste' },
+        { tag: 'código', value: '36,6 mil linhas', text: 'Kotlin em 289 arquivos: 24 mil de produção e 12,5 mil de teste' },
         { tag: 'módulos', value: '5', text: 'shared, composeApp, androidApp, webApp e architecture-test' },
-        { tag: 'testes', value: '621', text: 'incluindo 29 testes de arquitetura' },
-        { tag: 'CI', value: '9 etapas', text: 'ktlint, detekt, Konsist, testes, cobertura de 90%, APK e Wasm' },
-        { tag: 'entregas', value: '213 · 168', text: 'issues e pull requests' },
-        { tag: 'distribuição', value: 'APK de dev', text: 'publicação na loja não iniciada' }
+        { tag: 'testes', value: '621', text: 'incluindo 29 testes de arquitetura com Konsist' },
+        { tag: 'CI', value: '9 etapas', text: 'ktlint, detekt, Konsist, testes, cobertura mínima de 90%, APK e Wasm' },
+        { tag: 'entregas', value: '213 · 168', text: 'issues e pull requests, com 35 decisões registradas' },
+        { tag: 'distribuição', value: 'APK de dev', text: 'Build de desenvolvimento gerado; a publicação na loja não foi iniciada' }
       ],
       findings: [
-        { n: '01', title: 'A coordenação pesa', text: 'A sessão principal concentrou 47% dos tokens. Em volume de tokens, orquestrar pesou quase tanto quanto executar.' },
-        { n: '02', title: 'Cache é quase tudo', text: '97,7% dos tokens foram leitura de cache. Sessões longas multiplicam o custo.' },
-        { n: '03', title: 'O processo aprende por incidente', text: 'Sem um processo de mercado como base, o processo só amadurece depois de quebrar.' },
+        { n: '01', title: 'A coordenação pesa', text: 'A sessão principal concentrou 47% dos tokens com contexto médio de 320 mil. Em volume de tokens, orquestrar pesou quase tanto quanto executar.' },
+        { n: '02', title: 'Cache é quase tudo', text: '97,7% dos tokens foram leitura de cache. Sessões longas multiplicam o custo de cada chamada.' },
+        { n: '03', title: 'O processo aprende por incidente', text: 'Sem um processo de mercado como base, as regras nasceram das falhas. Funciona, mas o processo só amadurece depois de quebrar.' },
         { n: '04', title: 'Autonomia se constrói', text: 'Depois de três ajustes de processo, as fatias 3 a 9 chegaram à main em cerca de um dia, com a PO aprovando em meu nome.' }
       ]
     };

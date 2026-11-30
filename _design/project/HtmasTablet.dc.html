@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gabriel Sancho — HTMAS, experimento · tablet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#141415}
+a{color:#ededed}a:hover{color:#ffffff}
+a{transition:color 160ms cubic-bezier(0.22,1,0.36,1)}
+a:focus-visible{outline:2px solid #f0b46a;outline-offset:2px}
+</style>
+</helmet>
+<div style="background: #141415; color: #ededed; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.5; min-height: 100vh">
+
+  <header style="max-width: 1240px; margin: 0 auto; padding: 0 32px; height: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+    <a href="HomeTablet.dc.html" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; color: #a1a1a6; text-decoration: none; font-size: 14px">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+      Gabriel Sancho
+    </a>
+    <nav aria-label="Projetos de pesquisa" style="display: flex; gap: 4px; font-size: 14px">
+      <a href="JornadaTablet.dc.html" style="padding: 8px 14px; border-radius: 8px; color: #a1a1a6; text-decoration: none">Jornada Justa</a>
+      <a href="HtmasTablet.dc.html" aria-current="page" style="padding: 8px 14px; border-radius: 8px; background: #232325; text-decoration: none">HTMAS</a>
+    </nav>
+  </header>
+
+  <main style="max-width: 1240px; margin: 0 auto; padding: 0 32px">
+
+    <div style="padding: 8px 0 0"><nav aria-label="HTMAS" style="display: flex; gap: 24px; border-bottom: 1px solid rgba(237,237,237,0.08)"><a href="HtmasTablet.dc.html" aria-current="page" style="display: inline-flex; align-items: center; height: 44px; white-space: nowrap; text-decoration: none; font-weight: 500; border-bottom: 2px solid #f0b46a">Experimento</a><a href="HtmasAppTablet.dc.html" style="display: inline-flex; align-items: center; height: 44px; white-space: nowrap; text-decoration: none; font-weight: 500; color: #a1a1a6; border-bottom: 2px solid transparent">O app</a><a href="HtmasArqTablet.dc.html" style="display: inline-flex; align-items: center; height: 44px; white-space: nowrap; text-decoration: none; font-weight: 500; color: #a1a1a6; border-bottom: 2px solid transparent">Arquitetura</a></nav></div>
+
+    <section aria-labelledby="t" style="padding: 56px 0; display: flex; flex-direction: column; gap: 16px">
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">Projeto de pesquisa · 24 a 29/11/2026</p>
+      <h1 id="t" style="margin: 0; font-weight: 500; font-size: 52px; line-height: 1.06; letter-spacing: -0.03em">HTMAS <span style="color: #85858b">· How to make a superapp</span></h1>
+      <p style="margin: 0; max-width: 46rem; font-size: 20px; line-height: 1.5">Segundo experimento com agentes, com um processo revisto a partir do Jornada Justa. Começou na minha máquina e continuou em um servidor, com um time de agentes no OpenBot.</p><dl style="margin: 24px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 16px">
+        <sc-for list="{{facts}}" as="x" hint-placeholder-count="6"><div style="display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 2px"><dt style="font-size: 13px; color: #a1a1a6">{{x.b}}</dt><dd style="margin: 0; font-size: 28px; font-weight: 500; font-variant-numeric: tabular-nums">{{x.a}}</dd></div></sc-for>
+      </dl>
+    </section>
+    <section aria-labelledby="lic" style="padding: 72px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 32px">
+      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">aprendizados.md</p>
+        <h2 id="lic" style="margin: 0; font-weight: 500; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em">O que mudou em relação ao anterior</h2>
+        <p style="margin: 0; font-size: 17px; color: #a1a1a6">Cada mudança responde a uma lição do Jornada Justa. Conferi no git e nas sessões quais foram mesmo seguidas.</p>
+      </div>
+      <ul style="margin: 0; padding: 0; list-style: none; border-radius: 16px; background: #19191b; border: 1px solid rgba(237,237,237,0.08)">
+        <sc-for list="{{lessons}}" as="x" hint-placeholder-count="8">
+          <li style="padding: 16px 24px; border-bottom: 1px solid rgba(237,237,237,0.06); display: flex; gap: 24px; align-items: baseline"><span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{x.c}}">{{x.s}}</span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 500">{{x.a}}</span><span style="font-size: 15px; color: #a1a1a6">{{x.b}}</span></span></li>
+        </sc-for>
+      </ul>
+    </section>
+    <section aria-labelledby="fas" style="padding: 72px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 32px">
+      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">sessões locais · OpenBot</p>
+        <h2 id="fas" style="margin: 0; font-weight: 500; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em">Duas fases, dois ambientes</h2>
+        <p style="margin: 0; font-size: 17px; color: #a1a1a6">Cerca de 70% dos commits vieram depois da mudança para o servidor.</p>
+      </div>
+      <div style="overflow-x: auto; border-radius: 16px; border: 1px solid rgba(237,237,237,0.08)"><table style="width: 100%; min-width: 640px; border-collapse: collapse; font-size: 15px">
+        <thead><tr style="background: #19191b; text-align: left"><th scope="col" style="padding: 12px 20px; font-weight: 500; font-size: 13px; color: #a1a1a6"></th><th scope="col" style="padding: 12px 20px; font-weight: 500; font-size: 13px; color: #a1a1a6">Local</th><th scope="col" style="padding: 12px 20px; font-weight: 500; font-size: 13px; color: #a1a1a6">OpenBot</th></tr></thead>
+        <tbody><sc-for list="{{phases}}" as="x" hint-placeholder-count="7"><tr style="border-top: 1px solid rgba(237,237,237,0.06)"><td style="padding: 12px 20px; color: #a1a1a6">{{x.a}}</td><td style="padding: 12px 20px; font-variant-numeric: tabular-nums">{{x.b}}</td><td style="padding: 12px 20px; font-variant-numeric: tabular-nums">{{x.d}}</td></tr></sc-for></tbody>
+      </table></div>
+      <p style="margin: 0; font-size: 13px; color: #85858b">As fases têm escopos diferentes, então os totais não medem eficiência. O custo é uma estimativa a preço de tabela, não o valor pago, e não inclui agentes apagados</p>
+    </section>
+    <section aria-labelledby="flu" style="padding: 72px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 32px">
+      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">linha do tempo no servidor</p>
+        <h2 id="flu" style="margin: 0; font-weight: 500; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em">De um guia a um time</h2>
+        <p style="margin: 0; font-size: 17px; color: #a1a1a6">No OpenBot, cada agente é uma conversa que recebe mensagens das outras e trabalha sem esperar por mim a cada passo.</p>
+      </div>
+      <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+        <sc-for list="{{flow}}" as="x" hint-placeholder-count="5">
+          <li style="padding: 24px; border-radius: 14px; background: #19191b; border: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #f0b46a">{{x.n}}</span><span style="font-weight: 500; font-size: 19px">{{x.a}}</span><span style="font-size: 15px; color: #a1a1a6">{{x.b}}</span></li>
+        </sc-for>
+      </ol>
+    </section>
+    <section aria-labelledby="ctx" style="padding: 72px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 32px">
+      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">analista de processos</p>
+        <h2 id="ctx" style="margin: 0; font-weight: 500; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em">O agente que melhorou o processo</h2>
+        <p style="margin: 0; font-size: 17px; color: #a1a1a6">Pedi a um agente que analisasse o próprio time, só em leitura. Segundo ele, o maior gasto vinha de conversas que nunca recomeçavam.</p>
+      </div>
+      <figure aria-label="Contexto médio por chamada dos agentes do HTMAS em 29/11" style="margin: 0; padding: 28px; border-radius: 16px; background: #0f0f10; border: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 14px">
+        <sc-for list="{{ctx}}" as="x" hint-placeholder-count="5">
+          <div style="display: grid; grid-template-columns: 140px minmax(0, 1fr) 90px; align-items: center; gap: 16px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #a1a1a6">{{x.a}}</span><span style="display: block; width: {{x.w}}; height: 20px; border-radius: 4px; background: {{x.c}}"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; text-align: right">{{x.v}}</span></div>
+        </sc-for>
+        <figcaption style="font-size: 13px; color: #85858b">Tokens de contexto por chamada, na média de todos os agentes. A primeira barra cobre desde 27/11; as demais, o dia 29/11. Nem todos seguiram: o tech-lead passou de 600 mil na tarde do dia 29</figcaption>
+      </figure>
+      <figure style="margin: 0; padding: 40px; border-radius: 16px; background: #0f0f10; border: 1px solid rgba(240,180,106,0.4); display: flex; flex-direction: column; gap: 12px"><blockquote style="margin: 0; font-weight: 500; font-size: 30px; line-height: 1.25; letter-spacing: -0.01em">“O conflito saiu do meu próprio plano.”</blockquote><figcaption style="font-size: 15px; color: #a1a1a6">O agente analista, ao descobrir que a regra de economizar mensagens tinha deixado agentes parados.</figcaption></figure>
+    </section>
+    <section aria-labelledby="con" style="padding: 72px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 32px">
+      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">o que os dados mostram</p>
+        <h2 id="con" style="margin: 0; font-weight: 500; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em">Conclusões</h2>
+        <p style="margin: 0; font-size: 17px; color: #a1a1a6">O processo melhorou quando passou a ser medido, e cada melhoria criou um gargalo novo.</p>
+      </div>
+      <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+        <sc-for list="{{concl}}" as="x" hint-placeholder-count="4">
+          <li style="padding: 24px; border-radius: 14px; background: #19191b; border: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #f0b46a">{{x.n}}</span><span style="font-weight: 500; font-size: 19px">{{x.a}}</span><span style="font-size: 15px; color: #a1a1a6">{{x.b}}</span></li>
+        </sc-for>
+      </ol>
+    </section>
+    <section aria-label="Navegação" style="padding: 64px 0 80px; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+      <a href="JornadaTablet.dc.html" style="display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 10px; background: #232325; border: 1px solid rgba(237,237,237,0.08); text-decoration: none; font-weight: 500">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+        Anterior: Jornada Justa
+      </a>
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">KMP · Compose Multiplatform · Wasm · Koin · Ktor · Roborazzi · Penpot · OpenBot</span>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":834,"height":1194}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      facts: [
+        { a: '6 dias', b: 'de 24 a 29/11' },
+        { a: '14', b: 'repositórios' },
+        { a: '18', b: 'agentes no servidor' },
+        { a: '5,4 bi', b: 'tokens nas duas fases' },
+        { a: '733', b: 'testes escritos' },
+        { a: '688', b: 'imagens de teste visual' }
+      ],
+      lessons: [
+        { c: '#8fd3b6', s: 'seguida', a: 'Time menor', b: 'De nove agentes para quatro na fase local' },
+        { c: '#8fd3b6', s: 'seguida', a: 'Design que o código lê', b: 'Penpot acessado pelos agentes, no lugar de protótipos em HTML' },
+        { c: '#8fd3b6', s: 'seguida', a: 'Regras antes da primeira tela', b: 'Arquitetura e padrões definidos antes do primeiro código' },
+        { c: '#8fd3b6', s: 'seguida', a: 'GitHub no lugar do Gitea', b: 'Issues, PRs e CI no mesmo lugar' },
+        { c: '#f0b46a', s: 'com atraso', a: 'Teste visual em código', b: 'O Roborazzi só entrou depois que cobrei as diferenças entre o código e o design' },
+        { c: '#f0b46a', s: 'só no servidor', a: 'PO em um modelo mais leve', b: 'Na fase local, todas as chamadas da sessão principal foram em Opus. No OpenBot, a PO rodou em Sonnet' },
+        { c: '#f0b46a', s: 'só no servidor', a: 'Medir os tokens', b: 'Não houve medição por fatia. No OpenBot, um agente analista passou a medir' },
+        { c: '#f0b46a', s: 'adaptada', a: 'Emulador no CI', b: 'Meu computador e uma VPS modesta não rodariam vários emuladores com boa velocidade. Os agentes testaram por MCP em um celular físico, bem mais rápido' }
+      ],
+      phases: [
+        { a: 'Período', b: '24 a 27/11', d: '27 a 29/11' },
+        { a: 'Agentes', b: '4 e a PO', d: '18 no total, até 9 ao mesmo tempo' },
+        { a: 'Tokens', b: '0,6 bi', d: '4,8 bi' },
+        { a: 'Tempo com atividade', b: '14,8 h', d: '38,3 h' },
+        { a: 'Prompts meus', b: '165', d: '144' },
+        { a: 'Commits na main', b: '114', d: '268' },
+        { a: 'Custo estimado a preço de API', b: 'não calculado', d: 'cerca de US$ 887' }
+      ],
+      flow: [
+        { n: '27/11', a: 'O time nasce da documentação', b: 'Um agente guia leu os documentos do projeto e criou a PO. Depois vieram tech-lead, UX, QA e dev' },
+        { n: '27/11', a: 'Trabalho em paralelo', b: 'Um UX por feature, dois devs de features e um segundo tech-lead, quando a revisão virou gargalo' },
+        { n: '28/11', a: 'Os limites aparecem', b: 'A cota do CI acabou e montei runners próprios. À tarde, acabou a assinatura do modelo e tudo parou' },
+        { n: '29/11', a: 'Um agente analisa o processo', b: 'O analista mediu o time, propôs rodadas de mudança e passou a monitorar as regras' },
+        { n: '29/11', a: 'Versões 0.3.0 e 0.3.1', b: 'Cartões, crédito e investimentos chegaram ao app. A última versão saiu no Android; a web ficou na 0.3.0' }
+      ],
+      ctx: [
+        { a: 'até 29/11, 11h09', v: '374 mil', w: '100.0%', c: '#6b6b72' },
+        { a: '11h09 às 15h', v: '199 mil', w: '53.2%', c: '#f0b46a' },
+        { a: '15h às 16h30', v: '192 mil', w: '51.3%', c: '#f0b46a' },
+        { a: '16h30 às 18h', v: '166 mil', w: '44.4%', c: '#f0b46a' },
+        { a: 'depois das 18h', v: '164 mil', w: '43.9%', c: '#f0b46a' }
+      ],
+      concl: [
+        { n: '01', a: 'Regra sem mecanismo não viaja', b: 'O contexto médio da sessão principal local era 153 mil. No servidor, chegou a 374 mil por chamada antes de alguém medir' },
+        { n: '02', a: 'Medir muda o comportamento', b: 'Depois da primeira rodada do analista, o contexto médio caiu de 374 mil para 199 mil e terminou em 164 mil' },
+        { n: '03', a: 'Mensagem também é trabalho', b: 'Ao cortar avisos para economizar, o plano cortou as passagens de tarefa. Agentes ficaram parados com trabalho na fila' },
+        { n: '04', a: 'Paralelismo desloca o gargalo', b: 'Com mais devs, o limite passou para a revisão. Depois, para o CI e para o congelamento da versão' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

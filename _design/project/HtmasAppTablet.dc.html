@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gabriel Sancho — HTMAS, o app · tablet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#141415}
+a{color:#ededed}a:hover{color:#ffffff}
+a{transition:color 160ms cubic-bezier(0.22,1,0.36,1)}
+a:focus-visible{outline:2px solid #f0b46a;outline-offset:2px}
+</style>
+</helmet>
+<div style="background: #141415; color: #ededed; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.5; min-height: 100vh">
+
+  <header style="max-width: 1240px; margin: 0 auto; padding: 0 32px; height: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+    <a href="HomeTablet.dc.html" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; color: #a1a1a6; text-decoration: none; font-size: 14px">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+      Gabriel Sancho
+    </a>
+    <nav aria-label="Projetos de pesquisa" style="display: flex; gap: 4px; font-size: 14px">
+      <a href="JornadaTablet.dc.html" style="padding: 8px 14px; border-radius: 8px; color: #a1a1a6; text-decoration: none">Jornada Justa</a>
+      <a href="HtmasTablet.dc.html" aria-current="page" style="padding: 8px 14px; border-radius: 8px; background: #232325; text-decoration: none">HTMAS</a>
+    </nav>
+  </header>
+
+  <main style="max-width: 1240px; margin: 0 auto; padding: 0 32px">
+
+    <div style="padding: 8px 0 0"><nav aria-label="HTMAS" style="display: flex; gap: 24px; border-bottom: 1px solid rgba(237,237,237,0.08)"><a href="HtmasTablet.dc.html" style="display: inline-flex; align-items: center; height: 44px; white-space: nowrap; text-decoration: none; font-weight: 500; color: #a1a1a6; border-bottom: 2px solid transparent">Experimento</a><a href="HtmasAppTablet.dc.html" aria-current="page" style="display: inline-flex; align-items: center; height: 44px; white-space: nowrap; text-decoration: none; font-weight: 500; border-bottom: 2px solid #f0b46a">O app</a><a href="HtmasArqTablet.dc.html" style="display: inline-flex; align-items: center; height: 44px; white-space: nowrap; text-decoration: none; font-weight: 500; color: #a1a1a6; border-bottom: 2px solid transparent">Arquitetura</a></nav></div>
+
+    <section aria-labelledby="t" style="padding: 56px 0; display: flex; flex-direction: column; gap: 16px">
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">Android e web · marca e dados fictícios</p>
+      <h1 id="t" style="margin: 0; font-weight: 500; font-size: 52px; line-height: 1.06; letter-spacing: -0.03em">HTMAS, o app</h1>
+      <p style="margin: 0; max-width: 46rem; font-size: 20px; line-height: 1.5">Um super app bancário de demonstração. O produto é a arquitetura; as telas existem para prová-la.</p>
+    </section>
+    <section aria-labelledby="tel" style="padding: 72px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 32px">
+      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">Roborazzi · imagens de teste</p>
+        <h2 id="tel" style="margin: 0; font-weight: 500; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em">As telas</h2>
+        <p style="margin: 0; font-size: 17px; color: #a1a1a6">Estas imagens são geradas do código nos testes visuais. O CI as compara a cada mudança.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 16px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><div style="border-radius: 24px; padding: 6px; box-sizing: border-box; background: #2a2a2d"><div style="border-radius: 18px; overflow: hidden; background: #fafafa"><img src="/_blob/0515ee64f6605d0c91b849a2b389a46d" alt="Tela Início do HTMAS: saldo, atalhos e movimentações" style="display: block; width: 100%; aspect-ratio: 360 / 800; object-fit: cover; object-position: top"></div></div><figcaption style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">Início</span><span style="font-size: 14px">Saldo, atalhos e movimentações</span></figcaption></figure>
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><div style="border-radius: 24px; padding: 6px; box-sizing: border-box; background: #2a2a2d"><div style="border-radius: 18px; overflow: hidden; background: #fafafa"><img src="/_blob/1f089c079561eecc95c8aa0b6502e7e3" alt="Tela Pix do HTMAS: enviar, receber e últimos pix" style="display: block; width: 100%; aspect-ratio: 360 / 800; object-fit: cover; object-position: top"></div></div><figcaption style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">Pix</span><span style="font-size: 14px">Enviar, receber e últimos Pix</span></figcaption></figure>
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><div style="border-radius: 24px; padding: 6px; box-sizing: border-box; background: #2a2a2d"><div style="border-radius: 18px; overflow: hidden; background: #fafafa"><img src="/_blob/2e9d72a73985441b21c0c016b6fcac40" alt="Tela Extrato do HTMAS: filtros e período" style="display: block; width: 100%; aspect-ratio: 360 / 800; object-fit: cover; object-position: top"></div></div><figcaption style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">Extrato</span><span style="font-size: 14px">Filtros e período</span></figcaption></figure>
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><div style="border-radius: 24px; padding: 6px; box-sizing: border-box; background: #2a2a2d"><div style="border-radius: 18px; overflow: hidden; background: #fafafa"><img src="/_blob/822010f245d3eb22db99554c9f3362a7" alt="Tela Cartões do HTMAS: fatura e pagamento" style="display: block; width: 100%; aspect-ratio: 360 / 800; object-fit: cover; object-position: top"></div></div><figcaption style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">Cartões</span><span style="font-size: 14px">Fatura e pagamento</span></figcaption></figure>
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><div style="border-radius: 24px; padding: 6px; box-sizing: border-box; background: #2a2a2d"><div style="border-radius: 18px; overflow: hidden; background: #fafafa"><img src="/_blob/e620a817ce6c3b629f1d3ad7c6f26c71" alt="Tela Investir do HTMAS: carteira e aplicações" style="display: block; width: 100%; aspect-ratio: 360 / 800; object-fit: cover; object-position: top"></div></div><figcaption style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">Investir</span><span style="font-size: 14px">Carteira e aplicações</span></figcaption></figure>
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><div style="border-radius: 24px; padding: 6px; box-sizing: border-box; background: #2a2a2d"><div style="border-radius: 18px; overflow: hidden; background: #fafafa"><img src="/_blob/4c111f40a897b5b40ccf3a573f91dd74" alt="Tela Crédito do HTMAS: contratos e simulação" style="display: block; width: 100%; aspect-ratio: 360 / 800; object-fit: cover; object-position: top"></div></div><figcaption style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">Crédito</span><span style="font-size: 14px">Contratos e simulação</span></figcaption></figure>
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><div style="border-radius: 24px; padding: 6px; box-sizing: border-box; background: #2a2a2d"><div style="border-radius: 18px; overflow: hidden; background: #fafafa"><img src="/_blob/5540dcebd077578c150bd4a1a4636937" alt="Tela Senha do HTMAS: confirma cada operação" style="display: block; width: 100%; aspect-ratio: 360 / 800; object-fit: cover; object-position: top"></div></div><figcaption style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">Senha</span><span style="font-size: 14px">Confirma cada operação</span></figcaption></figure></div>
+      <figure style="margin: 0; grid-column: 1 / -1; display: flex; flex-direction: column; gap: 12px"><div style="border-radius: 16px; overflow: hidden"><img src="/_blob/ed2c6c1aaa1f333d21b063b62e472f88" alt="Extrato na web, com a lista e o detalhe de um Pix lado a lado" style="display: block; width: 100%; height: auto"></div><figcaption style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #85858b">Web · Wasm</span><span style="font-size: 14px">Extrato em tela larga, com o detalhe ao lado</span></figcaption></figure>
+    </section>
+    <section aria-labelledby="fun" style="padding: 72px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 32px">
+      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">feature/</p>
+        <h2 id="fun" style="margin: 0; font-weight: 500; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em">O que o app faz</h2>
+        <p style="margin: 0; font-size: 17px; color: #a1a1a6">Estado do código em 29/11, 16h45, antes das tags 0.3.0 e 0.3.1.</p>
+      </div>
+      <dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0 48px">
+        <sc-for list="{{feats}}" as="x" hint-placeholder-count="10">
+          <div style="padding: 16px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 2px"><dt style="font-weight: 500">{{x.a}}</dt><dd style="margin: 0; font-size: 15px; color: #a1a1a6">{{x.b}}</dd></div>
+        </sc-for>
+      </dl>
+    </section>
+    <section aria-labelledby="rel" style="padding: 72px 0; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-direction: column; gap: 32px">
+      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">versões</p>
+        <h2 id="rel" style="margin: 0; font-weight: 500; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em">Como foi publicado</h2>
+        <p style="margin: 0; font-size: 17px; color: #a1a1a6">Cada versão gera a web, a API simulada e um APK para testadores. As duas últimas vêm do relato dos agentes.</p>
+      </div>
+      <div style="overflow-x: auto; border-radius: 16px; border: 1px solid rgba(237,237,237,0.08)"><table style="width: 100%; min-width: 640px; border-collapse: collapse; font-size: 15px">
+        <thead><tr style="background: #19191b; text-align: left"><th scope="col" style="padding: 12px 20px; font-weight: 500; font-size: 13px; color: #a1a1a6">Versão</th><th scope="col" style="padding: 12px 20px; font-weight: 500; font-size: 13px; color: #a1a1a6">Data</th><th scope="col" style="padding: 12px 20px; font-weight: 500; font-size: 13px; color: #a1a1a6">O que trouxe</th></tr></thead>
+        <tbody><sc-for list="{{rel}}" as="x" hint-placeholder-count="5"><tr style="border-top: 1px solid rgba(237,237,237,0.06)"><td style="padding: 12px 20px; color: #a1a1a6">{{x.a}}</td><td style="padding: 12px 20px; font-variant-numeric: tabular-nums">{{x.b}}</td><td style="padding: 12px 20px; font-variant-numeric: tabular-nums">{{x.d}}</td></tr></sc-for></tbody>
+      </table></div>
+    </section>
+    <section aria-label="Navegação" style="padding: 64px 0 80px; border-top: 1px solid rgba(237,237,237,0.08); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+      <a href="JornadaTablet.dc.html" style="display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 10px; background: #232325; border: 1px solid rgba(237,237,237,0.08); text-decoration: none; font-weight: 500">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+        Anterior: Jornada Justa
+      </a>
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #85858b">KMP · Compose Multiplatform · Wasm · Koin · Ktor · Roborazzi · Penpot · OpenBot</span>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":834,"height":1194}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      feats: [
+        { a: 'Entrar e senha', b: 'Login, folha de senha para confirmar operações e troca de senha' },
+        { a: 'Início', b: 'Saldo, atalhos e movimentações, com opção de ocultar valores' },
+        { a: 'Pix', b: 'Enviar, revisar e receber' },
+        { a: 'Extrato', b: 'Filtros por tipo e período, com detalhe ao lado na web' },
+        { a: 'Cartões', b: 'Fatura e pagamento, com revisão, senha e comprovante' },
+        { a: 'Crédito', b: 'Contratos, simulação e contratação' },
+        { a: 'Investir', b: 'Carteira, aplicação e resgate' },
+        { a: 'Mais', b: 'Produtos, configurações e novidades da versão' },
+        { a: 'Seguros', b: 'Só o esqueleto. Aparece como “em breve” e não entrou no app' },
+        { a: 'Dados', b: 'Só Segurança usa a API simulada. As outras features têm dados fixos no próprio app' }
+      ],
+      rel: [
+        { a: '0.1.0', b: '27/11', d: 'Início, login, Pix e a primeira publicação' },
+        { a: '0.2.0', b: '28/11', d: 'Abas, Extrato e Mais' },
+        { a: '0.2.2 a 0.2.4', b: '29/11', d: 'Correções: login no Android, cache na web e uma queda em Novidades' },
+        { a: '0.3.0', b: '29/11', d: 'Cartões, crédito e investimentos' },
+        { a: '0.3.1', b: '29/11', d: 'Cartão virtual, Meus dados e notificações. Publicada no Android' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
