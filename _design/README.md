@@ -17,7 +17,7 @@ Paleta "Noite verde e menta". As pranchetas de `project/` seguem a identidade, c
 
 A logo se chama **Apuro** (aperto e, ao mesmo tempo, capricho). Antes ela era tratada por "S-resolução".
 
-- `logo/apuro/`: o símbolo, o favicon e os ícones.
+- `logo/apuro/`: o símbolo, o símbolo reduzido (até 47 px), o favicon e os ícones.
 - `identidade/`: assinaturas, relevo, animação, tokens, imagens para redes e cartão. Abra
   `identidade/manual.html` no navegador para ver as regras de uso.
 - `identidade/gerar.mjs` recria, com Node e Chrome, tudo em `identidade/` (menos `nome.json`) e os

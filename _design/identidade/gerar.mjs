@@ -15,7 +15,7 @@ const C = { noite: '#0b1a15', nevoa: '#e6f2ec', menta: '#5fe3a8', esmeralda: '#0
 const nome = JSON.parse(fs.readFileSync(path.join(aqui, 'nome.json'), 'utf8'));
 const paths = f => [...fs.readFileSync(path.join(logo, f), 'utf8').matchAll(/ d="([^"]+)"/g)].map(m => m[1]);
 const [corpo, pixel] = paths('simbolo-menta-fundo-escuro.svg');
-const [fcorpo, fpixel] = paths('favicon.svg');
+const [fcorpo, fpixel] = paths('simbolo-reduzido.svg');
 const destino = f => { const p = path.join(aqui, f); fs.mkdirSync(path.dirname(p), { recursive: true }); return p; };
 const salva = (f, s) => fs.writeFileSync(destino(f), s);
 const n2 = n => +n.toFixed(2);
@@ -136,11 +136,25 @@ icone('icone-512.png', 512, 372 / 512);
 icone('icone-512-maskable.png', 512, 278 / 512);
 icone('avatar-1024.png', 1024, 668 / 1024);
 
-// favicon.ico: um PNG por tamanho, no contêiner ICO
-const faviconSvg = fs.readFileSync(path.join(logo, 'favicon.svg'), 'utf8');
+// favicon: círculo em blocos na metade de cima e liso na de baixo, com o símbolo completo
+const raio = 8, alturaS = 11;
+const meia = Array.from({ length: raio }, (_, y) => { // meia largura de cada linha de blocos
+  let x = 0;
+  while ((x + 0.5) ** 2 + (y + 0.5 - raio) ** 2 <= raio ** 2) x++;
+  return x;
+});
+let contorno = `M${raio - meia[0]} 0H${raio + meia[0]}`;
+for (let y = 1; y < raio; y++) contorno += `V${y}H${raio + meia[y]}`;
+contorno += `V${raio}A${raio} ${raio} 0 0 1 0 ${raio}`;
+for (let y = raio - 1; y >= 0; y--) contorno += `H${raio - meia[y]}V${y}`;
+const escala = alturaS / 113.41;
+const faviconSvg = svg('0 0 16 16', `<path fill="${C.noite}" d="${contorno}Z"/><g transform="translate(${n2(raio - 60.875 * escala)} ${n2(raio - 64.705 * escala)}) scale(${escala.toFixed(5)})">${simb(C.nevoa, C.menta)}</g>`);
+fs.writeFileSync(path.join(logo, 'favicon.svg'), faviconSvg);
+
+// favicon.ico: um PNG transparente por tamanho, no contêiner ICO
 const pngs = [16, 32, 48].map(t => {
   const f = path.join(tmp, `fav-${t}.png`);
-  roda([`--window-size=${t},${t}`, `--screenshot=${f}`, pagina('fav-' + t, faviconSvg.replace('<svg', `<svg style="display:block;width:${t}px;height:${t}px"`))]);
+  roda([`--window-size=${t},${t}`, '--default-background-color=00000000', `--screenshot=${f}`, pagina('fav-' + t, faviconSvg.replace('<svg', `<svg style="display:block;width:${t}px;height:${t}px"`), 'html,body{background:transparent!important}')]);
   return [t, fs.readFileSync(f)];
 });
 const cab = Buffer.alloc(6 + 16 * pngs.length);
@@ -191,7 +205,7 @@ img{display:block;width:100%;height:auto}${cssCartao}.pg{zoom:.9}
 <section class="fundo"><h2>Assinaturas</h2><p>O símbolo sozinho é a forma principal. Use a assinatura quando o nome precisa aparecer.</p><div class="g dois">
 ${fig(ass('horizontal', 'fundo-escuro', 'width:380px'), 'Horizontal, a partir de 48 px de altura', `background:${C.noite}`)}
 ${fig(ass('empilhada', 'fundo-claro', 'width:300px'), 'Empilhada, para espaços mais estreitos', `background:${C.nevoa}`)}
-${fig(ass('reduzida', 'fundo-escuro', 'height:28px'), 'Reduzida, de 16 a 47 px: usa o desenho do favicon', `background:${C.noite}`)}
+${fig(ass('reduzida', 'fundo-escuro', 'height:28px'), 'Reduzida, de 16 a 47 px: usa o símbolo reduzido', `background:${C.noite}`)}
 ${fig(ass('horizontal', 'preta', 'width:380px'), 'Uma cor, sobre menta ou quando não há cor', `background:${C.menta}`)}</div></section>
 <section><div class="g dois">${respiro}<div><h2>Respiro e tamanho</h2><p>Deixe livre, em toda a volta, o espaço de dois pixels soltos.</p><p>O símbolo completo vai até 48 px de altura. Abaixo disso entra o desenho de 16 px, que tem menos níveis e encaixa na malha da tela.</p><div style="display:flex;gap:32px;align-items:center;margin-top:24px">${simbolo('fundo-escuro', 'height:96px')}${simbolo('fundo-escuro', 'height:48px')}${svg('0 0 16 16', mini(C.nevoa, C.menta), ' width="32" height="32" aria-hidden="true"')}${svg('0 0 16 16', mini(C.nevoa, C.menta), ' width="16" height="16" aria-hidden="true"')}</div></div></div></section>
 <section class="papel"><h2>Cor</h2><p>Noite e névoa fazem quase tudo. A menta marca um ponto só, como o pixel marca a letra.</p>
