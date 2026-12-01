@@ -2,7 +2,8 @@
 import CodigoKotlin from '../components/CodigoKotlin.astro';
 const linhas = [
   'when (rota) {',
-  '  "/" -> Home()',
+  '  "/" -> Inicio()',
+  '  "/about" -> About()',
   '  "/jornada-justa" -> JornadaJusta()',
   '  "/htmas" -> Htmas()',
   '  "/curriculo" -> Curriculo()',
@@ -21,7 +22,7 @@ import '../styles/paginas/nao-encontrada.css';
       <h1 class="nao-encontrada-pagina-h1">Página não encontrada</h1>
       <p class="nao-encontrada-pagina-p">O endereço pode ter mudado ou nunca existiu. Estas são as rotas que o site conhece.</p>
       <div class="nao-encontrada-pagina-div-2">
-        <a class="nao-encontrada-pagina-a" href="/">Voltar ao início</a>
+        <a class="nao-encontrada-pagina-a" href="/about/">Voltar ao início</a>
         <a class="nao-encontrada-pagina-a-2" href="/jornada-justa/">Projetos de pesquisa</a>
       </div>
     </div>

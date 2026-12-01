@@ -26,6 +26,7 @@
 html { color-scheme: dark; background: var(--fundo); scroll-padding-top: 72px; }
 body { margin: 0; background: var(--fundo); }
 .site { display: flex; flex-direction: column; min-height: 100vh; background: var(--fundo); color: var(--texto); font-family: var(--sans); font-size: 16px; line-height: 1.55; }
+.capa { position: relative; overflow: hidden; min-height: 100svh; }
 :where(img) { height: auto; }
 :where(a) { color: var(--texto); transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1); }
 :where(a:hover) { color: #fff; }

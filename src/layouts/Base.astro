@@ -13,8 +13,10 @@ interface Props {
   descricao: string;
   og: string;
   semIndice?: boolean;
+  /** Página sem cabeçalho nem links: o relevo vira fundo, preso à base da tela. */
+  capa?: boolean;
 }
-const { titulo, descricao, og, semIndice } = Astro.props;
+const { titulo, descricao, og, semIndice, capa } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 const imagem = new URL(`/og/${og}.png`, Astro.site);
 ---
@@ -41,10 +43,10 @@ const imagem = new URL(`/og/${og}.png`, Astro.site);
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <div class="site">
-      <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class:list={['site', { capa }]}>
+      {!capa && <a class="pular" href="#conteudo">Pular para o conteúdo</a>}
       <slot name="cabecalho" />
-      <div id="conteudo" tabindex="-1" style="display: contents"><slot /></div>
+      <div id="conteudo" tabindex={capa ? undefined : '-1'} style="display: contents"><slot /></div>
       <Relevo />
     </div>
   </body>

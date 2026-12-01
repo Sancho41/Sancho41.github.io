@@ -14,9 +14,9 @@ Personal site for `gabrielsancho.dev`, built with Astro (static output, Portugue
 
 ## Architecture
 
-- `src/pages/` — one file per route. `[antiga].html.ts` emits redirects for the old site's URLs.
+- `src/pages/` — one file per route. `[antiga].html.ts` emits redirects for the old site's URLs. The landing page has no links, so "home" and "back" links point to `/about/`.
 - `src/data/*.js` — list content of each page, imported as `dados`. Isolated texts live in the page markup.
-- `src/layouts/` — `Base` (head, fonts, footer relief), wrapped by `Site` (home, 404) and `Projeto` (research pages). `curriculo.astro` is standalone.
+- `src/layouts/` — `Base` (head, fonts, footer relief), wrapped by `Site` (about, 404) and `Projeto` (research pages). The landing page (`index.astro`, symbol only, no links) uses `Base` directly with `capa`, which drops the skip link and turns the relief into a background. `curriculo.astro` is standalone.
 - `src/components/diagramas/` — architecture diagrams, one variant per width (desktop, `Tablet`, `Celular`).
 - `src/styles/` — `base.css` (tokens), `compartilhado.css` (classes used by several pages), `paginas/` (one per page).
 - Breakpoints: desktop is the base, tablet `max-width: 1099px`, phone `max-width: 699px`. Some blocks exist in two versions (table and list) and CSS hides one: edit both.

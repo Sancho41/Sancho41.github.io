@@ -1,0 +1,97 @@
+---
+// Símbolo Apuro animado: o S nasce pixel a pixel a partir do quadrado menta, que entra
+// primeiro e solta um contorno. Os pixels seguintes são cada vez
+// menores e mais rápidos, até a cauda lisa. É um só traçado sob um recorte que cresce; se fosse
+// um desenho por parte, o antialiasing mostraria as emendas.
+const corpo = 'M34 16L42 16L42 8L90 8L90 24L50 24L50 32L42 32L42 40L50 40L50 44L58 44L58 48L70 48L70 52L82 52L82 54L86 54L86 56L90 56L90 58L94 58L94 60L98 60L98 62L100 62L100 64L102 64L102 66L104 66L104 70L106 70L106 74L108 74L108 86L86 86L86 80L84 80L84 78L82 78L82 76L80 76L80 74L76 74L76 72L70 72L70 68L58 68L58 64L46 64L46 60L42 60L42 56L34 56L34 48L26 48L26 24L34 24ZM108 85L108 86C107.74 87.34 107.13 91.7 106.44 94.03C105.76 96.36 104.89 98.12 103.89 99.98C102.89 101.84 101.73 103.58 100.46 105.19C99.2 106.8 97.79 108.27 96.3 109.62C94.81 110.96 93.19 112.17 91.51 113.27C89.83 114.36 88.03 115.33 86.2 116.19C84.37 117.05 82.45 117.79 80.52 118.43C78.59 119.07 76.61 119.6 74.63 120.03C72.64 120.47 70.62 120.79 68.61 121.02C66.59 121.25 64.56 121.38 62.54 121.41C60.52 121.45 58.49 121.38 56.5 121.22C54.5 121.07 52.51 120.81 50.57 120.47C48.63 120.12 46.7 119.68 44.84 119.15C42.97 118.62 40.89 117.86 39.38 117.28C37.87 116.69 36.86 116.18 35.78 115.65C34.7 115.11 33.83 114.62 32.91 114.06C31.99 113.51 31.1 112.92 30.25 112.31C29.4 111.7 28.59 111.06 27.8 110.4C27.02 109.74 26.28 109.05 25.57 108.34C24.86 107.64 24.18 106.91 23.54 106.17C22.89 105.42 22.29 104.66 21.71 103.88C21.14 103.11 20.59 102.31 20.08 101.5C19.57 100.7 19.09 99.88 18.65 99.05C18.2 98.22 17.78 97.38 17.39 96.53C17 95.68 16.64 94.81 16.31 93.95C15.98 93.08 15.67 92.2 15.4 91.32C15.12 90.44 14.87 89.55 14.64 88.66C14.41 87.77 14.18 86.67 14.03 85.97C13.88 85.26 13.8 84.68 13.75 84.42L16.25 83.58C16.37 83.8 16.63 84.31 16.97 84.89C17.31 85.48 17.84 86.39 18.29 87.11C18.75 87.82 19.23 88.52 19.71 89.2C20.2 89.88 20.7 90.54 21.22 91.18C21.74 91.81 22.27 92.43 22.81 93.02C23.36 93.62 23.91 94.19 24.48 94.73C25.05 95.28 25.64 95.8 26.23 96.3C26.82 96.79 27.43 97.27 28.05 97.72C28.67 98.16 29.29 98.59 29.93 98.99C30.57 99.38 31.23 99.76 31.89 100.1C32.55 100.45 33.22 100.77 33.91 101.07C34.59 101.37 35.29 101.64 36 101.89C36.7 102.13 37.42 102.35 38.16 102.55C38.89 102.75 39.54 102.9 40.4 103.07C41.25 103.23 42.1 103.39 43.28 103.53C44.47 103.66 46.08 103.81 47.52 103.86C48.95 103.91 50.43 103.89 51.9 103.82C53.38 103.75 54.87 103.61 56.35 103.43C57.84 103.24 59.33 103 60.79 102.71C62.25 102.42 63.71 102.07 65.11 101.68C66.52 101.29 67.92 100.85 69.24 100.37C70.57 99.89 71.87 99.37 73.09 98.81C74.31 98.26 75.49 97.66 76.57 97.05C77.64 96.43 78.64 95.78 79.52 95.12C80.4 94.46 81.17 93.78 81.85 93.1C82.53 92.42 83.09 91.73 83.58 91.04C84.07 90.34 84.45 89.66 84.79 88.96C85.12 88.25 85.38 87.31 85.58 86.82C85.78 86.33 85.93 86.14 86 86L86 85Z';
+
+const INICIO = 0.8; // s, quando surge o primeiro pixel do S, com o quadrado menta já assentado
+const DURACAO = 1.1; // s, até o último pixel; a cauda começa aí
+const ACELERACAO = 0.62; // 1 = velocidade constante; menor = começa mais devagar e acelera mais
+const SOBRA = 0.6; // quanto cada pixel avança sobre os já visíveis, para não deixar emenda
+
+type Ponto = [number, number];
+// A parte em pixels é o primeiro polígono do traçado, só com retas.
+const poligono = corpo.slice(1, corpo.indexOf('Z')).split('L').map((p) => p.trim().split(' ').map(Number) as Ponto);
+const dentro = (x: number, y: number) =>
+  poligono.reduce((par, [x1, y1], i) => {
+    const [x2, y2] = poligono[(i + 1) % poligono.length];
+    return y1 > y !== y2 > y && x < ((x2 - x1) * (y - y1)) / (y2 - y1) + x1 ? !par : par;
+  }, false);
+
+// Linha que o traço percorre, do quadrado menta até o começo da cauda.
+const eixo: Ponto[] = [[90, 16], [48, 16], [38, 24], [34, 36], [42, 48], [60, 56], [84, 64], [97, 76], [97, 86]];
+const percurso = (x: number, y: number) => {
+  let melhor = Infinity, posicao = 0, andado = 0;
+  for (let i = 1; i < eixo.length; i++) {
+    const [ax, ay] = eixo[i - 1], dx = eixo[i][0] - ax, dy = eixo[i][1] - ay, comprimento = Math.hypot(dx, dy);
+    const u = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / comprimento ** 2));
+    const distancia = Math.hypot(x - ax - u * dx, y - ay - u * dy);
+    if (distancia < melhor) [melhor, posicao] = [distancia, andado + u * comprimento];
+    andado += comprimento;
+  }
+  return posicao;
+};
+
+// O tamanho do pixel cai pela metade a cada trecho, como no desenho. A grade parte de x = 2.
+const pixels = ([[8, 40, 8], [40, 52, 4], [52, 86, 2]] as const).flatMap(([de, ate, l]) => {
+  const lista = [];
+  for (let y = de; y < ate; y += l) for (let x = 2; x < 122; x += l) {
+    if (dentro(x + l / 2, y + l / 2)) lista.push({ x, y, l, s: percurso(x + l / 2, y + l / 2) });
+  }
+  return lista;
+}).sort((a, b) => a.s - b.s || b.y - a.y);
+
+const total = pixels.reduce((soma, p) => soma + p.l, 0);
+const quadros = new Map<number, string>(); // centésimos de segundo -> pixels que surgem juntos
+let soma = 0;
+pixels.forEach(({ x, y, l }, i) => {
+  const tempo = Math.round(100 * (INICIO + DURACAO * (soma / total) ** ACELERACAO));
+  soma += l;
+  // Avança só sobre pixels já visíveis ou para fora do S: nada aparece antes da hora.
+  const livre = (px: number, py: number) => {
+    const j = pixels.findIndex((p) => px > p.x && px < p.x + p.l && py > p.y && py < p.y + p.l);
+    return j < i ? SOBRA : 0;
+  };
+  // Três pontos por lado: um vizinho menor pode ocupar só um pedaço dele.
+  const lado = (h: number, v: number) => Math.min(...[0.05, 0.5, 0.95].map((u) =>
+    livre(x + (h ? (h > 0 ? l + 0.1 : -0.1) : u * l), y + (v ? (v > 0 ? l + 0.1 : -0.1) : u * l))));
+  const x1 = x - lado(-1, 0), x2 = x + l + lado(1, 0), y1 = y - lado(0, -1), y2 = y + l + lado(0, 1);
+  quadros.set(tempo, (quadros.get(tempo) ?? '') + `M${x1} ${y1}H${x2}V${y2}H${x1}Z`);
+});
+const cauda = `animation-delay:${INICIO + DURACAO}s`;
+const completo = `animation-delay:${INICIO + DURACAO + 0.56}s`;
+---
+<svg role="img" aria-label="Gabriel Sancho" class="simbolo" viewBox="-1.83 2 125.41 125.41">
+  <defs>
+    <clipPath id="cauda"><path d="M10 76H84V82H110V124H10Z" /></clipPath>
+    <clipPath id="traco">
+      {[...quadros].map(([tempo, d]) => <path class="q" style={`animation-delay:${tempo / 100}s`} d={d} />)}
+      <rect class="c" style={cauda} clip-path="url(#cauda)" x="10" y="72" width="100" height="52" />
+      <rect class="q" style={completo} x="0" y="0" width="124" height="128" />
+    </clipPath>
+  </defs>
+  <path fill="var(--texto)" clip-path="url(#traco)" d={corpo} />
+  <path class="o" fill="none" stroke="var(--menta)" stroke-width="2" vector-effect="non-scaling-stroke" d="M90 24h16v16h-16Z" />
+  <path class="p" fill="var(--menta)" d="M90 24h16v16h-16Z" />
+</svg>
+
+<style>
+  .simbolo { display: block; width: calc(148px + 13.5%); height: auto; }
+  .p, .o { transform-box: fill-box; transform-origin: center; }
+  .p { animation: entra 0.55s 0.15s both; }
+  .o { opacity: 0; animation: expande 0.6s 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  .q { animation: recorta 0.01s both; }
+  .c { transform-origin: 110px 0; animation: traca 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  @keyframes entra {
+    from { transform: scale(0); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+    45% { transform: scale(1.45); animation-timing-function: ease-in-out; }
+    75% { transform: scale(0.92); animation-timing-function: ease-out; }
+    to { transform: none; }
+  }
+  @keyframes expande { from { transform: none; opacity: 0.9; } to { transform: scale(2.9); opacity: 0; } }
+  /* Opacidade não vale dentro de clipPath, por isso visibility. */
+  @keyframes recorta { from { visibility: hidden; } to { visibility: visible; } }
+  @keyframes traca { from { transform: scaleX(0); } to { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .p, .o, .q, .c { animation: none; } }
+</style>
