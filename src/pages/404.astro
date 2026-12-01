@@ -1,4 +1,15 @@
 ---
+import CodigoKotlin from '../components/CodigoKotlin.astro';
+const linhas = [
+  'when (rota) {',
+  '  "/" -> Home()',
+  '  "/jornada-justa" -> JornadaJusta()',
+  '  "/htmas" -> Htmas()',
+  '  "/curriculo" -> Curriculo()',
+  '  // você está aqui',
+  '  else -> NaoEncontrada()',
+  '}',
+];
 import Site from '../layouts/Site.astro';
 import '../styles/paginas/nao-encontrada.css';
 ---
@@ -20,7 +31,7 @@ import '../styles/paginas/nao-encontrada.css';
         <div class="editor-barra-3">
           <span class="nao-encontrada-pagina-span">Rotas.kt</span>
         </div>
-        <pre class="nao-encontrada-pagina-pre" tabindex="0"><code><span class="nao-encontrada-pagina-span-2"><span class="nao-encontrada-pagina-span-3" aria-hidden="true">1</span><span class="apoio">when</span><span class="nao-encontrada-pagina-span-4"> (rota) {'{'}</span></span><span class="nao-encontrada-pagina-span-2"><span class="nao-encontrada-pagina-span-3" aria-hidden="true">2</span><span class="nao-encontrada-pagina-span-5">  "/"</span><span class="nao-encontrada-pagina-span-4"> -&gt; Home()</span></span><span class="nao-encontrada-pagina-span-2"><span class="nao-encontrada-pagina-span-3" aria-hidden="true">3</span><span class="nao-encontrada-pagina-span-5">  "/jornada-justa"</span><span class="nao-encontrada-pagina-span-4"> -&gt; JornadaJusta()</span></span><span class="nao-encontrada-pagina-span-2"><span class="nao-encontrada-pagina-span-3" aria-hidden="true">4</span><span class="nao-encontrada-pagina-span-5">  "/htmas"</span><span class="nao-encontrada-pagina-span-4"> -&gt; Htmas()</span></span><span class="nao-encontrada-pagina-span-2"><span class="nao-encontrada-pagina-span-3" aria-hidden="true">5</span><span class="nao-encontrada-pagina-span-5">  "/curriculo"</span><span class="nao-encontrada-pagina-span-4"> -&gt; Curriculo()</span></span><span class="nao-encontrada-pagina-span-2"><span class="nao-encontrada-pagina-span-3" aria-hidden="true">6</span><span class="comum-span-13">  // você está aqui</span></span><span class="nao-encontrada-pagina-span-2"><span class="nao-encontrada-pagina-span-3" aria-hidden="true">7</span><span class="apoio">  else</span><span class="nao-encontrada-pagina-span-4"> -&gt; NaoEncontrada()</span></span><span class="nao-encontrada-pagina-span-2"><span class="nao-encontrada-pagina-span-3" aria-hidden="true">8</span><span class="nao-encontrada-pagina-span-4">{'}'}</span></span></code></pre>
+        <pre class="nao-encontrada-pagina-pre" tabindex="0"><CodigoKotlin linhas={linhas} classeLinha="nao-encontrada-pagina-span-2" classeNumero="nao-encontrada-pagina-span-3" /></pre>
       </figure>
     </div>
   </main>

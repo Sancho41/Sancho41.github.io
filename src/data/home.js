@@ -1,28 +1,26 @@
 // Conteúdo da página. Os textos das listas são editados aqui.
 const accent = 'var(--menta)';
-const K = 'var(--apoio)', S = 'var(--literal)', T = 'var(--texto)', M = 'var(--discreto)';
-const L = (a, c1, b, c2, c, c3) => ({ a: a || '', b: b || '', c: c || '', c1: c1 || T, c2: c2 || T, c3: c3 || T });
-const lines = [
-  L('// um pouco sobre mim', M),
-  L('object ', K, 'Gabriel {', T),
-  L('  val ', K, 'oficio = ', T, '"desenvolvedor mobile"', S),
-  L('  val ', K, 'hoje = ', T, '"Flutter em um super app bancário"', S),
-  L('  val ', K, 'foco = listOf(', T),
-  L('    ', T, '"arquitetura", "bibliotecas", "observabilidade"', S),
-  L('  )', T),
-  L('  val ', K, 'setor = ', T, '"financeiro"', S),
-  L('  val ', K, 'pesquisa = ', T, '"eficiência com IA"', S),
-  L('}', T),
-  L(''),
-  L('@Preview', K),
-  L('@Composable ', K, 'fun ', K, 'PerfilScreen() =', T),
-  L('  Perfil(Gabriel)', T),
-  L('')
+const linhas = [
+  '// um pouco sobre mim',
+  'object Gabriel {',
+  '  val oficio = "desenvolvedor mobile"',
+  '  val hoje = "Flutter em um super app bancário"',
+  '  val foco = listOf(',
+  '    "arquitetura", "bibliotecas", "observabilidade"',
+  '  )',
+  '  val setor = "financeiro"',
+  '  val pesquisa = "eficiência com IA"',
+  '}',
+  '',
+  '@Preview',
+  '@Composable fun PerfilScreen() =',
+  '  Perfil(Gabriel)',
+  ''
 ];
 const muted = 'var(--discreto)';
 export default {
   accent,
-  code: lines.map((l, i) => ({ ...l, n: i + 1 })),
+  code: linhas,
   mini: [
     { when: 'em casa', what: 'O primeiro PC', dot: 'var(--apoio)' },
     { when: 'curso técnico', what: 'Portugol, HTML e PHP', dot: 'var(--apoio)' },

@@ -1,4 +1,5 @@
 ---
+import CodigoKotlin from '../../components/CodigoKotlin.astro';
 import { Image } from 'astro:assets';
 import Projeto from '../../layouts/Projeto.astro';
 import SubNav from '../../components/SubNav.astro';
@@ -33,7 +34,7 @@ import '../../styles/paginas/jornada.css';
           <span class="comum-span-2">Split · Preview</span>
         </div>
         <div class="comum-div-3">
-          <pre class="jornada-h-pre" tabindex="0" aria-label="Código de Experimento.kt"><code>{dados.code.map((l) => (<span class="comum-span-3"><span class="comum-span-4" aria-hidden="true">{l.n}</span><span style={`color: ${l.c1}`}>{l.a}</span><span style={`color: ${l.c2}`}>{l.b}</span><span style={`color: ${l.c3}`}>{l.c}</span></span>))}</code></pre>
+          <pre class="jornada-h-pre" tabindex="0" aria-label="Código de Experimento.kt"><CodigoKotlin linhas={dados.code} /></pre>
           <div class="jornada-h-div">
             <span class="nota-mono">CalendarScreen · captura do app</span>
             <div class="jornada-h-div-2">

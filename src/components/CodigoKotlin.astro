@@ -1,0 +1,33 @@
+---
+// Conteúdo de um <pre>: numera e colore as linhas na build. Cobre só o Kotlin usado no site.
+interface Props { linhas: string[]; classeLinha?: string; classeNumero?: string }
+const { linhas, classeLinha = 'comum-span-3', classeNumero = 'comum-span-4' } = Astro.props;
+const regras: [string, RegExp][] = [
+  ['comentario', /^\/\/.*/],
+  ['literal', /^(?:"[^"]*"|\d+)/],
+  ['anotacao', /^@\w+/],
+  ['chave', /^(?:object|val|fun|when|else)\b/],
+  ['nome', /^(?:[A-Z]\w*|\w+(?=\())/],
+];
+const partes = (linha: string) => {
+  const saida: [string, string][] = [];
+  let resto = linha;
+  while (resto) {
+    const regra = regras.find(([, r]) => r.test(resto));
+    const texto = regra ? resto.match(regra[1])![0] : resto.match(/^(?:\w+|\s+|.)/)![0];
+    saida.push([regra?.[0] ?? '', texto]);
+    resto = resto.slice(texto.length);
+  }
+  return saida;
+};
+---
+<code>{linhas.map((linha, i) => <span class={classeLinha}><span class={classeNumero} aria-hidden="true">{i + 1}</span>{partes(linha).map(([tipo, texto]) => tipo ? <span class={`sintaxe-${tipo}`}>{texto}</span> : texto)}</span>)}</code>
+
+<style>
+  code { color: var(--sintaxe-texto); }
+  .sintaxe-comentario { color: var(--sintaxe-comentario); }
+  .sintaxe-literal { color: var(--sintaxe-literal); }
+  .sintaxe-anotacao { color: var(--sintaxe-anotacao); }
+  .sintaxe-chave { color: var(--menta); }
+  .sintaxe-nome { color: var(--sintaxe-nome); }
+</style>

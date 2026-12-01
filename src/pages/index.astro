@@ -1,4 +1,5 @@
 ---
+import CodigoKotlin from '../components/CodigoKotlin.astro';
 import Site from '../layouts/Site.astro';
 import dados from '../data/home.js';
 import '../styles/paginas/home.css';
@@ -27,7 +28,7 @@ import '../styles/paginas/home.css';
           <span class="comum-span-2">Split · Preview</span>
         </div>
         <div class="comum-div-3">
-          <pre class="home-h-pre" tabindex="0" aria-label="Código de Gabriel.kt"><code>{dados.code.map((l) => (<span class="comum-span-3"><span class="comum-span-4" aria-hidden="true">{l.n}</span><span style={`color: ${l.c1}`}>{l.a}</span><span style={`color: ${l.c2}`}>{l.b}</span><span style={`color: ${l.c3}`}>{l.c}</span></span>))}</code></pre>
+          <pre class="home-h-pre" tabindex="0" aria-label="Código de Gabriel.kt"><CodigoKotlin linhas={dados.code} /></pre>
           <div class="home-h-div-3">
             <span class="nota-mono">@Preview · PerfilScreen</span>
             <div class="home-h-div-4" role="img" aria-label="Preview de uma tela de perfil que mostra os campos do objeto Gabriel: ofício, hoje, foco, setor e pesquisa">

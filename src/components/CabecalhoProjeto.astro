@@ -20,7 +20,7 @@ const projetos = [
 </header>
 
 <style>
-  header { flex: none; width: 100%; --altura: 20px; }
+  header { position: sticky; top: 0; z-index: 2; flex: none; width: 100%; background: var(--fundo); border-bottom: 1px solid var(--linha); --altura: 20px; }
   div { box-sizing: border-box; max-width: 1240px; height: 64px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   a { text-decoration: none; }
   .voltar { display: inline-flex; align-items: center; gap: 8px; height: 44px; color: var(--apoio); font-size: 14px; }
@@ -28,7 +28,7 @@ const projetos = [
   nav a { padding: 8px 14px; border-radius: 4px; color: var(--apoio); white-space: nowrap; }
   nav a[aria-current] { background: var(--painel); color: var(--texto); }
   @media (max-width: 699px) {
-    header { position: sticky; top: 0; z-index: 2; background: var(--fundo); border-bottom: 1px solid var(--linha); --altura: 16px; }
+    header { --altura: 16px; }
     div { height: 56px; padding: 0 12px 0 8px; gap: 4px; }
     .voltar { gap: 6px; padding: 0 8px; }
     nav { font-size: 13px; }

@@ -178,11 +178,3 @@
     width: 40px;
   }
 }
-
-.nao-encontrada-pagina-span-4 {
-  color: var(--texto);
-}
-
-.nao-encontrada-pagina-span-5 {
-  color: var(--literal);
-}

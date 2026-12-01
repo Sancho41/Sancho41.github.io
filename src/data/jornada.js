@@ -1,22 +1,20 @@
 // Conteúdo da página. Os textos das listas são editados aqui.
 const accent = 'var(--menta)';
-const K = 'var(--apoio)', S = 'var(--literal)', T = 'var(--texto)', M = 'var(--discreto)';
-const L = (a, c1, b, c2, c, c3) => ({ a: a || '', b: b || '', c: c || '', c1: c1 || T, c2: c2 || T, c3: c3 || T });
-const lines = [
-  L('// a pergunta', M),
-  L('val ', K, 'pergunta = ', T, '"até onde delegar a um time de agentes?"', S),
-  L('val ', K, 'ferramenta = ', T, '"Claude Code + subagentes"', S),
-  L('val ', K, 'agentes = ', T, '9', S),
-  L('val ', K, 'escala = listOf(', T, '"tarefas pequenas", "entregas inteiras"', S, ')', T),
-  L(''),
-  L('// o produto que ela escolheu', M),
-  L('val ', K, 'produto = ', T, '"App Android e web"', S),
-  L('val ', K, 'tema = ', T, '"fim da escala 6x1"', S),
-  L(''),
-  L('@Preview', K),
-  L('@Composable ', K, 'fun ', K, 'CalendarPreview() =', T),
-  L('  CalendarScreen(state, actions)', T),
-  L('')
+const linhas = [
+  '// a pergunta',
+  'val pergunta = "até onde delegar a um time de agentes?"',
+  'val ferramenta = "Claude Code + subagentes"',
+  'val agentes = 9',
+  'val escala = listOf("tarefas pequenas", "entregas inteiras")',
+  '',
+  '// o produto que ela escolheu',
+  'val produto = "App Android e web"',
+  'val tema = "fim da escala 6x1"',
+  '',
+  '@Preview',
+  '@Composable fun CalendarPreview() =',
+  '  CalendarScreen(state, actions)',
+  ''
 ];
 const daysRaw = [
   { day: '19/11', main: 4.3, sub: 0, prompts: 6 },
@@ -32,7 +30,7 @@ const totalTokens = 2036;
 const share = (t) => (t / totalTokens * 100).toFixed(1) + '%';
 export default {
   accent,
-  code: lines.map((l, i) => ({ ...l, n: i + 1 })),
+  code: linhas,
   facts: [
     { value: '6 dias', label: 'da ideia ao app funcional' },
     { value: '298', label: 'sessões de subagentes' },

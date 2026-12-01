@@ -7,10 +7,15 @@
   --texto: #eceeed;
   --apoio: #a5aaa7;
   --discreto: #8d9390;
-  --numero-linha: #5a605d;
-  --literal: #c3d0c9;
+  --numero-linha: #7a807d;
   --barra: #727875;
   --menta: #5fe3a8;
+  /* Código: verdes da paleta Apuro (a menta marca as palavras-chave). */
+  --sintaxe-texto: #e6f2ec;
+  --sintaxe-nome: #b3efd2;
+  --sintaxe-literal: #2fb57c;
+  --sintaxe-anotacao: #9fb8ad;
+  --sintaxe-comentario: #6f8a7e;
   --linha-sutil: rgba(236, 238, 237, 0.06);
   --linha: rgba(236, 238, 237, 0.08);
   --linha-forte: rgba(236, 238, 237, 0.12);
