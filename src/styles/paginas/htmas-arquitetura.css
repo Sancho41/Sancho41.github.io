@@ -1,0 +1,13 @@
+/* Estilos exclusivos desta página. */
+
+.htmas-arquitetura-mod-div {
+  position: relative;
+  width: 350px;
+  height: 940px;
+  display: none;
+}
+@media (max-width: 699px) {
+  .htmas-arquitetura-mod-div {
+    display: revert;
+  }
+}

@@ -1,0 +1,17 @@
+---
+import Base from './Base.astro';
+import Cabecalho from '../components/CabecalhoProjeto.astro';
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  og: string;
+  semIndice?: boolean;
+  projeto: 'jornada' | 'htmas';
+}
+const { projeto, ...base } = Astro.props;
+---
+<Base {...base}>
+  <Cabecalho slot="cabecalho" projeto={projeto} />
+  <slot />
+</Base>

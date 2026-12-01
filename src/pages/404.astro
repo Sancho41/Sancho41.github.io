@@ -1,0 +1,27 @@
+---
+import Site from '../layouts/Site.astro';
+import '../styles/paginas/nao-encontrada.css';
+---
+
+<Site titulo="Página não encontrada · Gabriel Sancho" descricao="Página não encontrada." og="home" semIndice>
+  <main class="principal-2">
+    <div class="nao-encontrada-pagina-div">
+      <p class="comum-p">404</p>
+      <h1 class="nao-encontrada-pagina-h1">Página não encontrada</h1>
+      <p class="nao-encontrada-pagina-p">O endereço pode ter mudado ou nunca existiu. Estas são as rotas que o site conhece.</p>
+      <div class="nao-encontrada-pagina-div-2">
+        <a class="nao-encontrada-pagina-a" href="/">Voltar ao início</a>
+        <a class="nao-encontrada-pagina-a-2" href="/jornada-justa/">Projetos de pesquisa</a>
+      </div>
+    </div>
+
+    <div class="nao-encontrada-pagina-div-3">
+      <figure class="editor-2" aria-label="Editor com o arquivo Rotas.kt, que lista as páginas do site">
+        <div class="editor-barra-3">
+          <span class="nao-encontrada-pagina-span">Rotas.kt</span>
+        </div>
+        <pre class="nao-encontrada-pagina-pre" tabindex="0"><code><span class="nao-encontrada-pagina-span-2"><span class="nao-encontrada-pagina-span-3" aria-hidden="true">1</span><span class="apoio">when</span><span class="nao-encontrada-pagina-span-4"> (rota) {'{'}</span></span><span class="nao-encontrada-pagina-span-2"><span class="nao-encontrada-pagina-span-3" aria-hidden="true">2</span><span class="nao-encontrada-pagina-span-5">  "/"</span><span class="nao-encontrada-pagina-span-4"> -&gt; Home()</span></span><span class="nao-encontrada-pagina-span-2"><span class="nao-encontrada-pagina-span-3" aria-hidden="true">3</span><span class="nao-encontrada-pagina-span-5">  "/jornada-justa"</span><span class="nao-encontrada-pagina-span-4"> -&gt; JornadaJusta()</span></span><span class="nao-encontrada-pagina-span-2"><span class="nao-encontrada-pagina-span-3" aria-hidden="true">4</span><span class="nao-encontrada-pagina-span-5">  "/htmas"</span><span class="nao-encontrada-pagina-span-4"> -&gt; Htmas()</span></span><span class="nao-encontrada-pagina-span-2"><span class="nao-encontrada-pagina-span-3" aria-hidden="true">5</span><span class="nao-encontrada-pagina-span-5">  "/curriculo"</span><span class="nao-encontrada-pagina-span-4"> -&gt; Curriculo()</span></span><span class="nao-encontrada-pagina-span-2"><span class="nao-encontrada-pagina-span-3" aria-hidden="true">6</span><span class="comum-span-13">  // você está aqui</span></span><span class="nao-encontrada-pagina-span-2"><span class="nao-encontrada-pagina-span-3" aria-hidden="true">7</span><span class="apoio">  else</span><span class="nao-encontrada-pagina-span-4"> -&gt; NaoEncontrada()</span></span><span class="nao-encontrada-pagina-span-2"><span class="nao-encontrada-pagina-span-3" aria-hidden="true">8</span><span class="nao-encontrada-pagina-span-4">{'}'}</span></span></code></pre>
+      </figure>
+    </div>
+  </main>
+</Site>

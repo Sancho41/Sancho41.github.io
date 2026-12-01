@@ -1,0 +1,26 @@
+---
+// Abas de cada projeto de pesquisa. A aba atual sai do endereço da página.
+interface Props { projeto: 'jornada' | 'htmas' }
+const abas = {
+  jornada: { nome: 'Jornada Justa', itens: [['/jornada-justa/', 'Experimento'], ['/jornada-justa/app/', 'O app'], ['/jornada-justa/produto/', 'Produto e design']] },
+  htmas: { nome: 'HTMAS', itens: [['/htmas/', 'Experimento'], ['/htmas/app/', 'O app'], ['/htmas/arquitetura/', 'Arquitetura']] },
+}[Astro.props.projeto];
+const atual = Astro.url.pathname.replace(/\/?$/, '/');
+---
+<div>
+  <nav aria-label={abas.nome}>
+    {abas.itens.map(([href, nome]) => <a href={href} aria-current={href === atual ? 'page' : undefined}>{nome}</a>)}
+  </nav>
+</div>
+
+<style>
+  div { padding: 8px 0 0; }
+  nav { display: flex; gap: 24px; border-bottom: 1px solid var(--linha); }
+  a { display: inline-flex; align-items: center; height: 44px; white-space: nowrap; text-decoration: none; font-weight: 500; color: var(--apoio); border-bottom: 2px solid transparent; }
+  a[aria-current] { color: var(--texto); border-color: var(--menta); }
+  @media (max-width: 699px) {
+    div { padding-top: 16px; }
+    nav { gap: 20px; }
+    a { font-size: 15px; }
+  }
+</style>

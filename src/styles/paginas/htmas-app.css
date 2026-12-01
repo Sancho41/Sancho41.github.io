@@ -1,0 +1,60 @@
+/* Estilos exclusivos desta página. */
+
+.grade-21 {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 24px 16px;
+}
+@media (max-width: 1099px) {
+  .grade-21 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 699px) {
+  .grade-21 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+}
+
+.htmas-app-tel-div {
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fafafa;
+}
+
+.htmas-app-tel-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 360 / 800;
+  object-fit: cover;
+  object-position: top;
+}
+
+.htmas-app-tel-figure {
+  margin: 0;
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+@media (max-width: 699px) {
+  .htmas-app-tel-figure {
+    grid-column: revert;
+  }
+}
+
+.htmas-app-tel-div-2 {
+  border-radius: 8px;
+  overflow: hidden;
+}
+@media (max-width: 699px) {
+  .htmas-app-tel-div-2 {
+    border-radius: 4px;
+  }
+}
+
+.htmas-app-rel-dt {
+  grid-column: span 2;
+  font-size: 15px;
+}

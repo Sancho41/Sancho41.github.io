@@ -1,0 +1,72 @@
+---
+// Cabeçalho da home e da 404. No celular vira um menu com <details>, sem JavaScript obrigatório.
+import Logo from './Logo.astro';
+const links = [
+  ['/#historia', 'História'],
+  ['/#entregas', 'Entregas'],
+  ['/#ia', 'IA no dia a dia'],
+];
+---
+<header>
+  <a class="marca" href="/"><Logo /></a>
+  <nav class="largo" aria-label="Principal">
+    {links.map(([href, texto]) => <a href={href}>{texto}</a>)}
+    <a class="contato" href="/#contato">Contato</a>
+  </nav>
+  <div class="estreito">
+    <a class="contato" href="/#contato">Contato</a>
+    <details id="menu">
+      <summary aria-label="Menu">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <path class="abrir" d="M4 7h16M4 12h16M4 17h16" />
+          <path class="fechar" d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </summary>
+      <nav aria-label="Principal">
+        {links.map(([href, texto]) => <a href={href}>{texto}</a>)}
+        <span>projetos de pesquisa</span>
+        <a href="/jornada-justa/">Jornada Justa</a>
+        <a href="/htmas/">HTMAS</a>
+        <a class="cv" href="/curriculo.pdf">Currículo PDF</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('#menu')!;
+  menu.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('nav a')) menu.open = false;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary')!.focus();
+    }
+  });
+</script>
+
+<style>
+  header { flex: none; width: 100%; box-sizing: border-box; max-width: 1240px; height: 64px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  a { text-decoration: none; }
+  .marca { display: inline-flex; align-items: center; min-height: 44px; }
+  .largo { display: flex; align-items: center; gap: 4px 24px; font-size: 14px; }
+  .largo a:not(.contato) { color: var(--apoio); }
+  .largo a:not(.contato):hover { color: #fff; }
+  .contato { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 4px; background: var(--texto); color: var(--fundo); font-size: 14px; font-weight: 500; }
+  .estreito { display: none; align-items: center; gap: 8px; }
+  summary { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .fechar, [open] .abrir { display: none; }
+  [open] .fechar { display: inline; }
+  details nav { position: absolute; top: 56px; left: 0; right: 0; padding: 12px 20px 24px; background: var(--fundo); border-bottom: 1px solid var(--linha-forte); box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45); display: flex; flex-direction: column; }
+  details nav a { display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--linha-sutil); font-size: 18px; }
+  details nav span { padding: 20px 0 4px; font-family: var(--mono); font-size: 12px; color: var(--discreto); }
+  details nav .cv { justify-content: center; min-height: 48px; margin-top: 20px; border: 1px solid var(--linha); border-radius: 4px; background: var(--painel); font-size: 16px; font-weight: 500; }
+  @media (max-width: 699px) {
+    header { position: sticky; top: 0; z-index: 2; height: 56px; padding: 0 20px; background: var(--fundo); border-bottom: 1px solid var(--linha); }
+    .largo { display: none; }
+    .estreito { display: flex; }
+    .contato { padding: 0 14px; }
+  }
+</style>

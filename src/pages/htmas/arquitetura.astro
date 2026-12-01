@@ -1,0 +1,72 @@
+---
+import Projeto from '../../layouts/Projeto.astro';
+import SubNav from '../../components/SubNav.astro';
+import dados from '../../data/htmas-arquitetura.js';
+import DiagramaHtmasArq from '../../components/diagramas/DiagramaHtmasArq.astro';
+import DiagramaHtmasArqTablet from '../../components/diagramas/DiagramaHtmasArqTablet.astro';
+import DiagramaHtmasArqCelular from '../../components/diagramas/DiagramaHtmasArqCelular.astro';
+import '../../styles/paginas/htmas-arquitetura.css';
+---
+
+<Projeto titulo="HTMAS, arquitetura · Gabriel Sancho" descricao="Como os 14 repositórios e os módulos do HTMAS se ligam." og="htmas" projeto="htmas">
+  <main class="principal">
+    <SubNav projeto="htmas" />
+    <section class="comum-section" aria-labelledby="t">
+      <p class="rotulo">14 repositórios · 59,6 mil linhas de Kotlin</p>
+      <h1 class="comum-h1-2" id="t">Arquitetura</h1>
+      <p class="comum-p-4">Cada feature tem repositório, contrato e app próprios. O shell monta tudo sem que uma feature conheça a implementação da outra.</p>
+    </section>
+
+    <section class="secao" aria-labelledby="mod">
+      <div class="cabeca-secao-4">
+        <p class="rotulo">build.gradle.kts</p>
+        <h2 class="titulo-secao" id="mod">Como os módulos se ligam</h2>
+        <p class="introducao-2">Desenhado a partir do código da main, em 29/11.</p>
+      </div>
+      <DiagramaHtmasArq />
+      <DiagramaHtmasArqTablet />
+      <DiagramaHtmasArqCelular />
+    </section>
+
+    <section class="secao" aria-labelledby="prv">
+      <div class="cabeca-secao-4">
+        <p class="rotulo">README.md · o que a demo precisa provar</p>
+        <h2 class="titulo-secao" id="prv">As sete provas</h2>
+        <p class="introducao-2">Três estão no código, duas em parte e duas não foram feitas.</p>
+      </div>
+      <ul class="comum-ul">
+        {dados.claims.map((x) => (
+          <li class="comum-li">
+            <span class="comum-span-14" style={`color: ${x.c}`}>{x.s}</span>
+            <span class="comum-span-15">
+              <span class="forte">{x.a}</span>
+              <span class="texto-apoio-4">{x.b}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="secao" aria-labelledby="reg">
+      <div class="cabeca-secao-4">
+        <p class="rotulo">.github/workflows</p>
+        <h2 class="titulo-secao" id="reg">O que protege a arquitetura</h2>
+        <p class="introducao-2">As regras rodam no CI, não dependem de alguém lembrar.</p>
+      </div>
+      <dl class="grade-13">
+        {dados.rules.map((x) => (
+          <div class="comum-div-10">
+            <dt class="forte">{x.a}</dt>
+            <dd class="paragrafo-apoio-2">{x.b}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="proximo" aria-label="Navegação">
+      <a class="botao-4" href="/jornada-justa/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 18-6-6 6-6"></path></svg> Anterior: Jornada Justa </a>
+      <span class="comum-span-10">KMP · Compose Multiplatform · Wasm · Koin · Ktor · Roborazzi · Penpot · OpenBot</span>
+      <a class="comum-a-3" href="/jornada-justa/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 18-6-6 6-6"></path></svg> Anterior: Jornada Justa </a>
+    </section>
+  </main>
+</Projeto>

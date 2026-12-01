@@ -1,0 +1,324 @@
+/* Estilos exclusivos desta página. */
+
+.jornada-app-t-section {
+  padding: 56px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+@media (max-width: 699px) {
+  .jornada-app-t-section {
+    padding: 40px 0;
+    gap: 12px;
+  }
+}
+
+.secao-2 {
+  padding: 80px 0;
+  border-top: 1px solid var(--linha);
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+@media (max-width: 1099px) {
+  .secao-2 {
+    padding: 72px 0;
+  }
+}
+@media (max-width: 699px) {
+  .secao-2 {
+    padding: 48px 0;
+    gap: 20px;
+  }
+}
+
+.grade-9 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 24px 20px;
+}
+@media (max-width: 1099px) {
+  .grade-9 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@media (max-width: 699px) {
+  .grade-9 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+}
+
+.jornada-app-app-div {
+  border-radius: 18px;
+  overflow: hidden;
+  background: #f1f5f6;
+  padding-top: 10px;
+}
+
+.jornada-app-app-span {
+  font-size: 15px;
+}
+@media (max-width: 699px) {
+  .jornada-app-app-span {
+    font-size: 14px;
+  }
+}
+
+.jornada-app-app-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+@media (max-width: 699px) {
+  .jornada-app-app-figure {
+    display: none;
+  }
+}
+
+.moldura-celular-2 {
+  border-radius: 24px;
+  padding: 6px;
+  box-sizing: border-box;
+  background: var(--moldura);
+}
+
+.jornada-app-app-div-2 {
+  border-radius: 18px;
+  overflow: hidden;
+  background: #f1f5f6;
+  padding-top: 10px;
+}
+
+.jornada-app-app-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 540 / 1089;
+  object-fit: contain;
+  object-position: top;
+}
+
+.jornada-app-app-div-3 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+@media (max-width: 699px) {
+  .jornada-app-app-div-3 {
+    display: none;
+  }
+}
+
+.jornada-app-app-figure-2 {
+  margin: 0;
+  flex: 1 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+@media (max-width: 1099px) {
+  .jornada-app-app-figure-2 {
+    flex: 1 1 400px;
+  }
+}
+
+.jornada-app-app-div-4 {
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f1f5f6;
+}
+
+.jornada-app-app-img-2 {
+  display: block;
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.jornada-app-app-figure-3 {
+  margin: 0;
+  flex: 0 1 443px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+@media (max-width: 1099px) {
+  .jornada-app-app-figure-3 {
+    flex: 0 1 300px;
+  }
+}
+
+.jornada-app-app-div-5 {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.jornada-app-app-img-3 {
+  display: block;
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  object-position: top;
+}
+
+.grade-10 {
+  display: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 699px) {
+  .grade-10 {
+    display: grid;
+  }
+}
+
+.jornada-app-app-figure-4 {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.moldura-celular-3 {
+  border-radius: 24px;
+  padding: 6px;
+  box-sizing: border-box;
+  background: var(--moldura);
+}
+
+.jornada-app-app-div-6 {
+  border-radius: 18px;
+  overflow: hidden;
+  background: #f1f5f6;
+  padding-top: 10px;
+}
+
+.jornada-app-app-img-4 {
+  display: block;
+  width: 100%;
+  aspect-ratio: 540 / 1089;
+  object-fit: contain;
+  object-position: top;
+}
+
+.jornada-app-app-figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.jornada-app-app-span-2 {
+  font-size: 14px;
+}
+
+.jornada-app-app-div-7 {
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.jornada-app-app-img-5 {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.jornada-app-app-h3 {
+  margin: 0;
+  font-weight: 500;
+  font-size: 20px;
+}
+
+.grade-11 {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 0 48px;
+}
+@media (max-width: 1099px) {
+  .grade-11 {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  }
+}
+
+.jornada-app-app-div-8 {
+  padding: 16px 0;
+  border-top: 1px solid var(--linha);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.paragrafo-apoio-3 {
+  margin: 0;
+  font-size: 15px;
+  color: var(--apoio);
+}
+
+.jornada-app-app-figure-5 {
+  margin: 0;
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+@media (max-width: 699px) {
+  .jornada-app-app-figure-5 {
+    display: flex;
+  }
+}
+
+.jornada-app-app-div-9 {
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.jornada-app-app-h3-2 {
+  margin: 8px 0 0;
+  font-weight: 500;
+  font-size: 18px;
+  display: none;
+}
+@media (max-width: 699px) {
+  .jornada-app-app-h3-2 {
+    display: revert;
+  }
+}
+
+.jornada-app-app-dl {
+  margin: 0;
+  display: none;
+}
+@media (max-width: 699px) {
+  .jornada-app-app-dl {
+    display: revert;
+  }
+}
+
+.jornada-app-app-div-10 {
+  padding: 12px 0;
+  border-top: 1px solid var(--linha);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.jornada-app-app-dd {
+  margin: 0;
+  font-size: 14px;
+  color: var(--apoio);
+}
+
+.jornada-app-arq-div {
+  position: relative;
+  width: 350px;
+  height: 1176px;
+  display: none;
+}
+@media (max-width: 699px) {
+  .jornada-app-arq-div {
+    display: revert;
+  }
+}

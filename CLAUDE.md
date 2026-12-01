@@ -4,23 +4,26 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Static personal site (portfolio + résumé) served by GitHub Pages from the `master` branch root, on the custom domain `gabrielsancho.dev` (`CNAME`). There is no build step, package manager, linter or test suite: files are served as-is. Vue 2 and axios are vendored as minified files in `assets/js/`; showdown is loaded from a CDN.
+Personal site for `gabrielsancho.dev`, built with Astro (static output, Portuguese only) and meant for GitHub Pages.
 
-## Running locally
+## Commands
 
-Pages fetch `README.md` / `portfolio.json` over XHR, so open them through an HTTP server, not `file://`:
-
-```powershell
-python -m http.server 8000
-```
+- `npm run dev` — local server; `npm run build` — static build into `dist/`; `npm run preview` — serve `dist/`
+- `npm run check` — type-check (CI runs it before building)
+- `npm run pdf` — regenerate `public/curriculo.pdf` from `/curriculo/` (needs Chrome; override the path with `CHROME`). Run it after editing the résumé.
 
 ## Architecture
 
-- **`index.html`** — the landing page, hand-written static HTML (mostly Portuguese). `assets/js/main.js` renders skill "balls" from each `.skill` element's `level` attribute (0–5).
-- **`portfolio.html`** — a Vue 2 app that fetches `portfolio.json` and renders sections → cards → modals. To add or edit a project, edit `portfolio.json` (an array of sections, each with `items` holding `title`, `description`, `info` (key → text), `href`, `repo`, `mainPicture`); the HTML doesn't need to change.
-- **The résumé lives in the README files.** `README.md` (English) and `README.PT_BR.md` (Portuguese) are the single source of truth for the résumé content. The `curriculum*.html` pages hold no content: `assets/js/print_curriculum.js` (EN) / `print_curriculum_pt.js` (PT) fetch the matching README, convert it with showdown, and inject it into `#print-view`.
-  - `curriculum.html` / `curriculum_pt.html` — styled view with Home/Print/language buttons (`print_curriculum.css`).
-  - `curriculum_raw.html` / `curriculum_raw_pt.html` — bare print layout (`print_curriculum_raw.css`).
-  - Opening any of them with `#print` calls `window.print()` once all images have loaded (the README's first line links to `curriculum.html#print`).
-  - Keep the two README files in sync when updating the résumé.
-- Shared design tokens are in `assets/css/variables.css`.
+- `src/pages/` — one file per route. `[antiga].html.ts` emits redirects for the old site's URLs.
+- `src/data/*.js` — list content of each page, imported as `dados`. Isolated texts live in the page markup.
+- `src/layouts/` — `Base` (head, fonts, footer relief), wrapped by `Site` (home, 404) and `Projeto` (research pages). `curriculo.astro` is standalone.
+- `src/components/diagramas/` — architecture diagrams, one variant per width (desktop, `Tablet`, `Celular`).
+- `src/styles/` — `base.css` (tokens), `compartilhado.css` (classes used by several pages), `paginas/` (one per page).
+- Breakpoints: desktop is the base, tablet `max-width: 1099px`, phone `max-width: 699px`. Some blocks exist in two versions (table and list) and CSS hides one: edit both.
+- `public/` — copied as is (`CNAME`, icons, share images, résumé PDF).
+- `_design/` — source design, not published. Don't edit `project/` by hand: it is a byte-for-byte copy of the canvas. Tokens in `base.css` mirror it.
+- `_docs/` — planning and the previous résumés (reference only).
+
+## Deployment
+
+`.github/workflows/publicar.yml` builds and publishes only `dist/` on push to `master`. It requires Settings → Pages → Source: GitHub Actions; until that is switched, Pages would still serve the branch root, which has no `index.html`. Don't push without the user's go-ahead.

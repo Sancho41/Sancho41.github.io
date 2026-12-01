@@ -1,0 +1,51 @@
+---
+// Estrutura de toda página: metadados, fontes, cabeçalho, conteúdo e relevo.
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '../styles/base.css';
+import '../styles/compartilhado.css';
+import Relevo from '../components/Relevo.astro';
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  og: string;
+  semIndice?: boolean;
+}
+const { titulo, descricao, og, semIndice } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const imagem = new URL(`/og/${og}.png`, Astro.site);
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <meta name="theme-color" content="#111312" />
+    {semIndice ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={imagem} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <div class="site">
+      <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+      <slot name="cabecalho" />
+      <div id="conteudo" tabindex="-1" style="display: contents"><slot /></div>
+      <Relevo />
+    </div>
+  </body>
+</html>

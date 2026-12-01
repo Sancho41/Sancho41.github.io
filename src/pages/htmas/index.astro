@@ -1,0 +1,149 @@
+---
+import Projeto from '../../layouts/Projeto.astro';
+import SubNav from '../../components/SubNav.astro';
+import dados from '../../data/htmas.js';
+import '../../styles/paginas/htmas.css';
+---
+
+<Projeto titulo="HTMAS · Gabriel Sancho" descricao="Segundo experimento com agentes: um time de agentes construindo um super app." og="htmas" projeto="htmas">
+  <main class="principal">
+    <SubNav projeto="htmas" />
+    <section class="comum-section" aria-labelledby="t">
+      <p class="rotulo">Projeto de pesquisa · 24 a 29/11/2026</p>
+      <h1 class="comum-h1-2" id="t">HTMAS <span class="comum-span-13">· How to make a superapp</span></h1>
+      <p class="comum-p-4">Segundo experimento com agentes, com um processo revisto a partir do Jornada Justa. Começou na minha máquina e continuou em um servidor, com um time de agentes no OpenBot.</p>
+      <dl class="grade-17">
+        {dados.facts.map((x) => (
+          <div class="comum-div-7">
+            <dt class="comum-dt">{x.b}</dt>
+            <dd class="comum-dd-2">{x.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="secao" aria-labelledby="lic">
+      <div class="cabeca-secao-4">
+        <p class="rotulo">aprendizados.md</p>
+        <h2 class="titulo-secao" id="lic">O que mudou em relação ao anterior</h2>
+        <p class="introducao-2">Cada mudança responde a uma lição do Jornada Justa. Conferi no git e nas sessões quais foram mesmo seguidas.</p>
+      </div>
+      <ul class="comum-ul">
+        {dados.lessons.map((x) => (
+          <li class="comum-li">
+            <span class="comum-span-14" style={`color: ${x.c}`}>{x.s}</span>
+            <span class="comum-span-15">
+              <span class="forte">{x.a}</span>
+              <span class="texto-apoio-4">{x.b}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="secao" aria-labelledby="fas">
+      <div class="cabeca-secao-4">
+        <p class="rotulo">sessões locais · OpenBot</p>
+        <h2 class="titulo-secao" id="fas">Duas fases, dois ambientes</h2>
+        <p class="introducao-2">Cerca de 70% dos commits vieram depois da mudança para o servidor.</p>
+      </div>
+      <div class="tabela-rolavel">
+        <table class="comum-table">
+          <thead>
+            <tr class="comum-tr">
+              <th class="celula-titulo-4" scope="col"></th>
+              <th class="celula-titulo-4" scope="col">Local</th>
+              <th class="celula-titulo-4" scope="col">OpenBot</th>
+            </tr>
+          </thead>
+          <tbody>
+            {dados.phases.map((x) => (
+              <tr class="comum-tr-2">
+                <td class="celula-4">{x.a}</td>
+                <td class="celula-5">{x.b}</td>
+                <td class="celula-5">{x.d}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="comum-div-11">
+        {dados.phases.map((x) => (
+          <dl class="grade-18">
+            <dt class="htmas-fas-dt">{x.a}</dt>
+            <dd class="comum-dd"><span class="comum-span-16">Local</span>{x.b}</dd>
+            <dd class="comum-dd"><span class="comum-span-16">OpenBot</span>{x.d}</dd>
+          </dl>
+        ))}
+      </div>
+      <p class="comum-p-3">As fases têm escopos diferentes, então os totais não medem eficiência. O custo é uma estimativa a preço de tabela, não o valor pago, e não inclui agentes apagados</p>
+    </section>
+
+    <section class="secao" aria-labelledby="flu">
+      <div class="cabeca-secao-4">
+        <p class="rotulo">linha do tempo no servidor</p>
+        <h2 class="titulo-secao" id="flu">De um guia a um time</h2>
+        <p class="introducao-2">No OpenBot, cada agente é uma conversa que recebe mensagens das outras e trabalha sem esperar por mim a cada passo.</p>
+      </div>
+      <ol class="grade-19">
+        {dados.flow.map((x) => (
+          <li class="cartao-4">
+            <span class="nota-mono-apoio">{x.n}</span>
+            <span class="comum-span-11">{x.a}</span>
+            <span class="texto-apoio-4">{x.b}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="secao" aria-labelledby="ctx">
+      <div class="cabeca-secao-4">
+        <p class="rotulo">analista de processos</p>
+        <h2 class="titulo-secao" id="ctx">O agente que melhorou o processo</h2>
+        <p class="introducao-2">Pedi a um agente que analisasse o próprio time, só em leitura. Segundo ele, o maior gasto vinha de conversas que nunca recomeçavam.</p>
+      </div>
+      <figure class="htmas-ctx-figure" aria-label="Contexto médio por chamada dos agentes do HTMAS em 29/11">
+        {dados.ctx.map((x) => (
+          <div class="grade-20">
+            <span class="comum-span-9">
+              <span class="htmas-ctx-span">{x.a}</span>
+              <span class="htmas-ctx-span-2">
+                <span class="htmas-ctx-span-3" style={`width: ${x.w}; background: ${x.c}`}></span>
+                <span class="htmas-ctx-span-4">{x.v}</span>
+              </span>
+            </span>
+            <span class="htmas-ctx-span-5" style={`width: ${x.w}; background: ${x.c}`}></span>
+          </div>
+        ))}
+        <figcaption class="htmas-ctx-figcaption">Tokens de contexto por chamada, na média de todos os agentes. A primeira barra cobre desde 27/11; as demais, o dia 29/11. Nem todos seguiram: o tech-lead passou de 600 mil na tarde do dia 29</figcaption>
+      </figure>
+      <figure class="comum-figure-2">
+        <blockquote class="comum-blockquote">“O conflito saiu do meu próprio plano.”</blockquote>
+        <figcaption class="texto-apoio-3">O agente analista, ao descobrir que a regra de economizar mensagens tinha deixado agentes parados.</figcaption>
+      </figure>
+    </section>
+
+    <section class="secao" aria-labelledby="con">
+      <div class="cabeca-secao-4">
+        <p class="rotulo">o que os dados mostram</p>
+        <h2 class="titulo-secao" id="con">Conclusões</h2>
+        <p class="introducao-2">O processo melhorou quando passou a ser medido, e cada melhoria criou um gargalo novo.</p>
+      </div>
+      <ol class="grade-19">
+        {dados.concl.map((x) => (
+          <li class="cartao-4">
+            <span class="nota-mono-apoio">{x.n}</span>
+            <span class="comum-span-11">{x.a}</span>
+            <span class="texto-apoio-4">{x.b}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="proximo" aria-label="Navegação">
+      <a class="botao-4" href="/jornada-justa/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 18-6-6 6-6"></path></svg> Anterior: Jornada Justa </a>
+      <span class="comum-span-10">KMP · Compose Multiplatform · Wasm · Koin · Ktor · Roborazzi · Penpot · OpenBot</span>
+      <a class="comum-a-3" href="/jornada-justa/"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 18-6-6 6-6"></path></svg> Anterior: Jornada Justa </a>
+    </section>
+  </main>
+</Projeto>

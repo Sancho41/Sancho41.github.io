@@ -9,8 +9,7 @@ Cópia versionada do canvas [Gabriel Sancho — site](https://claude.ai/artifact
 As pranchetas dependem do runtime do editor (`support.js`), que não é versionado aqui:
 elas são a referência do design e não abrem sozinhas no navegador.
 
-A pasta começa com `_` para o Jekyll do GitHub Pages não publicá-la. Não adicione um
-`.nojekyll` à raiz sem antes mover ou excluir esta pasta.
+A pasta não vai ao ar: a publicação envia apenas `dist/`, gerada pelo Astro.
 
 ## Logo e identidade
 
