@@ -1,0 +1,19 @@
+/* Identidade Apuro. Gerado por gerar.mjs. */
+:root {
+  --apuro-noite: #0b1a15;
+  --apuro-nevoa: #e6f2ec;
+  --apuro-menta: #5fe3a8;         /* destaque sobre noite */
+  --apuro-esmeralda: #0f8a5a;     /* só formas, sobre névoa */
+  --apuro-mata: #0a5c3d;          /* texto de destaque sobre névoa */
+  --apuro-cinza: #9fb8ad;         /* texto de apoio sobre noite */
+  --apuro-cinza-escuro: #3d5249;  /* texto de apoio sobre névoa */
+  --apuro-superficie: #15302a;
+  --apuro-fundo-codigo: #07110e;
+  --apuro-fonte: 'IBM Plex Sans', system-ui, sans-serif;
+  --apuro-fonte-mono: 'JetBrains Mono', monospace;
+  --apuro-malha-1: 16px;
+  --apuro-malha-2: 8px;
+  --apuro-malha-3: 4px;
+  --apuro-malha-4: 2px;
+  --apuro-curva: cubic-bezier(0.22, 1, 0.36, 1);
+}
