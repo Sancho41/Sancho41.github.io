@@ -33,6 +33,6 @@
 ## Para publicar
 
 1. Remover o `assetlinks.json` do remoto. Ele só existe em `e933597` e `bec107a`, na `origin/master`.
-   A `master` local (`d2a89c8`) é o mesmo conteúdo sem ele, então basta substituir a remota por ela.
+   A `master` local (`3d93afd`) é o mesmo conteúdo sem ele, então basta substituir a remota por ela.
 2. Trocar Settings → Pages → Source para GitHub Actions e conferir o domínio e o HTTPS.
 3. Levar esta branch para a `master`.
