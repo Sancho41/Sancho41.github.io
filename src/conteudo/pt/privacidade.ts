@@ -10,7 +10,9 @@ export default {
   secoes: [
     {
       titulo: 'Antes de responder ao aviso',
-      paragrafos: ['Nenhum dado de navegação é enviado ao PostHog.'],
+      paragrafos: [
+        'Nenhum dado de navegação é enviado ao PostHog. O Cloudflare, por onde o site passa, mede as visitas desde o início, sem cookies e qualquer que seja a sua escolha: página vista, origem da visita, país, navegador, tipo de dispositivo e desempenho.',
+      ],
       itens: [] as string[],
     },
     {
@@ -48,6 +50,7 @@ export default {
       titulo: 'Quem mais recebe dados',
       paragrafos: [
         'O PostHog processa a medição, com dados hospedados fora do Brasil, na União Europeia. O GitHub Pages hospeda o site e registra o endereço IP de quem o visita, por segurança, qualquer que seja a sua escolha.',
+        'O Cloudflare fica entre você e o site: recebe o endereço IP e os dados técnicos de cada acesso para entregar as páginas e protegê-las, e faz a medição de visitas descrita acima. Ele pode processar esses dados fora do Brasil.',
       ],
       itens: [] as string[],
     },

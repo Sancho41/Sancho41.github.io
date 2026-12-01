@@ -23,7 +23,7 @@ Personal site for `gabrielsancho.dev`, built with Astro (static output, Portugue
 - `src/components/diagramas/` — architecture diagrams, one variant per width (desktop, `Tablet`, `Celular`).
 - `src/styles/` — `base.css` (tokens), `compartilhado.css` (classes used by several pages), `paginas/` (one per page).
 - Breakpoints: desktop is the base, tablet `max-width: 1099px`, phone `max-width: 699px`. Some blocks exist in two versions (table and list) and CSS hides one: edit both.
-- `src/telemetria/` — PostHog (EU), loaded only after the visitor answers the notice in `Telemetria.astro`. Off without `PUBLIC_POSTHOG_KEY` or outside `gabrielsancho.dev` (`PUBLIC_POSTHOG_LOCAL=1` at build time allows localhost). Keep `/privacidade/` in sync with what is collected. The key comes from `.env` locally and from a repository variable in CI; `scripts/configurar-posthog.ps1` sets both.
+- `src/telemetria/` — PostHog (EU), loaded only after the visitor answers the notice in `Telemetria.astro`. Off without `PUBLIC_POSTHOG_KEY` or outside `gabrielsancho.dev` (`PUBLIC_POSTHOG_LOCAL=1` at build time allows localhost). Keep `/privacidade/` in sync with what is collected. Cloudflare proxies the domain and injects its own Web Analytics, which the page also describes. The key comes from `.env` locally and from a repository variable in CI; `scripts/configurar-posthog.ps1` sets both.
 - `public/` — copied as is (`CNAME`, icons, share images, résumé PDF).
 - `_design/` — source design, not published. Don't edit `project/` by hand: it is a byte-for-byte copy of the canvas. Tokens in `base.css` mirror it. To change the design, edit the canvas (link and version in `_design/README.md`), then copy it here and update the version.
 - `_docs/` — planning.

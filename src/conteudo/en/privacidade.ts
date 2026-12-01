@@ -12,7 +12,9 @@ const privacidade: typeof pt = {
   secoes: [
     {
       titulo: 'Before you answer the notice',
-      paragrafos: ['No browsing data is sent to PostHog.'],
+      paragrafos: [
+        'No browsing data is sent to PostHog. Cloudflare, which the site runs behind, measures visits from the start, without cookies and whatever your choice is: page viewed, where the visit came from, country, browser, device type and performance.',
+      ],
       itens: [],
     },
     {
@@ -50,6 +52,7 @@ const privacidade: typeof pt = {
       titulo: 'Who else receives data',
       paragrafos: [
         'PostHog processes the measurements, with data hosted outside Brazil, in the European Union. GitHub Pages hosts the site and logs the IP address of visitors for security, whatever your choice is.',
+        'Cloudflare sits between you and the site: it receives the IP address and technical data of each request to deliver and protect the pages, and does the visit measurement described above. It may process this data outside Brazil.',
       ],
       itens: [],
     },
