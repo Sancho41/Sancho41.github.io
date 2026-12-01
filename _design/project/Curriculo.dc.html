@@ -12,17 +12,17 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#ffffff}
-a{color:#171717}a:hover{color:#7a4a12}
+a{color:#0b1a15}a:hover{color:#0a5c3d}
 </style>
 </helmet>
-<div style="width: 794px; height: 1123px; box-sizing: border-box; padding: 52px 52px 44px; background: #ffffff; color: #171717; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 12.5px; line-height: 1.45; display: flex; flex-direction: column; gap: 18px; overflow: hidden">
+<div style="width: 794px; height: 1123px; box-sizing: border-box; padding: 52px 52px 44px; background: #ffffff; color: #0b1a15; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 12.5px; line-height: 1.45; display: flex; flex-direction: column; gap: 18px; overflow: hidden">
 
-  <header style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 14px; border-bottom: 1.5px solid #171717">
-    <div style="display: flex; flex-direction: column; gap: 4px">
-      <h1 style="margin: 0; font-weight: 500; font-size: 28px; line-height: 1.1; letter-spacing: -0.02em">Gabriel Sancho Cavalcanti dos Santos</h1>
-      <p style="margin: 0; font-size: 14.5px; color: #4a4a4a">Desenvolvedor mobile · Kotlin, Jetpack Compose e Flutter</p>
+  <header style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 14px; border-bottom: 1.5px solid #0b1a15">
+    <svg aria-hidden="true" width="40" height="40" viewBox="0 0 16 16" style="display: block; flex: none"><path fill="#0b1a15" d="M5 1H11V3H6V5H5V6H7V7H9.6C12.8 7 14.6 8.4 14.6 10.8C14.6 13.6 12 15.4 8.4 15.4C4.4 15.4 1.4 13.4 1 10C2.8 12.2 5.4 13.2 8 13.2C10.6 13.2 12 12.4 12 11C12 9.8 11 9 9 9H5V8H3V3H5Z"/><path fill="#0f8a5a" d="M11 3h2v2h-2Z"/></svg><div style="flex: 1; display: flex; flex-direction: column; gap: 4px">
+      <h1 style="margin: 0; font-weight: 500; font-size: 23px; line-height: 1.1; white-space: nowrap; letter-spacing: -0.03em">Gabriel Sancho Cavalcanti dos Santos</h1>
+      <p style="margin: 0; font-size: 14.5px; color: #3d5249">Desenvolvedor mobile · Kotlin, Jetpack Compose e Flutter</p>
     </div>
-    <ul style="margin: 0; padding: 0; list-style: none; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.6; color: #4a4a4a">
+    <ul style="margin: 0; padding: 0; list-style: none; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.6; color: #3d5249">
       <li>gabriel.sancho13@gmail.com</li>
       <li>linkedin.com/in/sancho41</li>
       <li>github.com/Sancho41</li>
@@ -35,12 +35,12 @@ a{color:#171717}a:hover{color:#7a4a12}
   <div style="flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 204px; gap: 28px; min-height: 0">
 
     <section aria-labelledby="exp" style="display: flex; flex-direction: column; gap: 11px">
-      <h2 id="exp" style="margin: 0; font-size: 12px; font-weight: 600; color: #7a4a12">Experiência</h2>
+      <h2 id="exp" style="margin: 0; font-size: 12px; font-weight: 600; color: #0a5c3d">Experiência</h2>
       <sc-for list="{{jobs}}" as="j" hint-placeholder-count="6">
         <article style="display: flex; flex-direction: column; gap: 3px">
           <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
-            <h3 style="margin: 0; font-size: 13px; font-weight: 600">{{j.role}} <span style="font-weight: 400; color: #4a4a4a">· {{j.company}}</span></h3>
-            <span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #4a4a4a">{{j.period}}</span>
+            <h3 style="margin: 0; font-size: 13px; font-weight: 600">{{j.role}} <span style="font-weight: 400; color: #3d5249">· {{j.company}}</span></h3>
+            <span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #3d5249">{{j.period}}</span>
           </div>
           <sc-if value="{{j.hasBullets}}" hint-placeholder-val="{{ true }}">
             <ul style="margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 2px">
@@ -53,40 +53,40 @@ a{color:#171717}a:hover{color:#7a4a12}
 
     <aside style="display: flex; flex-direction: column; gap: 18px">
       <section aria-labelledby="hab" style="display: flex; flex-direction: column; gap: 8px">
-        <h2 id="hab" style="margin: 0; font-size: 12px; font-weight: 600; color: #7a4a12">Habilidades</h2>
+        <h2 id="hab" style="margin: 0; font-size: 12px; font-weight: 600; color: #0a5c3d">Habilidades</h2>
         <sc-for list="{{skills}}" as="g" hint-placeholder-count="6">
           <div style="display: flex; flex-direction: column; gap: 1px">
             <span style="font-weight: 600; font-size: 12px">{{g.title}}</span>
-            <span style="font-size: 12px; color: #4a4a4a">{{g.items}}</span>
+            <span style="font-size: 12px; color: #3d5249">{{g.items}}</span>
           </div>
         </sc-for>
       </section>
       <section aria-labelledby="ia" style="display: flex; flex-direction: column; gap: 8px">
-        <h2 id="ia" style="margin: 0; font-size: 12px; font-weight: 600; color: #7a4a12">Pesquisa em IA</h2>
+        <h2 id="ia" style="margin: 0; font-size: 12px; font-weight: 600; color: #0a5c3d">Pesquisa em IA</h2>
         <div style="display: flex; flex-direction: column; gap: 1px">
           <span style="font-weight: 600; font-size: 12px">Jornada Justa · 2026</span>
-          <span style="font-size: 12px; color: #4a4a4a">App Android e web construído por 9 agentes especializados: 213 issues e 168 PRs em 6 dias</span>
+          <span style="font-size: 12px; color: #3d5249">App Android e web construído por 9 agentes especializados: 213 issues e 168 PRs em 6 dias</span>
         </div>
         <div style="display: flex; flex-direction: column; gap: 1px">
           <span style="font-weight: 600; font-size: 12px">HTMAS · 2026</span>
-          <span style="font-size: 12px; color: #4a4a4a">Arquitetura multimódulo de super app para Android e web em KMP</span>
+          <span style="font-size: 12px; color: #3d5249">Arquitetura multimódulo de super app para Android e web em KMP</span>
         </div>
       </section>
       <section aria-labelledby="edu" style="display: flex; flex-direction: column; gap: 8px">
-        <h2 id="edu" style="margin: 0; font-size: 12px; font-weight: 600; color: #7a4a12">Formação</h2>
+        <h2 id="edu" style="margin: 0; font-size: 12px; font-weight: 600; color: #0a5c3d">Formação</h2>
         <div style="display: flex; flex-direction: column; gap: 1px">
           <span style="font-weight: 600; font-size: 12px">Ciência da Computação</span>
-          <span style="font-size: 12px; color: #4a4a4a">IESB · 2019–2023</span>
+          <span style="font-size: 12px; color: #3d5249">IESB · 2019–2023</span>
         </div>
       </section>
       <section aria-labelledby="idi" style="display: flex; flex-direction: column; gap: 8px">
-        <h2 id="idi" style="margin: 0; font-size: 12px; font-weight: 600; color: #7a4a12">Idiomas</h2>
+        <h2 id="idi" style="margin: 0; font-size: 12px; font-weight: 600; color: #0a5c3d">Idiomas</h2>
         <span style="font-size: 12px">Português nativo · Inglês fluente (B2/C1)</span>
       </section>
     </aside>
   </div>
 
-  <footer style="display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid #d4d4d4; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #4a4a4a">
+  <footer style="display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid #c3d6cc; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #3d5249">
     <span>Estudos de caso completos em gabrielsancho.dev</span>
     <span>nov/2026</span>
   </footer>

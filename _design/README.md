@@ -1,7 +1,7 @@
 # Design do site
 
 Cópia versionada do canvas [Gabriel Sancho — site](https://claude.ai/artifact/22HubgzHUdZsAfyKev37R7)
-(versão `1796067928-c353`, 30/11/2026).
+(versão `1796093896-376a`, 30/11/2026).
 
 - `project/`: fontes originais das pranchetas (`.dc.html`) e o índice do canvas (`canvas.json`), byte a byte.
 - `blobs/`: imagens. `/_blob/<id>` nas pranchetas corresponde a `blobs/<id>.png`.
@@ -14,7 +14,7 @@ A pasta começa com `_` para o Jekyll do GitHub Pages não publicá-la. Não adi
 
 ## Logo e identidade
 
-Paleta "Noite verde e menta". As pranchetas de `project/` ainda usam a paleta anterior (grafite e âmbar).
+Paleta "Noite verde e menta". As pranchetas de `project/` seguem a identidade, com base neutra: fundo `#111312`, painéis `#1a1d1c` e menta só em pontos (pixel, aba ativa, commit atual e barras). As imagens de compartilhamento mantêm a noite.
 
 A logo se chama **Apuro** (aperto e, ao mesmo tempo, capricho). Antes ela era tratada por "S-resolução".
 
