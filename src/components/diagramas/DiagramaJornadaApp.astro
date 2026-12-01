@@ -1,133 +1,76 @@
 ---
-// Diagrama de JornadaApp, versão desktop.
+// Diagrama da arquitetura do Jornada Justa, versão desktop.
+import type { ComponentProps } from 'astro/types';
+import pt from '../../conteudo/pt/diagrama-jornada';
+import en from '../../conteudo/en/diagrama-jornada';
+import { idiomaDe } from '../../i18n/idiomas';
+import Caixa from './DiagramaJornadaCaixa.astro';
+import Seta from './DiagramaJornadaSeta.astro';
+
+const t = { pt, en }[idiomaDe(Astro.url)];
+
+type Area = ComponentProps<typeof Caixa>['area'];
+const caixas: { nome: keyof typeof t.caixas; area: Area; externa?: boolean }[] = [
+  { nome: 'androidApp', area: [24, 24, 300, 120] },
+  { nome: 'composeApp', area: [422, 24, 300, 120] },
+  { nome: 'webApp', area: [822, 24, 298, 120] },
+  { nome: 'viewModels', area: [48, 276, 320, 176] },
+  { nome: 'casosDeUso', area: [416, 276, 320, 176] },
+  { nome: 'regras', area: [784, 276, 312, 80] },
+  { nome: 'interfaces', area: [784, 372, 312, 80] },
+  { nome: 'remoteConfig', area: [48, 552, 320, 96], externa: true },
+  { nome: 'firestore', area: [416, 552, 320, 96], externa: true },
+  { nome: 'aparelho', area: [784, 552, 312, 96], externa: true },
+];
+
+type DadosSeta = Omit<ComponentProps<typeof Seta>, 'id' | 'rotulo'> & { nome?: keyof typeof t.setas };
+const setas: DadosSeta[] = [
+  { nome: 'androidUsaCompose', direcao: 'direita', x: 324, y: 80, comprimento: 97 },
+  { nome: 'webUsaCompose', direcao: 'esquerda', x: 723, y: 80, comprimento: 99 },
+  { nome: 'androidUsaShared', direcao: 'baixo', x: 170, y: 144, comprimento: 63 },
+  { nome: 'composeUsaShared', direcao: 'baixo', x: 568, y: 144, comprimento: 63 },
+  { nome: 'webUsaShared', direcao: 'baixo', x: 968, y: 144, comprimento: 63 },
+  { nome: 'viewModelsChamamCasos', direcao: 'direita', x: 368, y: 352, comprimento: 47 },
+  { nome: 'casosAplicamRegras', direcao: 'direita', x: 736, y: 312, comprimento: 47 },
+  { nome: 'casosDependemInterfaces', direcao: 'direita', x: 736, y: 408, comprimento: 47 },
+  // Remote Config contorna as caixas: dois trechos de linha e a seta.
+  { direcao: 'cima', x: 208, y: 512, comprimento: 40 },
+  { direcao: 'direita', x: 212, y: 508, comprimento: 668 },
+  { nome: 'remoteConfigImplementa', direcao: 'cima', x: 876, y: 453, comprimento: 59 },
+  { nome: 'aparelhoImplementaStore', direcao: 'cima', x: 996, y: 453, comprimento: 99 },
+  { nome: 'aparelhoEspelha', direcao: 'esquerda', x: 737, y: 596, comprimento: 47 },
+];
 ---
-<div class="comum-div-8" tabindex="0" role="region" aria-label="Diagrama da arquitetura">
-  <div style="position:relative;width:1144px;height:672px;margin:0 auto">
-    <div style="position:absolute;left:24px;top:208px;width:1096px;height:264px;box-sizing:border-box;background:var(--painel);border:1px solid var(--linha-diagrama);border-radius:8px"></div>
-    <svg role="img" aria-label="androidApp usa composeApp" width="97" height="8" viewBox="0 0 97 8" preserveAspectRatio="none" style="position:absolute;left:324px;top:80px;width:97px;height:8px;overflow:visible;fill:none;stroke:var(--discreto);stroke-width:2;stroke-linecap:round;stroke-linejoin:round">
-      <defs>
-        <marker id="dc-arrow-head-filled-1-d" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible">
-          <path d="M0 0 L4 2 L0 4 Z" fill="var(--discreto)" stroke="none" style="stroke:none;fill:context-stroke"></path>
-        </marker>
-      </defs>
-      <path d="M 0 4 L 93 4" marker-end="url(#dc-arrow-head-filled-1-d)"></path>
-    </svg>
-    <svg role="img" aria-label="webApp usa composeApp" width="99" height="8" viewBox="0 0 99 8" preserveAspectRatio="none" style="position:absolute;left:723px;top:80px;width:99px;height:8px;overflow:visible;fill:none;stroke:var(--discreto);stroke-width:2;stroke-linecap:round;stroke-linejoin:round">
-      <defs>
-        <marker id="dc-arrow-head-filled-2-d" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible">
-          <path d="M0 0 L4 2 L0 4 Z" fill="var(--discreto)" stroke="none" style="stroke:none;fill:context-stroke"></path>
-        </marker>
-      </defs>
-      <path d="M 99 4 L 4 4" marker-end="url(#dc-arrow-head-filled-2-d)"></path>
-    </svg>
-    <svg role="img" aria-label="androidApp usa shared" width="8" height="63" viewBox="0 0 8 63" preserveAspectRatio="none" style="position:absolute;left:170px;top:144px;width:8px;height:63px;overflow:visible;fill:none;stroke:var(--discreto);stroke-width:2;stroke-linecap:round;stroke-linejoin:round">
-      <defs>
-        <marker id="dc-arrow-head-filled-3-d" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible">
-          <path d="M0 0 L4 2 L0 4 Z" fill="var(--discreto)" stroke="none" style="stroke:none;fill:context-stroke"></path>
-        </marker>
-      </defs>
-      <path d="M 4 0 L 4 59" marker-end="url(#dc-arrow-head-filled-3-d)"></path>
-    </svg>
-    <svg role="img" aria-label="composeApp usa shared" width="8" height="63" viewBox="0 0 8 63" preserveAspectRatio="none" style="position:absolute;left:568px;top:144px;width:8px;height:63px;overflow:visible;fill:none;stroke:var(--discreto);stroke-width:2;stroke-linecap:round;stroke-linejoin:round">
-      <defs>
-        <marker id="dc-arrow-head-filled-4-d" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible">
-          <path d="M0 0 L4 2 L0 4 Z" fill="var(--discreto)" stroke="none" style="stroke:none;fill:context-stroke"></path>
-        </marker>
-      </defs>
-      <path d="M 4 0 L 4 59" marker-end="url(#dc-arrow-head-filled-4-d)"></path>
-    </svg>
-    <svg role="img" aria-label="webApp usa shared" width="8" height="63" viewBox="0 0 8 63" preserveAspectRatio="none" style="position:absolute;left:968px;top:144px;width:8px;height:63px;overflow:visible;fill:none;stroke:var(--discreto);stroke-width:2;stroke-linecap:round;stroke-linejoin:round">
-      <defs>
-        <marker id="dc-arrow-head-filled-5-d" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible">
-          <path d="M0 0 L4 2 L0 4 Z" fill="var(--discreto)" stroke="none" style="stroke:none;fill:context-stroke"></path>
-        </marker>
-      </defs>
-      <path d="M 4 0 L 4 59" marker-end="url(#dc-arrow-head-filled-5-d)"></path>
-    </svg>
-    <svg role="img" aria-label="ViewModels chamam casos de uso" width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position:absolute;left:368px;top:352px;width:47px;height:8px;overflow:visible;fill:none;stroke:var(--discreto);stroke-width:2;stroke-linecap:round;stroke-linejoin:round">
-      <defs>
-        <marker id="dc-arrow-head-filled-6-d" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible">
-          <path d="M0 0 L4 2 L0 4 Z" fill="var(--discreto)" stroke="none" style="stroke:none;fill:context-stroke"></path>
-        </marker>
-      </defs>
-      <path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-6-d)"></path>
-    </svg>
-    <svg role="img" aria-label="Casos de uso aplicam regras e modelos" width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position:absolute;left:736px;top:312px;width:47px;height:8px;overflow:visible;fill:none;stroke:var(--discreto);stroke-width:2;stroke-linecap:round;stroke-linejoin:round">
-      <defs>
-        <marker id="dc-arrow-head-filled-7-d" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible">
-          <path d="M0 0 L4 2 L0 4 Z" fill="var(--discreto)" stroke="none" style="stroke:none;fill:context-stroke"></path>
-        </marker>
-      </defs>
-      <path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-7-d)"></path>
-    </svg>
-    <svg role="img" aria-label="Casos de uso dependem das interfaces" width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position:absolute;left:736px;top:408px;width:47px;height:8px;overflow:visible;fill:none;stroke:var(--discreto);stroke-width:2;stroke-linecap:round;stroke-linejoin:round">
-      <defs>
-        <marker id="dc-arrow-head-filled-8-d" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible">
-          <path d="M0 0 L4 2 L0 4 Z" fill="var(--discreto)" stroke="none" style="stroke:none;fill:context-stroke"></path>
-        </marker>
-      </defs>
-      <path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-8-d)"></path>
-    </svg>
-    <svg aria-hidden="true" width="8" height="40" viewBox="0 0 8 40" preserveAspectRatio="none" style="position:absolute;left:208px;top:512px;width:8px;height:40px;overflow:visible;fill:none;stroke:var(--discreto);stroke-width:2;stroke-linecap:round;stroke-linejoin:round">
-      <path d="M 4 40 L 4 0"></path>
-    </svg>
-    <svg aria-hidden="true" width="668" height="8" viewBox="0 0 668 8" preserveAspectRatio="none" style="position:absolute;left:212px;top:508px;width:668px;height:8px;overflow:visible;fill:none;stroke:var(--discreto);stroke-width:2;stroke-linecap:round;stroke-linejoin:round">
-      <path d="M 0 4 L 668 4"></path>
-    </svg>
-    <svg role="img" aria-label="Remote Config implementa a interface RuleConfigSource" width="8" height="59" viewBox="0 0 8 59" preserveAspectRatio="none" style="position:absolute;left:876px;top:453px;width:8px;height:59px;overflow:visible;fill:none;stroke:var(--discreto);stroke-width:2;stroke-linecap:round;stroke-linejoin:round">
-      <defs>
-        <marker id="dc-arrow-head-filled-9-d" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible">
-          <path d="M0 0 L4 2 L0 4 Z" fill="var(--discreto)" stroke="none" style="stroke:none;fill:context-stroke"></path>
-        </marker>
-      </defs>
-      <path d="M 4 59 L 4 4" marker-end="url(#dc-arrow-head-filled-9-d)"></path>
-    </svg>
-    <svg role="img" aria-label="O armazenamento no aparelho implementa a interface ScheduleStore" width="8" height="99" viewBox="0 0 8 99" preserveAspectRatio="none" style="position:absolute;left:996px;top:453px;width:8px;height:99px;overflow:visible;fill:none;stroke:var(--discreto);stroke-width:2;stroke-linecap:round;stroke-linejoin:round">
-      <defs>
-        <marker id="dc-arrow-head-filled-10-d" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible">
-          <path d="M0 0 L4 2 L0 4 Z" fill="var(--discreto)" stroke="none" style="stroke:none;fill:context-stroke"></path>
-        </marker>
-      </defs>
-      <path d="M 4 99 L 4 4" marker-end="url(#dc-arrow-head-filled-10-d)"></path>
-    </svg>
-    <svg role="img" aria-label="O aparelho espelha a escala no Firestore" width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position:absolute;left:737px;top:596px;width:47px;height:8px;overflow:visible;fill:none;stroke:var(--discreto);stroke-width:2;stroke-linecap:round;stroke-linejoin:round">
-      <defs>
-        <marker id="dc-arrow-head-filled-11-d" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible">
-          <path d="M0 0 L4 2 L0 4 Z" fill="var(--discreto)" stroke="none" style="stroke:none;fill:context-stroke"></path>
-        </marker>
-      </defs>
-      <path d="M 47 4 L 4 4" marker-end="url(#dc-arrow-head-filled-11-d)"></path>
-    </svg>
-    <div style="position:absolute;left:24px;top:24px;width:300px;height:120px;box-sizing:border-box;padding:12px 16px;display:flex;align-items:center;background:var(--painel);border:1px solid var(--linha-diagrama);border-radius:4px;font-size:14px;line-height:1.4;color:var(--apoio)">
-      <span><b style="font-family:var(--mono);font-weight:500;font-size:15px;color:var(--texto)">androidApp</b><br />Activity, widgets Glance, AdMob, login Google, Firebase</span>
-    </div>
-    <div style="position:absolute;left:422px;top:24px;width:300px;height:120px;box-sizing:border-box;padding:12px 16px;display:flex;align-items:center;background:var(--painel);border:1px solid var(--linha-diagrama);border-radius:4px;font-size:14px;line-height:1.4;color:var(--apoio)">
-      <span><b style="font-family:var(--mono);font-weight:500;font-size:15px;color:var(--texto)">composeApp</b><br />Telas Compose, design system, navegação, injeção com Metro, acesso ao Firestore</span>
-    </div>
-    <div style="position:absolute;left:822px;top:24px;width:298px;height:120px;box-sizing:border-box;padding:12px 16px;display:flex;align-items:center;background:var(--painel);border:1px solid var(--linha-diagrama);border-radius:4px;font-size:14px;line-height:1.4;color:var(--apoio)">
-      <span><b style="font-family:var(--mono);font-weight:500;font-size:15px;color:var(--texto)">webApp</b><br />Entrada Wasm, armazenamento do navegador</span>
-    </div>
-    <div style="position:absolute;left:48px;top:276px;width:320px;height:176px;box-sizing:border-box;padding:12px 16px;display:flex;align-items:center;background:var(--painel);border:1px solid var(--linha-diagrama);border-radius:4px;font-size:14px;line-height:1.4;color:var(--apoio)">
-      <span><b style="font-family:var(--mono);font-weight:500;font-size:15px;color:var(--texto)">ViewModels</b><br />Um por tela, com UiState imutável. Não conhecem repositórios nem dados</span>
-    </div>
-    <div style="position:absolute;left:416px;top:276px;width:320px;height:176px;box-sizing:border-box;padding:12px 16px;display:flex;align-items:center;background:var(--painel);border:1px solid var(--linha-diagrama);border-radius:4px;font-size:14px;line-height:1.4;color:var(--apoio)">
-      <span><b style="font-family:var(--mono);font-weight:500;font-size:15px;color:var(--texto)">Casos de uso</b><br />Conferir a semana, simular 5x2, trocar dia, salvar escala</span>
-    </div>
-    <div style="position:absolute;left:784px;top:276px;width:312px;height:80px;box-sizing:border-box;padding:12px 16px;display:flex;align-items:center;background:var(--painel);border:1px solid var(--linha-diagrama);border-radius:4px;font-size:14px;line-height:1.4;color:var(--apoio)">
-      <span><b style="font-family:var(--mono);font-weight:500;font-size:15px;color:var(--texto)">Regras e modelos</b><br />Escalas, calendário e limites da lei por data</span>
-    </div>
-    <div style="position:absolute;left:784px;top:372px;width:312px;height:80px;box-sizing:border-box;padding:12px 16px;display:flex;align-items:center;background:var(--painel);border:1px solid var(--linha-diagrama);border-radius:4px;font-size:14px;line-height:1.4;color:var(--apoio)">
-      <span><b style="font-family:var(--mono);font-weight:500;font-size:15px;color:var(--texto)">Interfaces</b><br />ScheduleStore, RuleConfigSource</span>
-    </div>
-    <div style="position:absolute;left:48px;top:552px;width:320px;height:96px;box-sizing:border-box;padding:12px 16px;display:flex;align-items:center;background:var(--fundo);border:1px solid var(--linha-diagrama);border-radius:4px;font-size:14px;line-height:1.4;color:var(--apoio)">
-      <span><b style="font-family:var(--mono);font-weight:500;font-size:15px;color:var(--texto)">Remote Config</b><br />Datas e limites da lei, com valores embutidos como reserva</span>
-    </div>
-    <div style="position:absolute;left:416px;top:552px;width:320px;height:96px;box-sizing:border-box;padding:12px 16px;display:flex;align-items:center;background:var(--fundo);border:1px solid var(--linha-diagrama);border-radius:4px;font-size:14px;line-height:1.4;color:var(--apoio)">
-      <span><b style="font-family:var(--mono);font-weight:500;font-size:15px;color:var(--texto)">Firestore</b><br />Cópia na nuvem, só no Android. Reenvia sozinho ao voltar a rede</span>
-    </div>
-    <div style="position:absolute;left:784px;top:552px;width:312px;height:96px;box-sizing:border-box;padding:12px 16px;display:flex;align-items:center;background:var(--fundo);border:1px solid var(--linha-diagrama);border-radius:4px;font-size:14px;line-height:1.4;color:var(--apoio)">
-      <span><b style="font-family:var(--mono);font-weight:500;font-size:15px;color:var(--texto)">No aparelho</b><br />SharedPreferences ou localStorage: a fonte da verdade</span>
-    </div>
-    <div style="position:absolute;left:48px;top:232px;width:560px;font-family:var(--mono);font-size:13px;line-height:16px;color:var(--apoio)">shared · Kotlin puro, sem Compose, Android nem Firebase</div>
+<div class="diagrama-desktop" tabindex="0" role="region" aria-label={t.rotulo}>
+  <div class="quadro">
+    <div class="shared"></div>
+    {setas.map(({ nome, ...seta }, i) => <Seta id={`jornada-seta-desktop-${i + 1}`} rotulo={nome && t.setas[nome]} {...seta} />)}
+    {caixas.map(({ nome, ...caixa }) => <Caixa {...t.caixas[nome]} {...caixa} tamanhoTitulo={15} tamanhoTexto={14} />)}
+    <div class="shared-titulo">{t.shared}</div>
   </div>
 </div>
+
+<style>
+  .quadro { position: relative; width: 1144px; height: 672px; margin: 0 auto; }
+  .shared {
+    position: absolute;
+    left: 24px;
+    top: 208px;
+    width: 1096px;
+    height: 264px;
+    box-sizing: border-box;
+    background: var(--painel);
+    border: 1px solid var(--linha-diagrama);
+    border-radius: 8px;
+  }
+  .shared-titulo {
+    position: absolute;
+    left: 48px;
+    top: 232px;
+    width: 560px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 16px;
+    color: var(--apoio);
+  }
+</style>

@@ -1,32 +1,32 @@
 /* Estilos exclusivos desta página. */
 
-.grade-17 {
+.htmas-numeros {
   margin: 24px 0 0;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 16px;
 }
 @media (max-width: 1099px) {
-  .grade-17 {
+  .htmas-numeros {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px 16px;
   }
 }
 @media (max-width: 699px) {
-  .grade-17 {
+  .htmas-numeros {
     margin: 8px 0 0;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 }
 
-.htmas-fas-dt {
+.htmas-fases-criterio {
   grid-column: span 2;
   font-size: 13px;
   color: var(--apoio);
 }
 
-.grade-19 {
+.htmas-cartoes {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -35,17 +35,17 @@
   gap: 12px;
 }
 @media (max-width: 1099px) {
-  .grade-19 {
+  .htmas-cartoes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 699px) {
-  .grade-19 {
+  .htmas-cartoes {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-.htmas-ctx-figure {
+.contexto-grafico {
   margin: 0;
   padding: 28px;
   border-radius: 8px;
@@ -56,19 +56,19 @@
   gap: 14px;
 }
 @media (max-width: 699px) {
-  .htmas-ctx-figure {
+  .contexto-grafico {
     padding: 20px;
   }
 }
 
-.grade-20 {
+.contexto-linha {
   display: grid;
   grid-template-columns: 140px minmax(0, 1fr) 90px;
   align-items: center;
   gap: 16px;
 }
 @media (max-width: 699px) {
-  .grade-20 {
+  .contexto-linha {
     grid-template-columns: revert;
     align-items: revert;
     display: flex;
@@ -77,45 +77,45 @@
   }
 }
 
-.htmas-ctx-span {
+.contexto-periodo {
   font-family: var(--mono);
   font-size: 13px;
   color: var(--apoio);
 }
 @media (max-width: 699px) {
-  .htmas-ctx-span {
+  .contexto-periodo {
     font-family: revert;
     font-size: revert;
   }
 }
 
-.htmas-ctx-span-2 {
+.contexto-medida {
   display: contents;
 }
 @media (max-width: 699px) {
-  .htmas-ctx-span-2 {
+  .contexto-medida {
     display: revert;
   }
 }
 
-.htmas-ctx-span-3 {
+.contexto-barra {
   display: block;
   height: 20px;
   border-radius: 4px;
 }
 @media (max-width: 699px) {
-  .htmas-ctx-span-3 {
+  .contexto-barra {
     display: none;
   }
 }
 
-.htmas-ctx-span-4 {
+.contexto-valor {
   font-family: var(--mono);
   font-size: 13px;
   text-align: right;
 }
 @media (max-width: 699px) {
-  .htmas-ctx-span-4 {
+  .contexto-valor {
     font-family: revert;
     font-size: revert;
     text-align: revert;
@@ -123,18 +123,18 @@
   }
 }
 
-.htmas-ctx-span-5 {
+.contexto-barra-celular {
   display: none;
   height: 14px;
   border-radius: 3px;
 }
 @media (max-width: 699px) {
-  .htmas-ctx-span-5 {
+  .contexto-barra-celular {
     display: block;
   }
 }
 
-.htmas-ctx-figcaption {
+.contexto-legenda {
   font-size: 13px;
   color: var(--discreto);
 }

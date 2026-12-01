@@ -1,0 +1,31 @@
+// Diagrama da arquitetura do Jornada Justa, igual nas três larguras.
+export default {
+  rotulo: 'Diagrama da arquitetura',
+  shared: 'shared · Kotlin puro, sem Compose, Android nem Firebase',
+  caixas: {
+    androidApp: { titulo: 'androidApp', texto: 'Activity, widgets Glance, AdMob, login Google, Firebase' },
+    composeApp: { titulo: 'composeApp', texto: 'Telas Compose, design system, navegação, injeção com Metro, acesso ao Firestore' },
+    webApp: { titulo: 'webApp', texto: 'Entrada Wasm, armazenamento do navegador' },
+    viewModels: { titulo: 'ViewModels', texto: 'Um por tela, com UiState imutável. Não conhecem repositórios nem dados' },
+    casosDeUso: { titulo: 'Casos de uso', texto: 'Conferir a semana, simular 5x2, trocar dia, salvar escala' },
+    regras: { titulo: 'Regras e modelos', texto: 'Escalas, calendário e limites da lei por data' },
+    interfaces: { titulo: 'Interfaces', texto: 'ScheduleStore, RuleConfigSource' },
+    remoteConfig: { titulo: 'Remote Config', texto: 'Datas e limites da lei, com valores embutidos como reserva' },
+    firestore: { titulo: 'Firestore', texto: 'Cópia na nuvem, só no Android. Reenvia sozinho ao voltar a rede' },
+    aparelho: { titulo: 'No aparelho', texto: 'SharedPreferences ou localStorage: a fonte da verdade' },
+  },
+  setas: {
+    androidUsaCompose: 'androidApp usa composeApp',
+    webUsaCompose: 'webApp usa composeApp',
+    androidUsaShared: 'androidApp usa shared',
+    composeUsaShared: 'composeApp usa shared',
+    webUsaShared: 'webApp usa shared',
+    viewModelsChamamCasos: 'ViewModels chamam casos de uso',
+    casosAplicamRegras: 'Casos de uso aplicam regras e modelos',
+    casosDependemInterfaces: 'Casos de uso dependem das interfaces',
+    remoteConfigImplementa: 'Remote Config implementa a interface RuleConfigSource',
+    aparelhoImplementaStore: 'O armazenamento no aparelho implementa a interface ScheduleStore',
+    aparelhoImplementaInterfaces: 'O armazenamento no aparelho implementa as interfaces do shared',
+    aparelhoEspelha: 'O aparelho espelha a escala no Firestore',
+  },
+};

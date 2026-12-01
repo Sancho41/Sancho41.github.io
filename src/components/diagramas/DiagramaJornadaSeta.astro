@@ -1,0 +1,55 @@
+---
+// Seta reta do diagrama. Sem rótulo, é só um trecho de linha, sem ponta.
+interface Props {
+  id: string;
+  rotulo?: string;
+  direcao: 'direita' | 'esquerda' | 'baixo' | 'cima';
+  x: number;
+  y: number;
+  comprimento: number;
+}
+const { id, rotulo, direcao, x, y, comprimento } = Astro.props;
+
+const espessura = 8;
+const meio = espessura / 2;
+const horizontal = direcao === 'direita' || direcao === 'esquerda';
+const inverso = direcao === 'esquerda' || direcao === 'cima';
+const [largura, altura] = horizontal ? [comprimento, espessura] : [espessura, comprimento];
+const ponto = (posicao: number) => (horizontal ? `${posicao} ${meio}` : `${meio} ${posicao}`);
+// A ponta ocupa os últimos 4 px.
+const recuo = rotulo ? 4 : 0;
+const [inicio, fim] = inverso ? [comprimento, recuo] : [0, comprimento - recuo];
+const traco = `M ${ponto(inicio)} L ${ponto(fim)}`;
+---
+<svg
+  role={rotulo ? 'img' : undefined}
+  aria-label={rotulo}
+  aria-hidden={rotulo ? undefined : 'true'}
+  width={largura}
+  height={altura}
+  viewBox={`0 0 ${largura} ${altura}`}
+  preserveAspectRatio="none"
+  style={`left:${x}px;top:${y}px;width:${largura}px;height:${altura}px`}
+>
+  {rotulo && (
+    <defs>
+      <marker id={id} orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible">
+        <path class="ponta" d="M0 0 L4 2 L0 4 Z" fill="var(--discreto)" stroke="none"></path>
+      </marker>
+    </defs>
+  )}
+  <path d={traco} marker-end={rotulo && `url(#${id})`}></path>
+</svg>
+
+<style>
+  svg {
+    position: absolute;
+    overflow: visible;
+    fill: none;
+    stroke: var(--discreto);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ponta { stroke: none; fill: context-stroke; }
+</style>

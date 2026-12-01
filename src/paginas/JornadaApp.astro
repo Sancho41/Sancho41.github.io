@@ -1,0 +1,153 @@
+---
+import { Image } from 'astro:assets';
+import Projeto from '../layouts/Projeto.astro';
+import SubNav from '../components/SubNav.astro';
+import DiagramaJornadaApp from '../components/diagramas/DiagramaJornadaApp.astro';
+import DiagramaJornadaAppTablet from '../components/diagramas/DiagramaJornadaAppTablet.astro';
+import DiagramaJornadaAppCelular from '../components/diagramas/DiagramaJornadaAppCelular.astro';
+import pt from '../conteudo/pt/jornada-app';
+import en from '../conteudo/en/jornada-app';
+import { idiomaDe, rota } from '../i18n/idiomas';
+import qualEscala from '../assets/telas/jornada-qual-escala.png';
+import minhaEscala from '../assets/telas/jornada-minha-escala.png';
+import trocaDeDias from '../assets/telas/jornada-troca-de-dias.png';
+import horasDaSemana from '../assets/telas/jornada-horas-da-semana.png';
+import oQueMuda from '../assets/telas/jornada-o-que-muda.png';
+import web from '../assets/telas/jornada-web.png';
+import widgets from '../assets/telas/jornada-widgets.png';
+import '../styles/paginas/jornada-app.css';
+
+const idioma = idiomaDe(Astro.url);
+const t = { pt, en }[idioma];
+
+const tela = { widths: [300, 600, 1200], sizes: '300px' };
+const telaLarga = { widths: [300, 600, 1200], sizes: '(max-width: 699px) 90vw, 760px' };
+// A última tela fica fora da grade no celular, onde divide a linha com os widgets.
+const telas = [
+  { ...t.telas.escolher, imagem: qualEscala, classe: 'figura-tela' },
+  { ...t.telas.ajustar, imagem: minhaEscala, classe: 'figura-tela' },
+  { ...t.telas.trocar, imagem: trocaDeDias, classe: 'figura-tela' },
+  { ...t.telas.conferir, imagem: horasDaSemana, classe: 'figura-tela' },
+  { ...t.telas.entender, imagem: oQueMuda, classe: 'tela-so-larga' },
+];
+---
+
+<Projeto titulo={t.titulo} descricao={t.descricao} og="jornada" projeto="jornada">
+  <main class="principal">
+    <SubNav projeto="jornada" />
+    <section class="jornada-app-abertura" aria-labelledby="t">
+      <h1 class="titulo-pagina" id="t">{t.abertura.titulo}</h1>
+      <p class="resumo-pagina">{t.abertura.resumo}</p>
+    </section>
+
+    <section class="telas" aria-labelledby="app">
+      <div class="cabeca-secao-dissolvida">
+        <p class="rotulo">{t.telas.rotulo}</p>
+        <h2 class="titulo-secao" id="app">{t.telas.titulo}</h2>
+        <p class="introducao-secao">{t.telas.introducao}</p>
+      </div>
+      <div class="telas-grade">
+        {telas.map(({ imagem, classe, rotulo, texto, alt }) => (
+          <figure class={classe}>
+            <div class="moldura-celular">
+              <div class="tela-conteudo">
+                <Image class="tela-imagem" src={imagem} alt={alt} {...tela} />
+              </div>
+            </div>
+            <figcaption class="tela-legenda">
+              <span class="nota-mono">{rotulo}</span>
+              <span class="tela-texto">{texto}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="telas-largas">
+        <figure class="larga-web">
+          <div class="larga-web-moldura">
+            <Image class="larga-web-imagem" src={web} alt={t.telas.web.alt} {...telaLarga} />
+          </div>
+          <figcaption class="pilha">
+            <span class="nota-mono">{t.telas.web.rotulo}</span>
+            <span class="texto-medio">{t.telas.web.texto}</span>
+          </figcaption>
+        </figure>
+        <figure class="larga-widgets">
+          <div class="larga-widgets-moldura">
+            <Image class="larga-widgets-imagem" src={widgets} alt={t.telas.widgets.alt} {...telaLarga} />
+          </div>
+          <figcaption class="pilha">
+            <span class="nota-mono">{t.telas.widgets.rotulo}</span>
+            <span class="texto-medio">{t.telas.widgets.texto}</span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="telas-celular">
+        <figure class="figura-tela">
+          <div class="moldura-celular">
+            <div class="tela-conteudo">
+              <Image class="tela-imagem" src={oQueMuda} alt={t.telas.entender.alt} {...tela} />
+            </div>
+          </div>
+          <figcaption class="tela-legenda">
+            <span class="nota-mono">{t.telas.entender.rotulo}</span>
+            <span class="texto-pequeno">{t.telas.entender.texto}</span>
+          </figcaption>
+        </figure>
+        <figure class="figura-tela">
+          <div class="widgets-celular-moldura">
+            <Image class="imagem-fluida" src={widgets} alt={t.telas.widgets.alt} {...telaLarga} />
+          </div>
+          <figcaption class="tela-legenda">
+            <span class="nota-mono">{t.telas.widgets.rotulo}</span>
+            <span class="texto-pequeno">{t.telas.widgets.texto}</span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="lista-larga">
+        <h3 class="funcoes-titulo">{t.funcoes.titulo}</h3>
+        <dl class="funcoes-grade">
+          {t.funcoes.itens.map((funcao) => (
+            <div class="funcao">
+              <dt class="forte">{funcao.titulo}</dt>
+              <dd class="funcao-texto">{funcao.texto}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <figure class="web-celular">
+        <div class="web-celular-moldura">
+          <Image class="imagem-fluida" src={web} alt={t.telas.web.alt} {...telaLarga} />
+        </div>
+        <figcaption class="tela-legenda">
+          <span class="nota-mono">{t.telas.web.rotulo}</span>
+          <span class="texto-pequeno">{t.telas.web.texto}</span>
+        </figcaption>
+      </figure>
+      <h3 class="funcoes-celular-titulo">{t.funcoes.titulo}</h3>
+      <dl class="funcoes-celular">
+        {t.funcoes.itens.map((funcao) => (
+          <div class="funcao-celular">
+            <dt class="forte">{funcao.titulo}</dt>
+            <dd class="funcao-celular-texto">{funcao.texto}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="secao" aria-labelledby="arq">
+      <div class="cabeca-secao-dissolvida">
+        <p class="rotulo">{t.arquitetura.rotulo}</p>
+        <h2 class="titulo-secao" id="arq">{t.arquitetura.titulo}</h2>
+        <p class="introducao-secao">{t.arquitetura.introducao}</p>
+      </div>
+      <DiagramaJornadaApp />
+      <DiagramaJornadaAppTablet />
+      <DiagramaJornadaAppCelular />
+    </section>
+
+    <section class="proximo" aria-label={t.proximo.rotulo}>
+      <span class="proximo-rotulo">{t.proximo.tecnologias}</span>
+      <a class="botao-proximo" href={rota(idioma, '/htmas/')}>{t.proximo.link} <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+    </section>
+  </main>
+</Projeto>

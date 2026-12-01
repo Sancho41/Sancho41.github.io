@@ -1,12 +1,17 @@
 ---
 // Aviso de telemetria. Só aparece se houver chave do PostHog e nenhuma resposta guardada.
 // As cores têm reserva porque o currículo não carrega base.css.
+import { geral } from '../i18n/geral';
+import { idiomaDe, rota } from '../i18n/idiomas';
+
+const idioma = idiomaDe(Astro.url);
+const t = geral[idioma].aviso;
 ---
-<aside id="aviso-telemetria" aria-label="Aviso de privacidade" hidden>
-  <p>Posso usar cookies e gravar a navegação, sem o que você digita, para melhorar o site? Se recusar, meço só de forma anônima. <a href="/privacidade/">Saiba mais</a></p>
+<aside id="aviso-telemetria" aria-label={t.rotulo} hidden>
+  <p>{t.texto} <a href={rota(idioma, '/privacidade/')}>{t.saibaMais}</a></p>
   <div>
-    <button type="button" data-telemetria="recusado">Recusar</button>
-    <button type="button" data-telemetria="aceito">Aceitar</button>
+    <button type="button" data-telemetria="recusado">{t.recusar}</button>
+    <button type="button" data-telemetria="aceito">{t.aceitar}</button>
   </div>
 </aside>
 

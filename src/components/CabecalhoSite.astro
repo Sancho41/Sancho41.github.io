@@ -1,33 +1,37 @@
 ---
 // Cabeçalho da página about e da 404. No celular vira um menu com <details>, sem JavaScript obrigatório.
 import Logo from './Logo.astro';
-const links = [
-  ['/about/#historia', 'História'],
-  ['/about/#entregas', 'Entregas'],
-  ['/about/#ia', 'IA no dia a dia'],
-];
+import LinkIdioma from './LinkIdioma.astro';
+import { geral } from '../i18n/geral';
+import { idiomaDe, rota } from '../i18n/idiomas';
+
+const idioma = idiomaDe(Astro.url);
+const t = geral[idioma];
+const inicio = rota(idioma, '/about/');
+const links = t.secoes.map(([id, texto]) => [`${inicio}#${id}`, texto]);
 ---
 <header>
-  <a class="marca" href="/about/"><Logo /></a>
-  <nav class="largo" aria-label="Principal">
+  <a class="marca" href={inicio}><Logo /></a>
+  <nav class="largo" aria-label={t.principal}>
     {links.map(([href, texto]) => <a href={href}>{texto}</a>)}
-    <a class="contato" href="/about/#contato">Contato</a>
+    <LinkIdioma />
+    <a class="contato" href={`${inicio}#contato`}>{t.contato}</a>
   </nav>
   <div class="estreito">
-    <a class="contato" href="/about/#contato">Contato</a>
+    <a class="contato" href={`${inicio}#contato`}>{t.contato}</a>
     <details id="menu">
-      <summary aria-label="Menu">
+      <summary aria-label={t.menu}>
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
           <path class="abrir" d="M4 7h16M4 12h16M4 17h16" />
           <path class="fechar" d="M6 6l12 12M18 6 6 18" />
         </svg>
       </summary>
-      <nav aria-label="Principal">
+      <nav aria-label={t.principal}>
         {links.map(([href, texto]) => <a href={href}>{texto}</a>)}
-        <span>projetos de pesquisa</span>
-        <a href="/jornada-justa/">Jornada Justa</a>
-        <a href="/htmas/">HTMAS</a>
-        <a class="cv" href="/curriculo.pdf">Currículo PDF</a>
+        <span>{t.projetosMenu}</span>
+        <a href={rota(idioma, '/jornada-justa/')}>Jornada Justa</a>
+        <a href={rota(idioma, '/htmas/')}>HTMAS</a>
+        <LinkIdioma extenso />
       </nav>
     </details>
   </div>
@@ -81,11 +85,11 @@ const links = [
 
 <style>
   header { position: sticky; top: 0; z-index: 2; flex: none; box-sizing: border-box; height: 64px; padding: 0 max(32px, calc((100% - 1240px) / 2 + 32px)); background: var(--fundo); border-bottom: 1px solid var(--linha); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  a { text-decoration: none; }
+  header :global(a) { text-decoration: none; }
   .marca { display: inline-flex; align-items: center; min-height: 44px; }
   .largo { display: flex; align-items: center; gap: 4px 24px; font-size: 14px; }
-  .largo a:not(.contato) { color: var(--apoio); }
-  .largo a:not(.contato):hover { color: #fff; }
+  .largo > :global(a:not(.contato)) { color: var(--apoio); }
+  .largo > :global(a:not(.contato):hover) { color: #fff; }
   .contato { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 4px; background: var(--texto); color: var(--fundo); font-size: 14px; font-weight: 500; }
   .estreito { display: none; align-items: center; gap: 8px; }
   summary { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; list-style: none; }
@@ -93,9 +97,8 @@ const links = [
   .fechar, [open] .abrir { display: none; }
   [open] .fechar { display: inline; }
   details nav { position: absolute; top: 56px; left: 0; right: 0; padding: 12px 20px 24px; background: var(--fundo); border-bottom: 1px solid var(--linha-forte); box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45); display: flex; flex-direction: column; }
-  details nav a { display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--linha-sutil); font-size: 18px; }
+  details nav > :global(a) { display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--linha-sutil); font-size: 18px; }
   details nav span { padding: 20px 0 4px; font-family: var(--mono); font-size: 12px; color: var(--discreto); }
-  details nav .cv { justify-content: center; min-height: 48px; margin-top: 20px; border: 1px solid var(--linha); border-radius: 4px; background: var(--painel); font-size: 16px; font-weight: 500; }
   @media (max-width: 699px) {
     header { height: 56px; padding: 0 20px; }
     .largo { display: none; }

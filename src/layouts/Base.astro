@@ -8,6 +8,8 @@ import '../styles/base.css';
 import '../styles/compartilhado.css';
 import Telemetria from '../components/Telemetria.astro';
 import Relevo from '../components/Relevo.astro';
+import { geral } from '../i18n/geral';
+import { idiomaDe, rotaAlternativa } from '../i18n/idiomas';
 
 interface Props {
   titulo: string;
@@ -19,10 +21,12 @@ interface Props {
 }
 const { titulo, descricao, og, semIndice, capa } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
+const t = geral[idiomaDe(Astro.url)];
+const alternativa = new URL(rotaAlternativa(Astro.url), Astro.site);
 const imagem = new URL(`/og/${og}.png`, Astro.site);
 ---
 <!doctype html>
-<html lang="pt-BR">
+<html lang={t.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -31,11 +35,13 @@ const imagem = new URL(`/og/${og}.png`, Astro.site);
     <meta name="theme-color" content="#111312" />
     {semIndice && <meta name="pagina" content="404" />}
     {semIndice ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    {!semIndice && <link rel="alternate" hreflang={t.htmlLang} href={url} />}
+    {!semIndice && <link rel="alternate" hreflang={t.outroIdioma.lang} href={alternativa} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale" content={t.ogLocale} />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descricao} />
     <meta property="og:url" content={url} />
@@ -46,7 +52,7 @@ const imagem = new URL(`/og/${og}.png`, Astro.site);
   </head>
   <body>
     <div class:list={['site', { capa }]}>
-      {!capa && <a class="pular" href="#conteudo">Pular para o conteúdo</a>}
+      {!capa && <a class="pular" href="#conteudo">{t.pular}</a>}
       <slot name="cabecalho" />
       <div id="conteudo" tabindex={capa ? undefined : '-1'} style="display: contents"><slot /></div>
       <Relevo />

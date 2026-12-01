@@ -1,0 +1,53 @@
+// Textos de /htmas/app/.
+export default {
+  titulo: 'HTMAS, o app · Gabriel Sancho',
+  descricao: 'As telas e as versões do super app HTMAS, para Android e web.',
+  abertura: {
+    rotulo: 'Android e web · marca e dados fictícios',
+    titulo: 'HTMAS, o app',
+    resumo: 'Um super app bancário de demonstração. O produto é a arquitetura; as telas existem para prová-la.',
+  },
+  telas: {
+    rotulo: 'Roborazzi · imagens de teste',
+    titulo: 'As telas',
+    introducao: 'Estas imagens são geradas do código nos testes visuais. O CI as compara a cada mudança.',
+    inicio: { nome: 'Início', texto: 'Saldo, atalhos e movimentações', alt: 'Tela Início do HTMAS: saldo, atalhos e movimentações' },
+    pix: { nome: 'Pix', texto: 'Enviar, receber e últimos Pix', alt: 'Tela Pix do HTMAS: enviar, receber e últimos pix' },
+    extrato: { nome: 'Extrato', texto: 'Filtros e período', alt: 'Tela Extrato do HTMAS: filtros e período' },
+    cartoes: { nome: 'Cartões', texto: 'Fatura e pagamento', alt: 'Tela Cartões do HTMAS: fatura e pagamento' },
+    investir: { nome: 'Investir', texto: 'Carteira e aplicações', alt: 'Tela Investir do HTMAS: carteira e aplicações' },
+    credito: { nome: 'Crédito', texto: 'Contratos e simulação', alt: 'Tela Crédito do HTMAS: contratos e simulação' },
+    senha: { nome: 'Senha', texto: 'Confirma cada operação', alt: 'Tela Senha do HTMAS: confirma cada operação' },
+    web: { nome: 'Web · Wasm', texto: 'Extrato em tela larga, com o detalhe ao lado', alt: 'Extrato na web, com a lista e o detalhe de um Pix lado a lado' },
+  },
+  funcoes: {
+    rotulo: 'feature/',
+    titulo: 'O que o app faz',
+    introducao: 'Estado do código em 29/11, 16h45, antes das tags 0.3.0 e 0.3.1.',
+    itens: [
+      { nome: 'Entrar e senha', texto: 'Login, folha de senha para confirmar operações e troca de senha' },
+      { nome: 'Início', texto: 'Saldo, atalhos e movimentações, com opção de ocultar valores' },
+      { nome: 'Pix', texto: 'Enviar, revisar e receber' },
+      { nome: 'Extrato', texto: 'Filtros por tipo e período, com detalhe ao lado na web' },
+      { nome: 'Cartões', texto: 'Fatura e pagamento, com revisão, senha e comprovante' },
+      { nome: 'Crédito', texto: 'Contratos, simulação e contratação' },
+      { nome: 'Investir', texto: 'Carteira, aplicação e resgate' },
+      { nome: 'Mais', texto: 'Produtos, configurações e novidades da versão' },
+      { nome: 'Seguros', texto: 'Só o esqueleto. Aparece como “em breve” e não entrou no app' },
+      { nome: 'Dados', texto: 'Só Segurança usa a API simulada. As outras features têm dados fixos no próprio app' },
+    ],
+  },
+  versoes: {
+    rotulo: 'versões',
+    titulo: 'Como foi publicado',
+    introducao: 'Cada versão gera a web, a API simulada e um APK para testadores. As duas últimas vêm do relato dos agentes.',
+    colunas: { versao: 'Versão', data: 'Data', novidades: 'O que trouxe' },
+    linhas: [
+      { versao: '0.1.0', data: '27/11', novidades: 'Início, login, Pix e a primeira publicação' },
+      { versao: '0.2.0', data: '28/11', novidades: 'Abas, Extrato e Mais' },
+      { versao: '0.2.2 a 0.2.4', data: '29/11', novidades: 'Correções: login no Android, cache na web e uma queda em Novidades' },
+      { versao: '0.3.0', data: '29/11', novidades: 'Cartões, crédito e investimentos' },
+      { versao: '0.3.1', data: '29/11', novidades: 'Cartão virtual, Meus dados e notificações. Publicada no Android' },
+    ],
+  },
+};

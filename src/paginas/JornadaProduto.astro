@@ -1,0 +1,141 @@
+---
+import { Image } from 'astro:assets';
+import Projeto from '../layouts/Projeto.astro';
+import SubNav from '../components/SubNav.astro';
+import pt from '../conteudo/pt/jornada-produto';
+import en from '../conteudo/en/jornada-produto';
+import { idiomaDe, rota } from '../i18n/idiomas';
+import calendarioV1 from '../assets/telas/jornada-calendario-v1.png';
+import calendario from '../assets/telas/jornada-calendario.png';
+import '../styles/paginas/jornada-produto.css';
+
+const idioma = idiomaDe(Astro.url);
+const t = { pt, en }[idioma];
+---
+
+<Projeto titulo={t.titulo} descricao={t.descricao} og="jornada" projeto="jornada">
+  <main class="principal">
+    <SubNav projeto="jornada" />
+    <section class="abertura-projeto" aria-labelledby="t">
+      <h1 class="produto-titulo" id="t">{t.abertura.titulo}</h1>
+      <p class="produto-resumo">{t.abertura.resumo}</p>
+    </section>
+
+    <section class="secao" aria-labelledby="pes">
+      <div class="cabeca-secao-fixa">
+        <p class="rotulo">{t.pesquisa.rotulo}</p>
+        <h2 class="titulo-secao" id="pes">{t.pesquisa.titulo}</h2>
+        <p class="introducao-secao">{t.pesquisa.introducao}</p>
+      </div>
+      <ol class="pesquisa-etapas">
+        {t.pesquisa.etapas.map((etapa) => (
+          <li class="cartao-etapa">
+            <span class="nota-mono-apoio">{etapa.numero}</span>
+            <span class="cartao-titulo">{etapa.titulo}</span>
+            <span class="texto-item">{etapa.texto}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="secao" aria-labelledby="gap">
+      <div class="cabeca-secao-fixa">
+        <p class="rotulo">{t.lacunas.rotulo}</p>
+        <h2 class="titulo-secao" id="gap">{t.lacunas.titulo}</h2>
+        <p class="introducao-secao">{t.lacunas.introducao}</p>
+      </div>
+      <dl class="grade-pares">
+        {t.lacunas.itens.map((item) => (
+          <div class="par">
+            <dt class="forte">{item.titulo}</dt>
+            <dd class="paragrafo-item">{item.texto}</dd>
+          </div>
+        ))}
+      </dl>
+      <figure class="citacao">
+        <blockquote class="citacao-texto">{t.lacunas.citacao}</blockquote>
+        <figcaption class="texto-cartao">{t.lacunas.autor}</figcaption>
+      </figure>
+    </section>
+
+    <section class="secao" aria-labelledby="ui">
+      <div class="cabeca-secao-fixa">
+        <p class="rotulo">{t.interface.rotulo}</p>
+        <h2 class="titulo-secao" id="ui">{t.interface.titulo}</h2>
+        <p class="introducao-secao">{t.interface.introducao}</p>
+      </div>
+      <div class="interface-colunas">
+        <div class="interface-telas">
+          <figure class="figura-tela">
+            <div class="moldura-celular">
+              <div class="interface-tela-antes">
+                <Image class="tela-imagem" src={calendarioV1} alt={t.interface.antes.alt} widths={[300, 600, 1200]} sizes="300px" />
+              </div>
+            </div>
+            <figcaption class="tela-legenda">
+              <span class="nota-mono">{t.interface.antes.rotulo}</span>
+              <span class="texto-pequeno">{t.interface.antes.texto}</span>
+            </figcaption>
+          </figure>
+          <figure class="figura-tela">
+            <div class="moldura-celular">
+              <div class="interface-tela-depois">
+                <Image class="tela-imagem" src={calendario} alt={t.interface.depois.alt} widths={[300, 600, 1200]} sizes="300px" />
+              </div>
+            </div>
+            <figcaption class="tela-legenda">
+              <span class="nota-mono">{t.interface.depois.rotulo}</span>
+              <span class="texto-pequeno">{t.interface.depois.texto}</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="interface-textos">
+          <div class="coluna-larga">
+            <h3 class="interface-titulo">{t.interface.primeiraVersao.titulo}</h3>
+            <p class="interface-nota">{t.interface.primeiraVersao.nota}</p>
+            <dl class="interface-faltas">
+              {t.interface.primeiraVersao.itens.map((item) => (
+                <div class="par">
+                  <dt class="forte">{item.titulo}</dt>
+                  <dd class="paragrafo-item">{item.texto}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </div>
+      <div class="interface-pouco-claro">
+        <h3 class="interface-titulo">{t.interface.poucoClaro.titulo}</h3>
+        <dl class="grade-pares">
+          {t.interface.poucoClaro.itens.map((item) => (
+            <div class="par">
+              <dt class="forte">{item.titulo}</dt>
+              <dd class="paragrafo-item">{item.texto}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="apr">
+      <div class="cabeca-secao-fixa">
+        <p class="rotulo">{t.aprendizados.rotulo}</p>
+        <h2 class="titulo-secao" id="apr">{t.aprendizados.titulo}</h2>
+        <p class="introducao-secao">{t.aprendizados.introducao}</p>
+      </div>
+      <ol class="aprendizados">
+        {t.aprendizados.itens.map((item) => (
+          <li class="cartao-etapa">
+            <span class="cartao-titulo">{item.titulo}</span>
+            <span class="texto-item">{item.texto}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="proximo" aria-label={t.proximo.rotulo}>
+      <span class="proximo-rotulo">{t.proximo.tecnologias}</span>
+      <a class="botao-proximo" href={rota(idioma, '/htmas/')}>{t.proximo.link} <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+    </section>
+  </main>
+</Projeto>

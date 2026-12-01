@@ -1,0 +1,42 @@
+---
+// Diagrama da arquitetura do HTMAS em coluna, comum ao tablet e ao celular.
+import Quadro from './DiagramaHtmasArqQuadro.astro';
+import pt from '../../conteudo/pt/diagrama-htmas';
+import en from '../../conteudo/en/diagrama-htmas';
+import { idiomaDe } from '../../i18n/idiomas';
+
+interface Props { id: string; centralizado?: boolean }
+const { id, centralizado } = Astro.props;
+const { areaFeatures, caixas, setas } = { pt, en }[idiomaDe(Astro.url)];
+---
+<Quadro
+  id={id}
+  largura={350}
+  altura={940}
+  centralizado={centralizado}
+  areas={[{ x: 0, y: 296, largura: 350, altura: 336 }]}
+  setas={[
+    { x: 79, y: 72, comprimento: 47, sentido: 'baixo', rotulo: setas.entradasUsamApp },
+    { x: 254, y: 72, comprimento: 47, sentido: 'baixo', rotulo: setas.entradasUsamComposition },
+    { x: 168, y: 172, comprimento: 15, sentido: 'esquerda', rotulo: setas.compositionUsaApp },
+    { x: 79, y: 232, comprimento: 139, sentido: 'baixo', rotulo: setas.appUsaContratos },
+    { x: 254, y: 232, comprimento: 139, sentido: 'baixo', rotulo: setas.compositionMontaImpl },
+    { x: 168, y: 434, comprimento: 15, sentido: 'esquerda', rotulo: setas.implUsaContratos },
+    { x: 171, y: 632, comprimento: 28, sentido: 'linha-vertical' },
+    { x: 83, y: 656, comprimento: 175, sentido: 'linha-horizontal' },
+    { x: 79, y: 660, comprimento: 31, sentido: 'baixo', rotulo: setas.implUsaCore },
+    { x: 254, y: 660, comprimento: 31, sentido: 'baixo', rotulo: setas.implUsaDesignSystem },
+  ]}
+  caixas={[
+    { x: 0, y: 0, largura: 350, altura: 72, nome: 'android-app · web-app', texto: caixas.entradas },
+    { x: 0, y: 120, largura: 167, altura: 112, nome: 'app', texto: caixas.app },
+    { x: 183, y: 120, largura: 167, altura: 112, nome: 'composition', texto: caixas.composition },
+    { x: 16, y: 372, largura: 151, altura: 132, nome: ':api', texto: caixas.api },
+    { x: 183, y: 372, largura: 151, altura: 132, nome: ':impl', texto: caixas.impl },
+    { x: 16, y: 520, largura: 318, altura: 96, nome: 'sandbox', texto: caixas.sandbox },
+    { x: 0, y: 692, largura: 167, altura: 132, nome: 'core', texto: caixas.core, base: true },
+    { x: 183, y: 692, largura: 167, altura: 132, nome: 'design-system', texto: caixas.designSystem, base: true },
+    { x: 0, y: 844, largura: 350, altura: 88, nome: 'mock-api', texto: caixas.mockApi, base: true },
+  ]}
+  titulos={[{ x: 98, y: 308, largura: 146, texto: areaFeatures, centro: true }]}
+/>

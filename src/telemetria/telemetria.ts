@@ -62,11 +62,11 @@ function registrarEventos(enviar: (nome: string, dados?: Properties) => void) {
     if (!link) return;
     const local = link.closest('section')?.id || link.closest('header, nav, main')?.tagName.toLowerCase();
     const instantaneo = { pagina, local };
-    if (link.pathname === '/curriculo.pdf') enviar('curriculo_baixado', instantaneo);
+    if (/^\/curriculo(-en)?\.pdf$/.test(link.pathname)) enviar('curriculo_baixado', instantaneo);
     else if (link.protocol === 'mailto:') enviar('contato_clicado', { ...instantaneo, canal: 'email' });
     else if (link.hostname.endsWith('linkedin.com')) enviar('contato_clicado', { ...instantaneo, canal: 'linkedin' });
     else if (link.hostname === 'github.com') enviar('contato_clicado', { ...instantaneo, canal: 'github' });
-    else if (link.origin === location.origin && /^\/(jornada-justa|htmas)\//.test(link.pathname))
+    else if (link.origin === location.origin && /^(\/en)?\/(jornada-justa|htmas)\//.test(link.pathname))
       enviar('projeto_aberto', { ...instantaneo, destino: link.pathname });
   };
   document.addEventListener('click', clique);
@@ -119,7 +119,7 @@ if (chave && permitido) {
   const atualizar = () => {
     const escolha = ler();
     document.querySelectorAll<HTMLElement>('[data-telemetria-estado]').forEach((el) => {
-      el.textContent = escolha === 'aceito' ? 'aceita' : escolha === 'recusado' ? 'recusada' : 'ainda não respondida';
+      el.textContent = el.dataset[escolha ?? 'semResposta'] ?? '';
     });
   };
   document.querySelectorAll<HTMLButtonElement>('[data-telemetria]').forEach((botao) =>

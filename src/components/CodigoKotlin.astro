@@ -1,7 +1,7 @@
 ---
 // Conteúdo de um <pre>: numera e colore as linhas na build. Cobre só o Kotlin usado no site.
 interface Props { linhas: string[]; classeLinha?: string; classeNumero?: string }
-const { linhas, classeLinha = 'comum-span-3', classeNumero = 'comum-span-4' } = Astro.props;
+const { linhas, classeLinha = 'codigo-linha', classeNumero = 'codigo-numero' } = Astro.props;
 const regras: [string, RegExp][] = [
   ['comentario', /^\/\/.*/],
   ['literal', /^(?:"[^"]*"|\d+)/],

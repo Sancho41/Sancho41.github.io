@@ -1,0 +1,295 @@
+---
+// Folha A4 do currículo, sem o layout do site. Os PDFs em public/ saem desta página (npm run pdf).
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/jetbrains-mono/400.css';
+import LinkIdioma from '../components/LinkIdioma.astro';
+import Telemetria from '../components/Telemetria.astro';
+import pt from '../conteudo/pt/curriculo';
+import en from '../conteudo/en/curriculo';
+import { geral } from '../i18n/geral';
+import { idiomaDe, rota } from '../i18n/idiomas';
+
+const idioma = idiomaDe(Astro.url);
+const t = { pt, en }[idioma];
+---
+<!doctype html>
+<html lang={geral[idioma].htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.titulo}</title>
+    <meta name="description" content={t.descricao} />
+    <link rel="canonical" href={new URL(rota(idioma, '/curriculo/'), Astro.site)} />
+    <link rel="alternate" hreflang="pt-BR" href={new URL('/curriculo/', Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL('/en/curriculo/', Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={t.titulo} />
+    <meta property="og:description" content={t.descricao} />
+    <meta property="og:image" content={new URL('/og/home.png', Astro.site)} />
+  </head>
+  <body>
+    <nav class="acoes" aria-label={t.acoes.rotulo}>
+      <a href={rota(idioma, '/about/')}>{t.acoes.voltar}</a>
+      <a href={t.acoes.pdf}>{t.acoes.baixar}</a>
+      <LinkIdioma extenso />
+    </nav>
+<main class="folha pagina">
+
+  <header class="topo">
+    <svg aria-hidden="true" width="40" height="40" viewBox="0 0 16 16" class="simbolo"><path fill="#0b1a15" d="M5 1H11V3H6V5H5V6H7V7H9.6C12.8 7 14.6 8.4 14.6 10.8C14.6 13.6 12 15.4 8.4 15.4C4.4 15.4 1.4 13.4 1 10C2.8 12.2 5.4 13.2 8 13.2C10.6 13.2 12 12.4 12 11C12 9.8 11 9 9 9H5V8H3V3H5Z"/><path fill="#0f8a5a" d="M11 3h2v2h-2Z"/></svg><div class="identificacao">
+      <h1 class="nome">Gabriel Sancho Cavalcanti dos Santos</h1>
+      <p class="cargo">{t.cargo}</p>
+    </div>
+    <ul class="contatos">
+      <li>gabriel.sancho13@gmail.com</li>
+      <li>linkedin.com/in/sancho41</li>
+      <li>github.com/Sancho41</li>
+      <li>gabrielsancho.dev · Brasília, DF</li>
+    </ul>
+  </header>
+
+  <p class="perfil">{t.perfil}</p>
+
+  <div class="colunas">
+
+    <section aria-labelledby="exp" class="experiencia">
+      <h2 id="exp" class="titulo-secao">{t.secoes.experiencia}</h2>
+      {t.empregos.map((emprego) => (
+        <article class="emprego">
+          <div class="emprego-cabecalho">
+            <h3 class="emprego-titulo">{emprego.cargo} <span class="empresa">· {emprego.empresa}</span></h3>
+            <span class="periodo">{emprego.periodo}</span>
+          </div>
+          {emprego.realizacoes.length > 0 && (
+            <ul class="realizacoes">
+              {emprego.realizacoes.map((texto) => <li>{texto}</li>)}
+            </ul>
+          )}
+        </article>
+      ))}
+    </section>
+
+    <aside class="lateral">
+      <section aria-labelledby="hab" class="bloco">
+        <h2 id="hab" class="titulo-secao">{t.secoes.habilidades}</h2>
+        {t.habilidades.map(({ titulo, texto }) => (
+          <div class="item">
+            <span class="item-titulo">{titulo}</span>
+            <span class="item-texto">{texto}</span>
+          </div>
+        ))}
+      </section>
+      <section aria-labelledby="ia" class="bloco">
+        <h2 id="ia" class="titulo-secao">{t.secoes.pesquisa}</h2>
+        {t.pesquisas.map(({ titulo, texto }) => (
+          <div class="item">
+            <span class="item-titulo">{titulo}</span>
+            <span class="item-texto">{texto}</span>
+          </div>
+        ))}
+      </section>
+      <section aria-labelledby="edu" class="bloco">
+        <h2 id="edu" class="titulo-secao">{t.secoes.formacao}</h2>
+        <div class="item">
+          <span class="item-titulo">{t.curso}</span>
+          <span class="item-texto">IESB · 2019–2023</span>
+        </div>
+      </section>
+      <section aria-labelledby="idi" class="bloco">
+        <h2 id="idi" class="titulo-secao">{t.secoes.idiomas}</h2>
+        <span class="idiomas">{t.idiomas}</span>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="rodape">
+    <span>{t.rodape.casos}</span>
+    <span>{t.rodape.data}</span>
+  </footer>
+</main>
+    <Telemetria />
+  </body>
+</html>
+
+<style>
+  body {
+    margin: 0;
+    background: #fff;
+  }
+  a {
+    color: #0b1a15;
+  }
+  a:hover {
+    color: #0a5c3d;
+  }
+  .acoes {
+    max-width: 690px;
+    margin: 0 auto;
+    padding: 16px 20px;
+    display: flex;
+    gap: 24px;
+    font: 15px 'IBM Plex Sans', system-ui, sans-serif;
+  }
+  .folha {
+    margin: 0 auto;
+  }
+  .pagina {
+    width: 794px;
+    height: 1123px;
+    box-sizing: border-box;
+    padding: 52px 52px 44px;
+    background: #ffffff;
+    color: #0b1a15;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.45;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    overflow: hidden;
+  }
+  .topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1.5px solid #0b1a15;
+  }
+  .simbolo {
+    display: block;
+    flex: none;
+  }
+  .identificacao {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .nome {
+    margin: 0;
+    font-weight: 500;
+    font-size: 23px;
+    line-height: 1.1;
+    white-space: nowrap;
+    letter-spacing: -0.03em;
+  }
+  .cargo {
+    margin: 0;
+    font-size: 14.5px;
+    color: #3d5249;
+  }
+  .contatos {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #3d5249;
+  }
+  .perfil {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .colunas {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 204px;
+    gap: 28px;
+    min-height: 0;
+  }
+  .experiencia {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .titulo-secao {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #0a5c3d;
+  }
+  .emprego {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .emprego-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .emprego-titulo {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .empresa {
+    font-weight: 400;
+    color: #3d5249;
+  }
+  .periodo {
+    flex: 0 0 auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: #3d5249;
+  }
+  .realizacoes {
+    margin: 0;
+    padding-left: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .bloco {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .item {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .item-titulo {
+    font-weight: 600;
+    font-size: 12px;
+  }
+  .item-texto {
+    font-size: 12px;
+    color: #3d5249;
+  }
+  .idiomas {
+    font-size: 12px;
+  }
+  .rodape {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid #c3d6cc;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: #3d5249;
+  }
+  @page { size: A4; margin: 0; }
+  @media print { .acoes { display: none; } }
+  @media screen and (max-width: 830px) {
+    .folha { width: auto; height: auto; padding: 8px 20px 40px; overflow: visible; font-size: 13px; }
+    .folha > header { flex-direction: column; align-items: flex-start; }
+    .folha > header ul { text-align: left; }
+    .folha > header h1 { white-space: normal; }
+    .folha > div { grid-template-columns: minmax(0, 1fr); }
+    .folha section * { overflow-wrap: anywhere; }
+  }
+</style>

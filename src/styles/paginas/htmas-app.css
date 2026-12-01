@@ -1,29 +1,29 @@
 /* Estilos exclusivos desta página. */
 
-.grade-21 {
+.htmas-telas {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 24px 16px;
 }
 @media (max-width: 1099px) {
-  .grade-21 {
+  .htmas-telas {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 @media (max-width: 699px) {
-  .grade-21 {
+  .htmas-telas {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px 12px;
   }
 }
 
-.htmas-app-tel-div {
+.htmas-tela-visor {
   border-radius: 18px;
   overflow: hidden;
   background: #fafafa;
 }
 
-.htmas-app-tel-img {
+.htmas-tela-imagem {
   display: block;
   width: 100%;
   aspect-ratio: 360 / 800;
@@ -31,7 +31,7 @@
   object-position: top;
 }
 
-.htmas-app-tel-figure {
+.htmas-tela-web {
   margin: 0;
   grid-column: 1 / -1;
   display: flex;
@@ -39,22 +39,22 @@
   gap: 12px;
 }
 @media (max-width: 699px) {
-  .htmas-app-tel-figure {
+  .htmas-tela-web {
     grid-column: revert;
   }
 }
 
-.htmas-app-tel-div-2 {
+.htmas-tela-web-moldura {
   border-radius: 8px;
   overflow: hidden;
 }
 @media (max-width: 699px) {
-  .htmas-app-tel-div-2 {
+  .htmas-tela-web-moldura {
     border-radius: 4px;
   }
 }
 
-.htmas-app-rel-dt {
+.htmas-versao-numero {
   grid-column: span 2;
   font-size: 15px;
 }

@@ -1,0 +1,128 @@
+---
+import { Image } from 'astro:assets';
+import Projeto from '../layouts/Projeto.astro';
+import SubNav from '../components/SubNav.astro';
+import RodapeHtmas from '../components/RodapeHtmas.astro';
+import pt from '../conteudo/pt/htmas-app';
+import en from '../conteudo/en/htmas-app';
+import { idiomaDe } from '../i18n/idiomas';
+import imagemInicio from '../assets/telas/htmas-inicio.png';
+import imagemPix from '../assets/telas/htmas-pix.png';
+import imagemExtrato from '../assets/telas/htmas-extrato.png';
+import imagemCartoes from '../assets/telas/htmas-cartoes.png';
+import imagemInvestir from '../assets/telas/htmas-investir.png';
+import imagemCredito from '../assets/telas/htmas-credito.png';
+import imagemSenha from '../assets/telas/htmas-senha.png';
+import imagemWeb from '../assets/telas/htmas-web-extrato.png';
+import '../styles/paginas/htmas-app.css';
+
+const t = { pt, en }[idiomaDe(Astro.url)];
+const { abertura, telas, funcoes, versoes } = t;
+const celulares = [
+  { imagem: imagemInicio, ...telas.inicio },
+  { imagem: imagemPix, ...telas.pix },
+  { imagem: imagemExtrato, ...telas.extrato },
+  { imagem: imagemCartoes, ...telas.cartoes },
+  { imagem: imagemInvestir, ...telas.investir },
+  { imagem: imagemCredito, ...telas.credito },
+  { imagem: imagemSenha, ...telas.senha },
+];
+---
+
+<Projeto titulo={t.titulo} descricao={t.descricao} og="htmas" projeto="htmas">
+  <main class="principal">
+    <SubNav projeto="htmas" />
+    <section class="abertura-projeto" aria-labelledby="t">
+      <p class="rotulo">{abertura.rotulo}</p>
+      <h1 class="titulo-projeto" id="t">{abertura.titulo}</h1>
+      <p class="resumo-projeto">{abertura.resumo}</p>
+    </section>
+
+    <section class="secao" aria-labelledby="tel">
+      <div class="cabeca-secao-fixa">
+        <p class="rotulo">{telas.rotulo}</p>
+        <h2 class="titulo-secao" id="tel">{telas.titulo}</h2>
+        <p class="introducao-secao">{telas.introducao}</p>
+      </div>
+      <div class="htmas-telas">
+        {celulares.map(({ imagem, nome, texto, alt }) => (
+          <figure class="figura-tela">
+            <div class="moldura-celular">
+              <div class="htmas-tela-visor">
+                <Image class="htmas-tela-imagem" src={imagem} alt={alt} widths={[300, 600, 1200]} sizes="300px" />
+              </div>
+            </div>
+            <figcaption class="tela-legenda">
+              <span class="nota-mono">{nome}</span>
+              <span class="texto-pequeno">{texto}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <figure class="htmas-tela-web">
+        <div class="htmas-tela-web-moldura">
+          <Image class="imagem-fluida" src={imagemWeb} alt={telas.web.alt} widths={[300, 600, 1200]} sizes="(max-width: 699px) 90vw, 760px" />
+        </div>
+        <figcaption class="tela-legenda">
+          <span class="nota-mono">{telas.web.nome}</span>
+          <span class="texto-pequeno">{telas.web.texto}</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="secao" aria-labelledby="fun">
+      <div class="cabeca-secao-fixa">
+        <p class="rotulo">{funcoes.rotulo}</p>
+        <h2 class="titulo-secao" id="fun">{funcoes.titulo}</h2>
+        <p class="introducao-secao">{funcoes.introducao}</p>
+      </div>
+      <dl class="grade-pares">
+        {funcoes.itens.map(({ nome, texto }) => (
+          <div class="par">
+            <dt class="forte">{nome}</dt>
+            <dd class="paragrafo-item">{texto}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="secao" aria-labelledby="rel">
+      <div class="cabeca-secao-fixa">
+        <p class="rotulo">{versoes.rotulo}</p>
+        <h2 class="titulo-secao" id="rel">{versoes.titulo}</h2>
+        <p class="introducao-secao">{versoes.introducao}</p>
+      </div>
+      <div class="tabela-rolavel">
+        <table class="tabela">
+          <thead>
+            <tr class="tabela-cabecalho">
+              <th class="tabela-titulo" scope="col">{versoes.colunas.versao}</th>
+              <th class="tabela-titulo" scope="col">{versoes.colunas.data}</th>
+              <th class="tabela-titulo" scope="col">{versoes.colunas.novidades}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {versoes.linhas.map(({ versao, data, novidades }) => (
+              <tr class="tabela-linha">
+                <td class="tabela-celula-apoio">{versao}</td>
+                <td class="tabela-celula-numero">{data}</td>
+                <td class="tabela-celula-numero">{novidades}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="tabela-celular">
+        {versoes.linhas.map(({ versao, data, novidades }) => (
+          <dl class="tabela-celular-item">
+            <dt class="htmas-versao-numero"><span class="tabela-celular-rotulo">{versoes.colunas.versao}</span>{versao}</dt>
+            <dd class="definicao"><span class="tabela-celular-rotulo">{versoes.colunas.data}</span>{data}</dd>
+            <dd class="definicao"><span class="tabela-celular-rotulo">{versoes.colunas.novidades}</span>{novidades}</dd>
+          </dl>
+        ))}
+      </div>
+    </section>
+
+    <RodapeHtmas />
+  </main>
+</Projeto>

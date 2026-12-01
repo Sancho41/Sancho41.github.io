@@ -1,3 +1,18 @@
-/* Estilos exclusivos desta página. */
-.inicio { position: relative; z-index: 1; flex: 1 0 auto; display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
-.inicio h1 { flex: 1 1 auto; display: flex; justify-content: center; margin: 0; }
+/* Estilos exclusivos da página inicial. */
+
+.inicio {
+  position: relative;
+  z-index: 1;
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+}
+
+.inicio h1 {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  margin: 0;
+}

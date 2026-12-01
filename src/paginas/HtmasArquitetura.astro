@@ -1,0 +1,73 @@
+---
+import Projeto from '../layouts/Projeto.astro';
+import SubNav from '../components/SubNav.astro';
+import RodapeHtmas from '../components/RodapeHtmas.astro';
+import DiagramaHtmasArq from '../components/diagramas/DiagramaHtmasArq.astro';
+import DiagramaHtmasArqTablet from '../components/diagramas/DiagramaHtmasArqTablet.astro';
+import DiagramaHtmasArqCelular from '../components/diagramas/DiagramaHtmasArqCelular.astro';
+import pt from '../conteudo/pt/htmas-arquitetura';
+import en from '../conteudo/en/htmas-arquitetura';
+import { idiomaDe } from '../i18n/idiomas';
+
+const t = { pt, en }[idiomaDe(Astro.url)];
+const { abertura, modulos, provas, regras } = t;
+---
+
+<Projeto titulo={t.titulo} descricao={t.descricao} og="htmas" projeto="htmas">
+  <main class="principal">
+    <SubNav projeto="htmas" />
+    <section class="abertura-projeto" aria-labelledby="t">
+      <p class="rotulo">{abertura.rotulo}</p>
+      <h1 class="titulo-projeto" id="t">{abertura.titulo}</h1>
+      <p class="resumo-projeto">{abertura.resumo}</p>
+    </section>
+
+    <section class="secao" aria-labelledby="mod">
+      <div class="cabeca-secao-fixa">
+        <p class="rotulo">{modulos.rotulo}</p>
+        <h2 class="titulo-secao" id="mod">{modulos.titulo}</h2>
+        <p class="introducao-secao">{modulos.introducao}</p>
+      </div>
+      <DiagramaHtmasArq />
+      <DiagramaHtmasArqTablet />
+      <DiagramaHtmasArqCelular />
+    </section>
+
+    <section class="secao" aria-labelledby="prv">
+      <div class="cabeca-secao-fixa">
+        <p class="rotulo">{provas.rotulo}</p>
+        <h2 class="titulo-secao" id="prv">{provas.titulo}</h2>
+        <p class="introducao-secao">{provas.introducao}</p>
+      </div>
+      <ul class="lista-painel">
+        {provas.itens.map(({ provada, estado, titulo, texto }) => (
+          <li class="lista-painel-item">
+            <span class="lista-painel-estado" style={`color: var(${provada ? '--texto' : '--apoio'})`}>{estado}</span>
+            <span class="lista-painel-texto">
+              <span class="forte">{titulo}</span>
+              <span class="texto-item">{texto}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="secao" aria-labelledby="reg">
+      <div class="cabeca-secao-fixa">
+        <p class="rotulo">{regras.rotulo}</p>
+        <h2 class="titulo-secao" id="reg">{regras.titulo}</h2>
+        <p class="introducao-secao">{regras.introducao}</p>
+      </div>
+      <dl class="grade-pares">
+        {regras.itens.map(({ titulo, texto }) => (
+          <div class="par">
+            <dt class="forte">{titulo}</dt>
+            <dd class="paragrafo-item">{texto}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <RodapeHtmas />
+  </main>
+</Projeto>

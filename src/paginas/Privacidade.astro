@@ -1,0 +1,60 @@
+---
+// Precisa acompanhar o que src/telemetria/telemetria.ts coleta.
+import Site from '../layouts/Site.astro';
+import pt from '../conteudo/pt/privacidade';
+import en from '../conteudo/en/privacidade';
+import { geral } from '../i18n/geral';
+import { idiomaDe } from '../i18n/idiomas';
+
+const idioma = idiomaDe(Astro.url);
+const t = { pt, en }[idioma];
+const { recusar, aceitar, estados } = geral[idioma].aviso;
+const email = 'gabriel.sancho13@gmail.com';
+---
+
+<Site titulo={t.titulo} descricao={t.descricao} og="home">
+  <main>
+    <h1>{t.cabecalho}</h1>
+    <p>{t.atualizacao}</p>
+    {t.introducao.map((texto) => <p>{texto}</p>)}
+
+    {t.secoes.map(({ titulo, paragrafos, itens }) => (
+      <section>
+        <h2>{titulo}</h2>
+        {paragrafos.map((texto) => <p>{texto}</p>)}
+        {itens.length > 0 && <ul>{itens.map((texto) => <li>{texto}</li>)}</ul>}
+      </section>
+    ))}
+
+    <section>
+      <h2>{t.escolha.titulo}</h2>
+      <p>{t.escolha.texto}</p>
+      <div data-telemetria-controles hidden>
+        <p>{t.escolha.atual} <strong data-telemetria-estado data-aceito={estados.aceito} data-recusado={estados.recusado} data-sem-resposta={estados.semResposta}></strong>.</p>
+        <div class="botoes">
+          <button type="button" data-telemetria="recusado">{recusar}</button>
+          <button type="button" data-telemetria="aceito">{aceitar}</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>{t.direitos.titulo}</h2>
+      <p>{t.direitos.texto} <a href={`mailto:${email}`}>{email}</a>.</p>
+      <p>{t.direitos.anpd}</p>
+    </section>
+  </main>
+</Site>
+
+<style>
+  main { box-sizing: border-box; width: 100%; max-width: 744px; margin: 0 auto; padding: 64px 32px 96px; }
+  h1 { margin: 0 0 24px; font-weight: 500; font-size: 40px; line-height: 1.1; letter-spacing: -0.03em; }
+  h2 { margin: 40px 0 8px; font-weight: 500; font-size: 20px; }
+  p { margin: 0 0 16px; color: var(--apoio); }
+  strong { font-weight: 500; color: var(--texto); }
+  ul { margin: 0 0 16px; padding-left: 20px; color: var(--apoio); }
+  .botoes { display: flex; gap: 12px; margin-bottom: 24px; }
+  button { min-width: 120px; height: 44px; border: 1px solid var(--barra); border-radius: 4px; background: none; color: var(--texto); font: inherit; font-weight: 500; cursor: pointer; }
+  button:hover { border-color: var(--texto); }
+  @media (max-width: 699px) { main { padding: 40px 20px 64px; } h1 { font-size: 32px; } }
+</style>

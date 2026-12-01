@@ -15,7 +15,7 @@ A pasta não vai ao ar: a publicação envia apenas `dist/`, gerada pelo Astro.
 
 Paleta "Noite verde e menta". As pranchetas de `project/` seguem a identidade, com base neutra: fundo `#111312`, painéis `#1a1d1c` e menta só em pontos (pixel, aba ativa, commit atual e barras). As imagens de compartilhamento mantêm a noite.
 
-A logo se chama **Apuro** (aperto e, ao mesmo tempo, capricho). Antes ela era tratada por "S-resolução".
+A logo se chama **Apuro** (aperto e, ao mesmo tempo, capricho).
 
 - `logo/apuro/`: o símbolo, o símbolo reduzido (até 47 px), o favicon e os ícones.
 - `identidade/`: assinaturas, relevo, animação, tokens, imagens para redes e cartão. Abra

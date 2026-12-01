@@ -1,0 +1,159 @@
+---
+import Projeto from '../layouts/Projeto.astro';
+import SubNav from '../components/SubNav.astro';
+import RodapeHtmas from '../components/RodapeHtmas.astro';
+import pt from '../conteudo/pt/htmas';
+import en from '../conteudo/en/htmas';
+import { idiomaDe } from '../i18n/idiomas';
+import '../styles/paginas/htmas.css';
+
+const t = { pt, en }[idiomaDe(Astro.url)];
+const { abertura, licoes, fases, fluxo, contexto, conclusoes } = t;
+
+// A primeira barra é o período antes da medição: serve de escala e fica em cinza.
+const maior = contexto.barras[0].milhares;
+const barras = contexto.barras.map(({ periodo, milhares }, i) => ({
+  periodo,
+  valor: contexto.valor(milhares),
+  estilo: `width: ${((milhares / maior) * 100).toFixed(1)}%; background: var(${i === 0 ? '--barra' : '--menta'})`,
+}));
+---
+
+<Projeto titulo={t.titulo} descricao={t.descricao} og="htmas" projeto="htmas">
+  <main class="principal">
+    <SubNav projeto="htmas" />
+    <section class="abertura-projeto" aria-labelledby="t">
+      <p class="rotulo">{abertura.rotulo}</p>
+      <h1 class="titulo-projeto" id="t">{abertura.nome} <span class="titulo-complemento">{abertura.complemento}</span></h1>
+      <p class="resumo-projeto">{abertura.resumo}</p>
+      <dl class="htmas-numeros">
+        {abertura.numeros.map(({ rotulo, valor }) => (
+          <div class="numero">
+            <dt class="numero-rotulo">{rotulo}</dt>
+            <dd class="numero-valor">{valor}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="secao" aria-labelledby="lic">
+      <div class="cabeca-secao-fixa">
+        <p class="rotulo">{licoes.rotulo}</p>
+        <h2 class="titulo-secao" id="lic">{licoes.titulo}</h2>
+        <p class="introducao-secao">{licoes.introducao}</p>
+      </div>
+      <ul class="lista-painel">
+        {licoes.itens.map(({ seguida, estado, titulo, texto }) => (
+          <li class="lista-painel-item">
+            <span class="lista-painel-estado" style={`color: var(${seguida ? '--texto' : '--apoio'})`}>{estado}</span>
+            <span class="lista-painel-texto">
+              <span class="forte">{titulo}</span>
+              <span class="texto-item">{texto}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="secao" aria-labelledby="fas">
+      <div class="cabeca-secao-fixa">
+        <p class="rotulo">{fases.rotulo}</p>
+        <h2 class="titulo-secao" id="fas">{fases.titulo}</h2>
+        <p class="introducao-secao">{fases.introducao}</p>
+      </div>
+      <div class="tabela-rolavel">
+        <table class="tabela">
+          <thead>
+            <tr class="tabela-cabecalho">
+              <th class="tabela-titulo" scope="col"></th>
+              <th class="tabela-titulo" scope="col">{fases.colunas.local}</th>
+              <th class="tabela-titulo" scope="col">{fases.colunas.servidor}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {fases.linhas.map(({ criterio, local, servidor }) => (
+              <tr class="tabela-linha">
+                <td class="tabela-celula-apoio">{criterio}</td>
+                <td class="tabela-celula-numero">{local}</td>
+                <td class="tabela-celula-numero">{servidor}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="tabela-celular">
+        {fases.linhas.map(({ criterio, local, servidor }) => (
+          <dl class="tabela-celular-item">
+            <dt class="htmas-fases-criterio">{criterio}</dt>
+            <dd class="definicao"><span class="tabela-celular-rotulo">{fases.colunas.local}</span>{local}</dd>
+            <dd class="definicao"><span class="tabela-celular-rotulo">{fases.colunas.servidor}</span>{servidor}</dd>
+          </dl>
+        ))}
+      </div>
+      <p class="nota-rodape">{fases.nota}</p>
+    </section>
+
+    <section class="secao" aria-labelledby="flu">
+      <div class="cabeca-secao-fixa">
+        <p class="rotulo">{fluxo.rotulo}</p>
+        <h2 class="titulo-secao" id="flu">{fluxo.titulo}</h2>
+        <p class="introducao-secao">{fluxo.introducao}</p>
+      </div>
+      <ol class="htmas-cartoes">
+        {fluxo.etapas.map(({ data, titulo, texto }) => (
+          <li class="cartao-etapa">
+            <span class="nota-mono-apoio">{data}</span>
+            <span class="cartao-titulo">{titulo}</span>
+            <span class="texto-item">{texto}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="secao" aria-labelledby="ctx">
+      <div class="cabeca-secao-fixa">
+        <p class="rotulo">{contexto.rotulo}</p>
+        <h2 class="titulo-secao" id="ctx">{contexto.titulo}</h2>
+        <p class="introducao-secao">{contexto.introducao}</p>
+      </div>
+      <figure class="contexto-grafico" aria-label={contexto.grafico}>
+        {barras.map(({ periodo, valor, estilo }) => (
+          <div class="contexto-linha">
+            <span class="barra-legenda">
+              <span class="contexto-periodo">{periodo}</span>
+              <span class="contexto-medida">
+                <span class="contexto-barra" style={estilo}></span>
+                <span class="contexto-valor">{valor}</span>
+              </span>
+            </span>
+            <span class="contexto-barra-celular" style={estilo}></span>
+          </div>
+        ))}
+        <figcaption class="contexto-legenda">{contexto.legenda}</figcaption>
+      </figure>
+      <figure class="citacao">
+        <blockquote class="citacao-texto">{contexto.citacao}</blockquote>
+        <figcaption class="texto-cartao">{contexto.autoria}</figcaption>
+      </figure>
+    </section>
+
+    <section class="secao" aria-labelledby="con">
+      <div class="cabeca-secao-fixa">
+        <p class="rotulo">{conclusoes.rotulo}</p>
+        <h2 class="titulo-secao" id="con">{conclusoes.titulo}</h2>
+        <p class="introducao-secao">{conclusoes.introducao}</p>
+      </div>
+      <ol class="htmas-cartoes">
+        {conclusoes.itens.map(({ numero, titulo, texto }) => (
+          <li class="cartao-etapa">
+            <span class="nota-mono-apoio">{numero}</span>
+            <span class="cartao-titulo">{titulo}</span>
+            <span class="texto-item">{texto}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <RodapeHtmas />
+  </main>
+</Projeto>

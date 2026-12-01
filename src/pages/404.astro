@@ -1,38 +1,31 @@
 ---
+// O GitHub Pages serve uma só 404: em português, com uma frase em inglês.
 import CodigoKotlin from '../components/CodigoKotlin.astro';
-const linhas = [
-  'when (rota) {',
-  '  "/" -> Inicio()',
-  '  "/about" -> About()',
-  '  "/jornada-justa" -> JornadaJusta()',
-  '  "/htmas" -> Htmas()',
-  '  "/curriculo" -> Curriculo()',
-  '  // você está aqui',
-  '  else -> NaoEncontrada()',
-  '}',
-];
+import en from '../conteudo/en/nao-encontrada';
+import t from '../conteudo/pt/nao-encontrada';
 import Site from '../layouts/Site.astro';
 import '../styles/paginas/nao-encontrada.css';
 ---
 
-<Site titulo="Página não encontrada · Gabriel Sancho" descricao="Página não encontrada." og="home" semIndice>
-  <main class="principal-2">
-    <div class="nao-encontrada-pagina-div">
-      <p class="comum-p">404</p>
-      <h1 class="nao-encontrada-pagina-h1">Página não encontrada</h1>
-      <p class="nao-encontrada-pagina-p">O endereço pode ter mudado ou nunca existiu. Estas são as rotas que o site conhece.</p>
-      <div class="nao-encontrada-pagina-div-2">
-        <a class="nao-encontrada-pagina-a" href="/about/">Voltar ao início</a>
-        <a class="nao-encontrada-pagina-a-2" href="/jornada-justa/">Projetos de pesquisa</a>
+<Site titulo={t.titulo} descricao={t.descricao} og="home" semIndice>
+  <main class="erro">
+    <div class="erro-texto">
+      <p class="sobretitulo">{t.codigo}</p>
+      <h1 class="erro-titulo">{t.cabecalho}</h1>
+      <p class="erro-resumo">{t.texto}</p>
+      <p class="erro-ingles" lang="en">{en.texto} <a href="/en/about/" hreflang="en">{en.link}</a>.</p>
+      <div class="erro-acoes">
+        <a class="erro-botao" href="/about/">{t.voltar}</a>
+        <a class="erro-botao-secundario" href="/jornada-justa/">{t.projetos}</a>
       </div>
     </div>
 
-    <div class="nao-encontrada-pagina-div-3">
-      <figure class="editor-2" aria-label="Editor com o arquivo Rotas.kt, que lista as páginas do site">
-        <div class="editor-barra-3">
-          <span class="nao-encontrada-pagina-span">Rotas.kt</span>
+    <div class="erro-codigo">
+      <figure class="erro-editor" aria-label={t.editor.rotulo}>
+        <div class="erro-editor-barra">
+          <span class="erro-editor-aba">{t.editor.arquivo}</span>
         </div>
-        <pre class="nao-encontrada-pagina-pre" tabindex="0"><CodigoKotlin linhas={linhas} classeLinha="nao-encontrada-pagina-span-2" classeNumero="nao-encontrada-pagina-span-3" /></pre>
+        <pre class="erro-editor-codigo" tabindex="0"><CodigoKotlin linhas={t.editor.codigo} classeLinha="erro-linha" classeNumero="erro-numero" /></pre>
       </figure>
     </div>
   </main>

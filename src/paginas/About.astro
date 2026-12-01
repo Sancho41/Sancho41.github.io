@@ -1,0 +1,286 @@
+---
+// Página about. Entregas, hábitos e pesquisas aparecem em duas versões; o CSS mostra uma por largura.
+import CodigoKotlin from '../components/CodigoKotlin.astro';
+import en from '../conteudo/en/about';
+import pt from '../conteudo/pt/about';
+import { idiomaDe, rota } from '../i18n/idiomas';
+import Site from '../layouts/Site.astro';
+import '../styles/paginas/about.css';
+
+const idioma = idiomaDe(Astro.url);
+const t = { pt, en }[idioma];
+const { apresentacao, editor, perfil, trajetoria, atuacao, entregas, flutter, ia, historico, contato } = t;
+
+const pesquisas = [
+  { ...ia.jornada, href: rota(idioma, '/jornada-justa/') },
+  { ...ia.htmas, href: rota(idioma, '/htmas/') },
+];
+const habitos = ia.habitos.map((habito, i) => ({ ...habito, numero: String(i + 1).padStart(2, '0') }));
+const email = 'gabriel.sancho13@gmail.com';
+---
+
+<Site titulo={t.titulo} descricao={t.descricao} og="home">
+  <main id="topo" class="principal">
+    <section class="apresentacao" aria-labelledby="h">
+      <div class="abertura-linha">
+        <div class="abertura-titulo">
+          <p class="sobretitulo">{apresentacao.saudacao}</p>
+          <h1 class="apresentacao-titulo" id="h">{apresentacao.titulo}</h1>
+        </div>
+        <div class="apresentacao-lateral">
+          <p class="apresentacao-texto">{apresentacao.texto}</p>
+          <div class="apresentacao-acoes">
+            <a class="apresentacao-botao" href="#entregas">{apresentacao.verEntregas}</a>
+          </div>
+        </div>
+      </div>
+      <figure class="editor" aria-label={editor.rotulo}>
+        <div class="editor-barra">
+          <span class="editor-aba">{editor.arquivo}</span>
+          <span class="editor-aba-inativa">{editor.outroArquivo}</span>
+          <span class="editor-modo">{editor.modo}</span>
+        </div>
+        <div class="editor-corpo">
+          <pre class="editor-codigo" tabindex="0" aria-label={editor.rotuloCodigo}><CodigoKotlin linhas={editor.codigo} /></pre>
+          <div class="preview">
+            <span class="nota-mono">{perfil.legenda}</span>
+            <div class="preview-celular" role="img" aria-label={perfil.rotulo}>
+              <div class="preview-tela">
+                <div class="perfil-cabecalho">
+                  <span class="perfil-avatar">
+                    <svg class="perfil-simbolo" aria-hidden="true" width="26" height="26" viewBox="0 0 16 16">
+                      <path fill="var(--texto)" d="M5 1H11V3H6V5H5V6H7V7H9.6C12.8 7 14.6 8.4 14.6 10.8C14.6 13.6 12 15.4 8.4 15.4C4.4 15.4 1.4 13.4 1 10C2.8 12.2 5.4 13.2 8 13.2C10.6 13.2 12 12.4 12 11C12 9.8 11 9 9 9H5V8H3V3H5Z"></path>
+                      <path fill="var(--menta)" d="M11 3h2v2h-2Z"></path>
+                    </svg>
+                  </span>
+                  <span class="perfil-identidade">
+                    <span class="perfil-nome">{perfil.nome}</span>
+                    <span class="perfil-cargo">{perfil.cargo}</span>
+                  </span>
+                </div>
+                <div class="perfil-hoje">
+                  <span class="perfil-hoje-rotulo">{perfil.hoje.rotulo}</span>
+                  <span class="perfil-hoje-texto">{perfil.hoje.texto}</span>
+                </div>
+                <div class="perfil-foco">
+                  <span class="perfil-foco-rotulo">{perfil.foco.rotulo}</span>
+                  <div class="perfil-etiquetas">
+                    {perfil.foco.etiquetas.map((etiqueta) => <span class="perfil-etiqueta">{etiqueta}</span>)}
+                  </div>
+                </div>
+                <div class="perfil-dados">
+                  <div class="perfil-dado">
+                    <span class="apoio">{perfil.setor.rotulo}</span>
+                    <span class="forte">{perfil.setor.texto}</span>
+                  </div>
+                  <div class="perfil-dado-seguinte">
+                    <span class="apoio">{perfil.pesquisa.rotulo}</span>
+                    <span class="forte">{perfil.pesquisa.texto}</span>
+                  </div>
+                </div>
+                <span class="perfil-botao">{perfil.contato}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <section class="trajetoria" id="historia" aria-labelledby="hs">
+      <div class="trajetoria-cabecalho">
+        <p class="rotulo">{trajetoria.comando}</p>
+        <h2 class="secao-titulo" id="hs">{trajetoria.titulo}</h2>
+        <p class="secao-introducao">{trajetoria.introducao}</p>
+      </div>
+      <ol class="trajetoria-lista">
+        {trajetoria.commits.map((commit) => (
+          <li class="trajetoria-item">
+            <span class="trajetoria-hash-coluna trajetoria-hash">{commit.hash}</span>
+            <span class="trajetoria-linha-celular">
+              <span class="trajetoria-hash">{commit.hash}</span>
+              <span class="trajetoria-periodo">{commit.periodo}</span>
+            </span>
+            <div class="trajetoria-conteudo">
+              <span class="nota-mono">{commit.periodo}</span>
+              <span class="trajetoria-titulo">{commit.titulo}</span>
+              <span class="texto-cartao">{commit.texto}</span>
+            </div>
+            <span class="trajetoria-titulo-celular">{commit.titulo}</span>
+            <span class="trajetoria-texto-celular">{commit.texto}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="secao-coluna" aria-labelledby="cw">
+      <div class="atuacao-cabecalho">
+        <p class="rotulo">{atuacao.comando}</p>
+        <h2 class="secao-titulo" id="cw">{atuacao.titulo}</h2>
+      </div>
+      <div class="atuacao-cartoes">
+        {atuacao.cartoes.map((cartao) => (
+          <div class="atuacao-cartao">
+            <span class="nota-mono-apoio">{cartao.etiqueta}</span>
+            <span class="atuacao-titulo">{cartao.titulo}</span>
+            <span class="texto-cartao">{cartao.texto}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="secao-coluna" id="entregas" aria-labelledby="et">
+      <div class="entregas-cabecalho">
+        <p class="rotulo">{entregas.comando}</p>
+        <h2 class="secao-titulo" id="et">{entregas.titulo}</h2>
+        <p class="secao-introducao">{entregas.introducao}</p>
+      </div>
+      <div class="lista-larga">
+        {entregas.itens.map((entrega) => (
+          <article class="entrega">
+            <div class="entrega-cabecalho">
+              <h3 class="entrega-titulo">{entrega.titulo}</h3>
+              <span class="nota-mono">{entrega.etiqueta}</span>
+            </div>
+            <div class="entrega-colunas">
+              <div class="entrega-coluna">
+                <span class="nota-mono">{entregas.contexto}</span>
+                <span class="texto-cartao">{entrega.contexto}</span>
+              </div>
+              <div class="entrega-coluna-seguinte">
+                <span class="nota-mono">{entregas.solucao}</span>
+                <span class="texto-medio">{entrega.solucao}</span>
+              </div>
+              <div class="entrega-coluna-seguinte">
+                <span class="nota-mono-apoio">{entregas.impacto}</span>
+                <span class="texto-medio">{entrega.impacto}</span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      {entregas.itens.map((entrega) => (
+        <article class="entrega-celular">
+          <div class="entrega-celular-cabecalho">
+            <span class="nota-mono">{entrega.etiqueta}</span>
+            <h3 class="entrega-celular-titulo">{entrega.titulo}</h3>
+          </div>
+          <dl class="entrega-celular-lista">
+            <div class="entrega-celular-item">
+              <dt class="nota-mono">{entregas.contexto}</dt>
+              <dd class="entrega-celular-contexto">{entrega.contexto}</dd>
+            </div>
+            <div class="entrega-celular-item-seguinte">
+              <dt class="nota-mono">{entregas.solucao}</dt>
+              <dd class="definicao">{entrega.solucao}</dd>
+            </div>
+            <div class="entrega-celular-item-seguinte">
+              <dt class="nota-mono-apoio">{entregas.impacto}</dt>
+              <dd class="definicao">{entrega.impacto}</dd>
+            </div>
+          </dl>
+        </article>
+      ))}
+      <article class="flutter">
+        <div class="flutter-resumo">
+          <span class="nota-mono-apoio">{flutter.etiqueta}</span>
+          <h3 class="flutter-titulo">{flutter.titulo}</h3>
+          <p class="flutter-texto">{flutter.texto}</p>
+        </div>
+        <div class="flutter-comparacao">
+          <span class="nota-mono">{flutter.comparacao}</span>
+          <ul class="flutter-lista">
+            {flutter.itens.map(({ igual, texto }) => (
+              <li class="flutter-item">
+                <span class:list={['flutter-marca', igual ? 'flutter-marca-igual' : 'flutter-marca-diferente']}>{igual ? '=' : '≠'}</span>
+                <span>{texto}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="ia" id="ia" aria-labelledby="ia-h">
+      <div class="coluna-larga">
+        <p class="rotulo">{ia.rotulo}</p>
+        <h2 class="secao-titulo" id="ia-h">{ia.titulo}</h2>
+        <p class="secao-introducao">{ia.introducao}</p>
+        <ul class="ia-aprendizados">
+          {ia.aprendizados.map((aprendizado) => (
+            <li class="ia-aprendizado">{aprendizado}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="ia-coluna">
+        <div class="habitos">
+          <div class="habitos-arquivo">{ia.arquivo}</div>
+          <ol class="habitos-lista">
+            {habitos.map((habito) => (
+              <li class="habito">
+                <span class="habito-numero">{habito.numero}</span>
+                <span class="habito-titulo">{habito.titulo}</span>
+                <span class="habito-texto">{habito.texto}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div class="pesquisas">
+          <span class="nota-mono">{ia.pesquisas}</span>
+          {pesquisas.map((pesquisa) => (
+            <a class="pesquisa" href={pesquisa.href}>
+              <span class="pilha">
+                <span class="forte">{pesquisa.titulo}</span>
+                <span class="texto-pequeno-apoio">{pesquisa.texto}</span>
+              </span>
+              <span class="pesquisa-acao">{ia.relatorio}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+      <div class="habitos-celular">
+        <div class="habitos-celular-arquivo">{ia.arquivo}</div>
+        <ol class="habitos-celular-lista">
+          {habitos.map((habito) => (
+            <li class="habito-celular">
+              <span><span class="habito-numero">{habito.numero}</span> <span class="habito-titulo">{habito.titulo}</span></span>
+              <span class="habito-celular-texto">{habito.texto}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <span class="pesquisas-celular-rotulo">{ia.pesquisas}</span>
+      {pesquisas.map((pesquisa) => (
+        <a class="pesquisa-celular" href={pesquisa.href}>
+          <span class="linha-espacada">
+            <span class="forte">{pesquisa.titulo}</span>
+            <span class="texto-pequeno-apoio">{ia.relatorio}</span>
+          </span>
+          <span class="texto-pequeno-apoio">{pesquisa.texto}</span>
+        </a>
+      ))}
+    </section>
+
+    <section class="historico" aria-labelledby="hc">
+      <h2 class="historico-titulo" id="hc">{historico.titulo}</h2>
+      <ol class="historico-lista">
+        {historico.cargos.map(({ periodo, cargo, empresa }) => (
+          <li class="historico-item">
+            <span class="historico-periodo">{periodo}</span>
+            <span class="historico-cargo">{cargo} <span class="apoio">· {empresa}</span></span>
+          </li>
+        ))}
+      </ol>
+      <p class="rotulo">{historico.formacao}</p>
+    </section>
+
+    <section class="contato-secao" id="contato" aria-labelledby="ct">
+      <h2 class="contato-titulo" id="ct">{contato.titulo}</h2>
+      <a class="contato-email" href={`mailto:${email}`}>{email}</a>
+      <div class="contato-links">
+        <a class="contato-link" href="https://www.linkedin.com/in/sancho41">LinkedIn</a>
+        <a class="contato-link" href="https://github.com/Sancho41">GitHub</a>
+      </div>
+      <p class="contato-rodape">{contato.rodape} · <a href={rota(idioma, '/privacidade/')}>{contato.privacidade}</a></p>
+    </section>
+  </main>
+</Site>

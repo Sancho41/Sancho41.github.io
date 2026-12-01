@@ -2,9 +2,9 @@
 import type { APIRoute } from 'astro';
 
 const destinos: Record<string, string> = {
-  curriculum: '/curriculo/',
+  curriculum: '/en/curriculo/',
   curriculum_pt: '/curriculo/',
-  curriculum_raw: '/curriculo/',
+  curriculum_raw: '/en/curriculo/',
   curriculum_raw_pt: '/curriculo/',
   portfolio: '/about/#ia',
 };

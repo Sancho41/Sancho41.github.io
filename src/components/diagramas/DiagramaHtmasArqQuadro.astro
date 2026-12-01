@@ -1,0 +1,98 @@
+---
+// Desenha o diagrama do HTMAS a partir das posições, em px, que cada variante informa.
+interface Retangulo { x: number; y: number; largura: number; altura: number }
+interface Props {
+  largura: number;
+  altura: number;
+  /** Distingue os ids das pontas entre as variantes, que convivem na mesma página. */
+  id: string;
+  centralizado?: boolean;
+  /** Texto das caixas um pouco maior, para a versão desktop. */
+  amplo?: boolean;
+  areas: (Retangulo & { suave?: boolean })[];
+  /** As linhas não têm ponta; `rotulo` é o texto para leitores de tela. */
+  setas: {
+    x: number;
+    y: number;
+    comprimento: number;
+    sentido: 'baixo' | 'direita' | 'esquerda' | 'linha-vertical' | 'linha-horizontal';
+    rotulo?: string;
+    tracejada?: boolean;
+  }[];
+  caixas: (Retangulo & { nome: string; texto: string; base?: boolean })[];
+  titulos: { x: number; y: number; largura: number; texto: string; discreto?: boolean; centro?: boolean }[];
+}
+const { largura, altura, id, centralizado, amplo, areas, setas, caixas, titulos } = Astro.props;
+
+const posicao = (r: Retangulo) => `left: ${r.x}px; top: ${r.y}px; width: ${r.largura}px; height: ${r.altura}px`;
+
+// Cada seta é um SVG de 8 px de espessura; o traço para 4 px antes do fim, onde entra a ponta.
+const desenho = setas.map(({ x, y, comprimento: c, sentido, rotulo, tracejada }, i) => {
+  const vertical = sentido === 'baixo' || sentido === 'linha-vertical';
+  const tracos = {
+    baixo: `M 4 0 L 4 ${c - 4}`,
+    direita: `M 0 4 L ${c - 4} 4`,
+    esquerda: `M ${c} 4 L 4 4`,
+    'linha-vertical': `M 4 0 L 4 ${c}`,
+    'linha-horizontal': `M 0 4 L ${c} 4`,
+  };
+  const area = { x, y, largura: vertical ? 8 : c, altura: vertical ? c : 8 };
+  const ponta = sentido.startsWith('linha') ? undefined : `ponta-htmas-${id}-${i}`;
+  return { area, traco: tracos[sentido], ponta, rotulo, tracejada };
+});
+---
+<div class:list={['quadro', { centralizado, amplo }]} style={`width: ${largura}px; height: ${altura}px`}>
+  {areas.map((area) => <div class:list={['area', { suave: area.suave }]} style={posicao(area)}></div>)}
+  {desenho.map(({ area, traco, ponta, rotulo, tracejada }) => (
+    <svg
+      class:list={['seta', { tracejada }]}
+      role={rotulo ? 'img' : undefined}
+      aria-label={rotulo}
+      aria-hidden={rotulo ? undefined : 'true'}
+      width={area.largura}
+      height={area.altura}
+      viewBox={`0 0 ${area.largura} ${area.altura}`}
+      style={posicao(area)}
+    >
+      {ponta && (
+        <defs>
+          <marker id={ponta} orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible">
+            <path class="ponta" d="M0 0 L4 2 L0 4 Z" fill="var(--discreto)"></path>
+          </marker>
+        </defs>
+      )}
+      <path d={traco} marker-end={ponta && `url(#${ponta})`}></path>
+    </svg>
+  ))}
+  {caixas.map((caixa) => (
+    <div class:list={['caixa', { base: caixa.base }]} style={posicao(caixa)}>
+      <span><b>{caixa.nome}</b><br />{caixa.texto}</span>
+    </div>
+  ))}
+  {titulos.map(({ x, y, largura, texto, discreto, centro }) => (
+    <div class:list={['titulo', { discreto, centro }]} style={`left: ${x}px; top: ${y}px; width: ${largura}px`}>{texto}</div>
+  ))}
+</div>
+
+<style>
+  .quadro { position: relative; font-size: 13px; }
+  .quadro.centralizado { margin: 0 auto; }
+  .quadro.amplo { font-size: 14px; }
+  .area, .seta, .caixa, .titulo { position: absolute; }
+
+  .area { box-sizing: border-box; background: var(--painel); border: 1px solid var(--linha-diagrama); border-radius: 8px; }
+  .area.suave { border-color: var(--linha-forte); }
+
+  .seta { overflow: visible; fill: none; stroke: var(--discreto); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .seta.tracejada { stroke-dasharray: 6 6; }
+  /* O atributo fill da ponta cobre os navegadores sem context-stroke. */
+  .ponta { fill: context-stroke; stroke: none; }
+
+  .caixa { box-sizing: border-box; padding: 10px 14px; display: flex; align-items: center; background: var(--painel); border: 1px solid var(--linha-diagrama); border-radius: 4px; line-height: 1.4; color: var(--apoio); }
+  .caixa.base { background: var(--fundo); }
+  b { font-family: var(--mono); font-weight: 500; color: var(--texto); }
+
+  .titulo { font-family: var(--mono); font-size: 13px; line-height: 16px; color: var(--apoio); }
+  .titulo.discreto { color: var(--discreto); }
+  .titulo.centro { text-align: center; }
+</style>

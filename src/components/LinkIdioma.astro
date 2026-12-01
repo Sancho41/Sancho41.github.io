@@ -1,0 +1,11 @@
+---
+// Link para a mesma página no outro idioma.
+import { geral } from '../i18n/geral';
+import { idiomaDe, rotaAlternativa } from '../i18n/idiomas';
+
+interface Props { extenso?: boolean }
+const { sigla, nome, lang } = geral[idiomaDe(Astro.url)].outroIdioma;
+// A 404 só existe em um endereço: de lá, o link leva ao início do outro idioma.
+const destino = /^\/404/.test(Astro.url.pathname) ? '/en/about/' : rotaAlternativa(Astro.url);
+---
+<a href={destino} hreflang={lang} lang={lang}>{Astro.props.extenso ? nome : sigla}</a>

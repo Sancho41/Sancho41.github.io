@@ -10,6 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "links": "node scripts/conferir-links.mjs",
     "pdf": "astro build && node scripts/gerar-pdf.mjs && astro build"
   },
   "dependencies": {

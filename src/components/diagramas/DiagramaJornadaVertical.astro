@@ -1,0 +1,81 @@
+---
+// Desenho de 350 px usado pelas versões tablet e celular.
+import type { ComponentProps } from 'astro/types';
+import pt from '../../conteudo/pt/diagrama-jornada';
+import en from '../../conteudo/en/diagrama-jornada';
+import { idiomaDe } from '../../i18n/idiomas';
+import Caixa from './DiagramaJornadaCaixa.astro';
+import Seta from './DiagramaJornadaSeta.astro';
+
+/** Diferencia os ids das duas cópias na mesma página. */
+interface Props { versao: 'tablet' | 'celular' }
+const { versao } = Astro.props;
+const t = { pt, en }[idiomaDe(Astro.url)];
+
+type Area = ComponentProps<typeof Caixa>['area'];
+const caixas: { nome: keyof typeof t.caixas; area: Area; tamanhoTitulo?: number; externa?: boolean }[] = [
+  { nome: 'androidApp', area: [0, 0, 160, 152] },
+  { nome: 'webApp', area: [190, 0, 160, 152] },
+  { nome: 'composeApp', area: [0, 184, 350, 112] },
+  { nome: 'viewModels', area: [16, 400, 318, 96] },
+  { nome: 'casosDeUso', area: [16, 544, 318, 88] },
+  { nome: 'regras', area: [16, 680, 151, 140], tamanhoTitulo: 12 },
+  { nome: 'interfaces', area: [183, 680, 151, 140], tamanhoTitulo: 13 },
+  { nome: 'remoteConfig', area: [0, 884, 167, 152], externa: true },
+  { nome: 'aparelho', area: [183, 884, 167, 152], externa: true },
+  { nome: 'firestore', area: [0, 1084, 350, 92], externa: true },
+];
+
+type DadosSeta = Omit<ComponentProps<typeof Seta>, 'id' | 'rotulo'> & { nome?: keyof typeof t.setas };
+const setas: DadosSeta[] = [
+  { nome: 'androidUsaCompose', direcao: 'baixo', x: 76, y: 152, comprimento: 31 },
+  { nome: 'webUsaCompose', direcao: 'baixo', x: 266, y: 152, comprimento: 31 },
+  { nome: 'composeUsaShared', direcao: 'baixo', x: 171, y: 296, comprimento: 47 },
+  { nome: 'viewModelsChamamCasos', direcao: 'baixo', x: 171, y: 496, comprimento: 47 },
+  { nome: 'casosAplicamRegras', direcao: 'baixo', x: 84, y: 632, comprimento: 47 },
+  { nome: 'casosDependemInterfaces', direcao: 'baixo', x: 258, y: 632, comprimento: 47 },
+  { nome: 'aparelhoImplementaInterfaces', direcao: 'cima', x: 258, y: 821, comprimento: 63 },
+  { nome: 'aparelhoEspelha', direcao: 'baixo', x: 258, y: 1036, comprimento: 47 },
+];
+// Remote Config contorna as caixas: dois trechos de linha e a seta, por cima das bordas.
+const contorno: DadosSeta[] = [
+  { direcao: 'cima', x: 84, y: 860, comprimento: 24 },
+  { direcao: 'direita', x: 88, y: 856, comprimento: 140 },
+  { nome: 'remoteConfigImplementa', direcao: 'cima', x: 224, y: 821, comprimento: 39 },
+];
+---
+<div class="quadro">
+  <div class="shared"></div>
+  {setas.map(({ nome, ...seta }, i) => <Seta id={`jornada-seta-${versao}-${i + 1}`} rotulo={nome && t.setas[nome]} {...seta} />)}
+  {caixas.map(({ nome, tamanhoTitulo = 14, ...caixa }) => <Caixa {...t.caixas[nome]} {...caixa} tamanhoTitulo={tamanhoTitulo} tamanhoTexto={13} />)}
+  {contorno.map(({ nome, ...seta }, i) => <Seta id={`jornada-contorno-${versao}-${i + 1}`} rotulo={nome && t.setas[nome]} {...seta} />)}
+  <div class="shared-titulo">{t.shared}</div>
+</div>
+
+<style>
+  .quadro { position: relative; width: 350px; height: 1176px; margin: 0 auto; }
+  .shared {
+    position: absolute;
+    left: 0;
+    top: 344px;
+    width: 350px;
+    height: 492px;
+    box-sizing: border-box;
+    background: var(--painel);
+    border: 1px solid var(--linha-diagrama);
+    border-radius: 8px;
+  }
+  .shared-titulo {
+    position: absolute;
+    left: 16px;
+    top: 356px;
+    width: 318px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 16px;
+    color: var(--apoio);
+  }
+  @media (max-width: 699px) {
+    .quadro { margin: 0; }
+  }
+</style>

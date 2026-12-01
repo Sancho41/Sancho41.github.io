@@ -1,20 +1,27 @@
 ---
 import Logo from './Logo.astro';
+import LinkIdioma from './LinkIdioma.astro';
+import { geral } from '../i18n/geral';
+import { idiomaDe, rota } from '../i18n/idiomas';
+
 interface Props { projeto: 'jornada' | 'htmas' }
 const { projeto } = Astro.props;
+const idioma = idiomaDe(Astro.url);
+const t = geral[idioma];
 const projetos = [
-  ['jornada', '/jornada-justa/', 'Jornada Justa'],
-  ['htmas', '/htmas/', 'HTMAS'],
+  ['jornada', rota(idioma, '/jornada-justa/'), 'Jornada Justa'],
+  ['htmas', rota(idioma, '/htmas/'), 'HTMAS'],
 ];
 ---
 <header>
   <div>
-    <a class="voltar" href="/about/">
+    <a class="voltar" href={rota(idioma, '/about/')}>
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5" /><path d="m11 18-6-6 6-6" /></svg>
       <Logo />
     </a>
-    <nav aria-label="Projetos de pesquisa">
+    <nav aria-label={t.projetos}>
       {projetos.map(([id, href, nome]) => <a href={href} aria-current={id === projeto ? 'true' : undefined}>{nome}</a>)}
+      <LinkIdioma />
     </nav>
   </div>
 </header>
@@ -22,16 +29,19 @@ const projetos = [
 <style>
   header { position: sticky; top: 0; z-index: 2; flex: none; width: 100%; background: var(--fundo); border-bottom: 1px solid var(--linha); --altura: 20px; }
   div { box-sizing: border-box; max-width: 1240px; height: 64px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  a { text-decoration: none; }
+  header :global(a) { text-decoration: none; }
   .voltar { display: inline-flex; align-items: center; gap: 8px; height: 44px; color: var(--apoio); font-size: 14px; }
   nav { display: flex; gap: 4px; font-size: 14px; }
-  nav a { padding: 8px 14px; border-radius: 4px; color: var(--apoio); white-space: nowrap; }
-  nav a[aria-current] { background: var(--painel); color: var(--texto); }
+  nav > :global(a) { padding: 8px 14px; border-radius: 4px; color: var(--apoio); white-space: nowrap; }
+  nav > :global(a)[aria-current] { background: var(--painel); color: var(--texto); }
   @media (max-width: 699px) {
     header { --altura: 16px; }
     div { height: 56px; padding: 0 12px 0 8px; gap: 4px; }
     .voltar { gap: 6px; padding: 0 8px; }
     nav { font-size: 13px; }
-    nav a { padding: 8px 10px; }
+    nav > :global(a) { padding: 8px 7px; }
+  }
+  @media (max-width: 359px) {
+    nav > :global(a) { padding: 8px 4px; }
   }
 </style>

@@ -1,0 +1,19 @@
+---
+// Página inicial: só o símbolo Apuro animado sobre o relevo, sem links.
+import SimboloAnimado from '../components/SimboloAnimado.astro';
+import en from '../conteudo/en/inicio';
+import pt from '../conteudo/pt/inicio';
+import { idiomaDe } from '../i18n/idiomas';
+import Base from '../layouts/Base.astro';
+import '../styles/paginas/inicio.css';
+
+const t = { pt, en }[idiomaDe(Astro.url)];
+---
+
+<Base titulo={t.titulo} descricao={t.descricao} og="home" capa>
+  <main class="inicio">
+    <h1>
+      <SimboloAnimado rotulo={t.simbolo} />
+    </h1>
+  </main>
+</Base>
