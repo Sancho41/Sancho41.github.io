@@ -6,7 +6,7 @@ const destinos: Record<string, string> = {
   curriculum_pt: '/curriculo/',
   curriculum_raw: '/curriculo/',
   curriculum_raw_pt: '/curriculo/',
-  portfolio: '/#ia',
+  portfolio: '/about/#ia',
 };
 
 export const getStaticPaths = () => Object.keys(destinos).map((antiga) => ({ params: { antiga } }));

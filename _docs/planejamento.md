@@ -4,7 +4,8 @@
 
 | Rota | Página | Pranchetas em `_design/project/` |
 |---|---|---|
-| `/` | Home | `Main`, `HomeTablet`, `HomeMobile` |
+| `/` | Início | `Inicio`, `InicioTablet`, `InicioMobile` |
+| `/about/` | Portfólio | `Main`, `HomeTablet`, `HomeMobile` |
 | `/jornada-justa/` | Experimento | `Jornada*` |
 | `/jornada-justa/app/` | O app | `JornadaApp*` |
 | `/jornada-justa/produto/` | Produto e design | `JornadaProduto*` |

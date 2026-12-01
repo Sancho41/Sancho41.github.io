@@ -1,7 +1,7 @@
 # Design do site
 
 Cópia versionada do canvas [Gabriel Sancho — site](https://claude.ai/artifact/22HubgzHUdZsAfyKev37R7)
-(versão `1796140965-04c1`, 01/12/2026).
+(versão `1796142920-2fc5`, 01/12/2026).
 
 - `project/`: fontes originais das pranchetas (`.dc.html`) e o índice do canvas (`canvas.json`), byte a byte.
 - `blobs/`: imagens. `/_blob/<id>` nas pranchetas corresponde a `blobs/<id>.png`.

@@ -1,20 +1,20 @@
 ---
-// Cabeçalho da home e da 404. No celular vira um menu com <details>, sem JavaScript obrigatório.
+// Cabeçalho da página about e da 404. No celular vira um menu com <details>, sem JavaScript obrigatório.
 import Logo from './Logo.astro';
 const links = [
-  ['/#historia', 'História'],
-  ['/#entregas', 'Entregas'],
-  ['/#ia', 'IA no dia a dia'],
+  ['/about/#historia', 'História'],
+  ['/about/#entregas', 'Entregas'],
+  ['/about/#ia', 'IA no dia a dia'],
 ];
 ---
 <header>
-  <a class="marca" href="/"><Logo /></a>
+  <a class="marca" href="/about/"><Logo /></a>
   <nav class="largo" aria-label="Principal">
     {links.map(([href, texto]) => <a href={href}>{texto}</a>)}
-    <a class="contato" href="/#contato">Contato</a>
+    <a class="contato" href="/about/#contato">Contato</a>
   </nav>
   <div class="estreito">
-    <a class="contato" href="/#contato">Contato</a>
+    <a class="contato" href="/about/#contato">Contato</a>
     <details id="menu">
       <summary aria-label="Menu">
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
