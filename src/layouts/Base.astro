@@ -6,6 +6,7 @@ import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '../styles/base.css';
 import '../styles/compartilhado.css';
+import Telemetria from '../components/Telemetria.astro';
 import Relevo from '../components/Relevo.astro';
 
 interface Props {
@@ -26,6 +27,7 @@ const imagem = new URL(`/og/${og}.png`, Astro.site);
     <title>{titulo}</title>
     <meta name="description" content={descricao} />
     <meta name="theme-color" content="#111312" />
+    {semIndice && <meta name="pagina" content="404" />}
     {semIndice ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -47,5 +49,6 @@ const imagem = new URL(`/og/${og}.png`, Astro.site);
       <div id="conteudo" tabindex="-1" style="display: contents"><slot /></div>
       <Relevo />
     </div>
+    <Telemetria />
   </body>
 </html>

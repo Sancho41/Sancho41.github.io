@@ -1,0 +1,27 @@
+---
+// Aviso de telemetria. Só aparece se houver chave do PostHog e nenhuma resposta guardada.
+// As cores têm reserva porque o currículo não carrega base.css.
+---
+<aside id="aviso-telemetria" aria-label="Aviso de privacidade" hidden>
+  <p>Posso usar cookies e gravar a navegação, sem o que você digita, para melhorar o site? Se recusar, meço só de forma anônima. <a href="/privacidade/">Saiba mais</a></p>
+  <div>
+    <button type="button" data-telemetria="recusado">Recusar</button>
+    <button type="button" data-telemetria="aceito">Aceitar</button>
+  </div>
+</aside>
+
+<script>
+  import '../telemetria/telemetria.ts';
+</script>
+
+<style>
+  aside { position: fixed; z-index: 4; right: 24px; bottom: 24px; box-sizing: border-box; width: min(400px, calc(100% - 32px)); padding: 20px; border: 1px solid var(--moldura, #2b2f2d); border-radius: 4px; background: var(--painel, #1a1d1c); color: var(--texto, #eceeed); font: 14px/1.5 'IBM Plex Sans', system-ui, sans-serif; }
+  aside[hidden] { display: none; }
+  p { margin: 0 0 16px; }
+  a { color: inherit; }
+  div { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  button { height: 44px; border: 1px solid var(--barra, #727875); border-radius: 4px; background: none; color: inherit; font: inherit; font-weight: 500; cursor: pointer; }
+  button:hover { border-color: var(--texto, #eceeed); }
+  @media (max-width: 699px) { aside { right: 16px; bottom: 16px; padding: 16px; } }
+  @media print { aside { display: none; } }
+</style>
