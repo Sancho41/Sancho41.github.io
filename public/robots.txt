@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /curriculo.pdf
+Disallow: /curriculo-en.pdf
 
 Sitemap: https://gabrielsancho.dev/sitemap-index.xml

@@ -31,7 +31,7 @@ Personal site for `gabrielsancho.dev`, built with Astro (static output, Portugue
 ## Conventions
 
 - Name classes by meaning, in Portuguese; no numbered names.
-- The résumé is published but not linked: don't add links to it on other pages.
+- The résumé is published but not linked: don't add links to it on other pages. It is also kept out of search engines (`noindex`, left out of the sitemap, PDFs disallowed in `robots.txt`).
 - Name real employers and their products only in the résumé; elsewhere use generic terms ("instituição financeira", "app de benefícios").
 - Brand is Apuro ("Noite verde e menta"). Use menta only in points; code highlighting (`CodigoKotlin.astro`) is the exception. Use the reduced symbol below 48 px. Rules in `_design/identidade/manual.html`.
 - Respect `prefers-reduced-motion` in any animation or scrolling.

@@ -21,9 +21,8 @@ const t = { pt, en }[idioma];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{t.titulo}</title>
     <meta name="description" content={t.descricao} />
-    <link rel="canonical" href={new URL(rota(idioma, '/curriculo/'), Astro.site)} />
-    <link rel="alternate" hreflang="pt-BR" href={new URL('/curriculo/', Astro.site)} />
-    <link rel="alternate" hreflang="en" href={new URL('/en/curriculo/', Astro.site)} />
+    <!-- Fora dos buscadores: o currículo é enviado por link, não encontrado por busca. -->
+    <meta name="robots" content="noindex" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:title" content={t.titulo} />
     <meta property="og:description" content={t.descricao} />
