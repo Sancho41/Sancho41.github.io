@@ -20,8 +20,14 @@ import '../styles/paginas/jornada-app.css';
 const idioma = idiomaDe(Astro.url);
 const t = { pt, en }[idioma];
 
-const tela = { widths: [300, 600, 1200], sizes: '300px' };
-const telaLarga = { widths: [300, 600, 1200], sizes: '(max-width: 699px) 90vw, 760px' };
+// No celular a grade tem duas colunas (metade da tela menos margens); acima disso, cada tela fica abaixo de 220 px.
+const tela = { widths: [300, 450, 600, 1200], sizes: '(max-width: 699px) calc(50vw - 38px), 220px' };
+// Os widgets do celular dividem a linha com a última tela.
+const widgetsCelular = { widths: [300, 450, 600], sizes: 'calc(50vw - 26px)' };
+const telaLarga = { widths: [300, 600, 760, 1200], sizes: '(max-width: 699px) 90vw, 760px' };
+// As duas primeiras telas formam a primeira linha no celular e uma delas é o LCP:
+// carregam logo e com prioridade.
+const prioritaria = { loading: 'eager', fetchpriority: 'high' } as const;
 // A última tela fica fora da grade no celular, onde divide a linha com os widgets.
 const telas = [
   { ...t.telas.escolher, imagem: qualEscala, classe: 'figura-tela' },
@@ -47,11 +53,11 @@ const telas = [
         <p class="introducao-secao">{t.telas.introducao}</p>
       </div>
       <div class="telas-grade">
-        {telas.map(({ imagem, classe, rotulo, texto, alt }) => (
+        {telas.map(({ imagem, classe, rotulo, texto, alt }, i) => (
           <figure class={classe}>
             <div class="moldura-celular">
               <div class="tela-conteudo">
-                <Image class="tela-imagem" src={imagem} alt={alt} {...tela} />
+                <Image class="tela-imagem" src={imagem} alt={alt} {...tela} {...(i < 2 ? prioritaria : {})} />
               </div>
             </div>
             <figcaption class="tela-legenda">
@@ -95,7 +101,7 @@ const telas = [
         </figure>
         <figure class="figura-tela">
           <div class="widgets-celular-moldura">
-            <Image class="imagem-fluida" src={widgets} alt={t.telas.widgets.alt} {...telaLarga} />
+            <Image class="imagem-fluida" src={widgets} alt={t.telas.widgets.alt} {...widgetsCelular} />
           </div>
           <figcaption class="tela-legenda">
             <span class="nota-mono">{t.telas.widgets.rotulo}</span>

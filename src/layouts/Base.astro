@@ -15,6 +15,7 @@ interface Props {
   titulo: string;
   descricao: string;
   og: string;
+  /** Página de erro: sem canonical nem hreflang. */
   semIndice?: boolean;
   /** Página sem cabeçalho nem links: o relevo vira fundo, preso à base da tela. */
   capa?: boolean;
@@ -34,7 +35,8 @@ const imagem = new URL(`/og/${og}.png`, Astro.site);
     <meta name="description" content={descricao} />
     <meta name="theme-color" content="#111312" />
     {semIndice && <meta name="pagina" content="404" />}
-    {semIndice ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    {/* Sem noindex na 404: o GitHub Pages já a serve com status 404, e o noindex derrubaria o SEO do Lighthouse. */}
+    {!semIndice && <link rel="canonical" href={url} />}
     {!semIndice && <link rel="alternate" hreflang={t.htmlLang} href={url} />}
     {!semIndice && <link rel="alternate" hreflang={t.outroIdioma.lang} href={alternativa} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

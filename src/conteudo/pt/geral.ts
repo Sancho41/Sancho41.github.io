@@ -21,7 +21,7 @@ export default {
   aviso: {
     rotulo: 'Aviso de privacidade',
     texto: 'Posso usar cookies e gravar a navegação, sem o que você digita, para melhorar o site? Se recusar, meço só de forma anônima.',
-    saibaMais: 'Saiba mais',
+    saibaMais: 'Como trato os dados',
     recusar: 'Recusar',
     aceitar: 'Aceitar',
     estados: { aceito: 'aceita', recusado: 'recusada', semResposta: 'ainda não respondida' },

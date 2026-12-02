@@ -22,7 +22,7 @@ const geral: typeof pt = {
   aviso: {
     rotulo: 'Privacy notice',
     texto: 'May I use cookies and record your navigation, never what you type, to improve this site? If you decline, I only measure anonymously.',
-    saibaMais: 'Learn more',
+    saibaMais: 'How I handle data',
     recusar: 'Decline',
     aceitar: 'Accept',
     estados: { aceito: 'accepted', recusado: 'declined', semResposta: 'not answered yet' },

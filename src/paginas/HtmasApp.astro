@@ -18,6 +18,8 @@ import '../styles/paginas/htmas-app.css';
 
 const t = { pt, en }[idiomaDe(Astro.url)];
 const { abertura, telas, funcoes, versoes } = t;
+// As duas primeiras telas formam a primeira linha no celular: carregam logo e com prioridade.
+const prioritaria = { loading: 'eager', fetchpriority: 'high' } as const;
 const celulares = [
   { imagem: imagemInicio, ...telas.inicio },
   { imagem: imagemPix, ...telas.pix },
@@ -45,11 +47,11 @@ const celulares = [
         <p class="introducao-secao">{telas.introducao}</p>
       </div>
       <div class="htmas-telas">
-        {celulares.map(({ imagem, nome, texto, alt }) => (
+        {celulares.map(({ imagem, nome, texto, alt }, i) => (
           <figure class="figura-tela">
             <div class="moldura-celular">
               <div class="htmas-tela-visor">
-                <Image class="htmas-tela-imagem" src={imagem} alt={alt} widths={[300, 600, 1200]} sizes="300px" />
+                <Image class="htmas-tela-imagem" src={imagem} alt={alt} widths={[300, 450, 600, 1200]} sizes="(max-width: 699px) calc(50vw - 38px), 220px" {...(i < 2 ? prioritaria : {})} />
               </div>
             </div>
             <figcaption class="tela-legenda">
